@@ -36,6 +36,8 @@ AI 功能只能對合成資料執行。所有生成類功能（衛教內容、�
 
 **1004 線索（斗六院區另一套系統的程式，不是院方答覆）**：那套系統在寫檔前，把病歷號與姓名用固定金鑰做**可還原的固定式加密**（同一個值每次結果相同，才能串接），而不是像本系統一樣直接移除。問第 3 題時可以把兩種做法一起帶去，請法務判定哪一種才算去識別化。見《[同院 IDH 系統參考調查](https://94sh09sh19sh.github.io/hd-docs/latest/notes/idh-reference-survey/#64-%E6%96%97%E5%85%AD%E7%89%88%E7%9A%84%E5%85%A9%E5%80%8B%E5%81%9A%E6%B3%95%E5%B0%8D-q-06q-07)》6.4 節。
 
+**1128 參考程式（實驗室 Hb 資料用的那一套，不是院方答覆）**：使用者拿到這種固定金鑰做法的實際程式。評估結論：它是可還原的假名化，仍屬個人資料；本系統的抓取與取出都不改用它，真要和 Hb 串接才把病歷號那一欄做成選用模式；用它換過的資料也不得丟進 Claude Code 等院外服務。問第 3 題時一併帶去。見《[固定金鑰假名化程式參考評估](https://94sh09sh19sh.github.io/hd-docs/latest/notes/deidentification-reference-review/index.md)》。
+
 ______________________________________________________________________
 
 [← 回尚待確認事項清冊](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/index.md)　[← 回進度首頁](https://94sh09sh19sh.github.io/hd-docs/latest/index.md)
