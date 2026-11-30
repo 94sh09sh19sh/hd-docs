@@ -613,7 +613,7 @@
 | 草稿怎麼生出來 | `modules/carousel/marquee-draft.service.ts`（排入背景佇列、經 `AiGatewayService.attempt` 呼叫、寫回、隨版本帶入的匯入）；提示與解析在 `marquee-draft.ts`，**不碰資料庫、不呼叫模型**，驗收腳本直接拿來測「超過字數就重新生成」 |
 | 核准、退回、撤回、上下架 | `modules/carousel/carousel.service.ts`；核准與退回在 `CarouselItemRepository` 是條件式更新（只動 `PENDING` 的那一列） |
 | 病人端怎麼擋 | `CarouselItemRepository.listPlayable` 的條件多 `approval_status = APPROVED`——端點層擋，不是畫面藏 |
-| 隨版本帶入的草稿 | `modules/carousel/marquee-bundle.ts`（資料檔）；重新生成 `npm run marquee:bundle -- --per-topic 2`（對著開發機跑著的後端要草稿，模型是模擬時拒跑；不寫入端點位址） |
+| 隨版本帶入的草稿 | `modules/carousel/marquee-bundle.ts`（資料檔）；重新生成 `npm run marquee:bundle -- --per-topic 2`（對著開發機跑著的後端要草稿，模型是模擬時拒跑；不寫入端點位址）；人工刪過幾則後用 `-- --rewrite` 照原寫法重寫。1201 改由實驗室 `qwen2.5:72b-instruct` 重寫成 13 則；思考型模型會把輸出上限用光（實作規格書 4.15「1201 實驗室模型重寫」） |
 | 系統帳號多一個 | `SYSTEM-RELEASE-CONTENT`「隨版本帶入」，與 `SYSTEM-HOSPITAL-SYNC` 同規則：`nurseLabel()` 顯示中文、`NurseRepository` 的 `PEOPLE_ONLY` 排除 |
 | 畫面 | 簡易版 `simple/Trays.tsx` 的 `ContentTray`（草稿卡）、`actions.tsx` 的 `approveDraft`／`rejectDraft`／`requestDraft`、`Workbench.tsx` 的 `NewDraftForm`；專業版 `pages/CarouselPage.tsx` 改寫。圖示多 `check`、`ban` |
 | 驗收 | `verify:iteration17`（不需後端）、`verify:iteration17:api`（後端開著、模型用模擬即可，不需模擬院方 API） |
