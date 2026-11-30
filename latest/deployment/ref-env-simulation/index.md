@@ -165,14 +165,14 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 
 ### 1.7 AI
 
-| 變數                         | 填什麼   | 與院內不同 |
-| ---------------------------- | -------- | ---------- |
-| `LLM_PROVIDER`               | `mock`   |            |
-| `LLM_ENDPOINT`               | （空白） |            |
-| `LLM_API_KEY`                | （空白） |            |
-| `LLM_MODEL_ID`               | （空白） |            |
-| `LLM_TIMEOUT_SECONDS`        | `150`    |            |
-| `LLM_HEALTH_TIMEOUT_SECONDS` | `5`      |            |
+| 變數                         | 填什麼   | 與院內不同                                   |
+| ---------------------------- | -------- | -------------------------------------------- |
+| `LLM_PROVIDER`               | `mock`   |                                              |
+| `LLM_ENDPOINT`               | （空白） |                                              |
+| `LLM_API_KEY`                | （空白） |                                              |
+| `LLM_MODEL_ID`               | （空白） |                                              |
+| `LLM_TIMEOUT_SECONDS`        | `330`    | 含迭代 37 的 tag 起；`v0.5.0` 的範本是 `150` |
+| `LLM_HEALTH_TIMEOUT_SECONDS` | `5`      |                                              |
 
 - **模擬部署也不准填 `lab`**。compose 把後端固定成正式環境設定，填 `lab` 會拒絕啟動——與院內一模一樣，這正是 V-31 驗收要驗的一條。
 - 想用實驗室的真模型試 AI，那不是模擬部署，是《[AI 閘道](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-ai-gateway/index.md)》的開發機做法（走 `npm run dev` 與 SSH 通道，另一套設定）。

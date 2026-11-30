@@ -1830,7 +1830,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.13）
+    異動紀錄（0.1～0.14）
   
 
     
@@ -3417,6 +3417,34 @@
     
   
     4.36 迭代 36：護理端意見表單連結（含 36.1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation-spec/iterations/4-37-iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.37 迭代 37：思考型模型——思考開到最高、截斷照實回報
   
 
     
@@ -8862,6 +8890,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 37 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -13395,7 +13451,7 @@
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
 <li>實作規格書 1.1「既有驗收腳本的刻意改動」的永久收入（1015 起），第二次起都寫在這裡</li>
-<li>目前累計三十五次：第二次是迭代 16（1005），最近一次是迭代 36.1（1126，<code>verify:iteration32-3</code> 改比 32.3 那一個 commit）；第三十一～三十五次是 1201 對 git 紀錄補記</li>
+<li>目前累計三十六次：第二次是迭代 16（1005），最近一次是迭代 37（1201，<code>verify:iteration13:api</code> 的假端點補 <code>/api/show</code>、<code>num_ctx</code> 改 32768）；第三十一～三十五次是 1201 對 git 紀錄補記</li>
 <li>共同原則：還成立的行為照驗、換一條路驗，檢查內容不放寬</li>
 <li>每一次的格式：一句為什麼要改，再一張「腳本／改了什麼／為什麼不算放寬」的表</li>
 <li>新的一次接在最下面、次數連號；程式註解照舊寫「實作規格書 1.1 第 X 次」</li>
@@ -14294,6 +14350,28 @@
 <td><code>verify:iteration32-3</code> 步驟 3</td>
 <td>拿來比的檔從「現在的檔」改成「32.3 那一個 commit（<code>a95ece2</code>）的檔」</td>
 <td>驗的仍是「32.3 註解以外一行都沒動」，那個 commit 的內容不會再變；之後迭代改的設定由各自的驗收與 <code>check:container</code> 管</td>
+</tr>
+</tbody>
+</table>
+<p><strong>迭代 37 是第三十六次</strong>（1201）：AI 閘道處理思考型模型（實作規格書 4.37）。閘道呼叫前先以 Ollama 的模型資訊（<code>POST /api/show</code>，唯讀）看模型會不會思考；<code>num_ctx</code> 要比思考額度（預設 16384）多 4096，否則算設定有誤。<code>verify:iteration13:api</code> 的假推論端點沒有 <code>/api/show</code>、閘道設定寫 <code>num_ctx: 4096</code>，閘道照新規則回「設定有誤」，「把 POST 都當成生成請求」的計數也多算一次。</p>
+<table>
+<thead>
+<tr>
+<th>腳本</th>
+<th>改了什麼</th>
+<th>為什麼不算放寬</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verify:iteration13:api</code> 假推論端點</td>
+<td>多回 <code>POST /api/show</code>（能力只有 <code>completion</code>，假端點的模型不思考）；<code>chats()</code> 不算 <code>/api/show</code></td>
+<td>「方法一把請求送到推論端點、而且只送一次」照驗；查模型資訊是唯讀、不是生成，算進去才是驗錯東西</td>
+</tr>
+<tr>
+<td><code>verify:iteration13:api</code> 閘道設定</td>
+<td><code>num_ctx</code> 由 4096 改 32768</td>
+<td>換模型、換方法、端點不通、重新啟動後恢復照驗；4096 裝不下思考額度，照迭代 37 的規則就是設定有誤，跟這支腳本要驗的事無關</td>
 </tr>
 </tbody>
 </table>

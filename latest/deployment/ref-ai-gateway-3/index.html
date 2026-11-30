@@ -1757,7 +1757,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.13）
+    異動紀錄（0.1～0.14）
   
 
     
@@ -3344,6 +3344,34 @@
     
   
     4.36 迭代 36：護理端意見表單連結（含 36.1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-37-iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.37 迭代 37：思考型模型——思考開到最高、截斷照實回報
   
 
     
@@ -8789,6 +8817,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 37 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -13796,7 +13852,7 @@
 <div class="highlight"><pre><span></span><code>LLM_PROVIDER=lab
 LLM_ENDPOINT=http://127.0.0.1:18000/v1
 LLM_MODEL_ID=
-LLM_TIMEOUT_SECONDS=300
+LLM_TIMEOUT_SECONDS=630
 </code></pre></div>
 <p><code>npm run dev</code>，護理端「系統管理」：供應者「實驗室 API」、資料離開院內標成「院外：僅得送合成資料」、模型識別字是 <code>config.yaml</code> 那一個、健康檢查通過。開 AI 總開關，替一位病歷號 <code>HD-TEST-</code> 開頭的病人產生衛教。<strong>看完把 <code>.env</code> 改回 <code>LLM_PROVIDER=mock</code>。</strong></p>
 <hr />
@@ -13893,14 +13949,14 @@ ls<span class="w"> </span>-la<span class="w"> </span>~<span class="w">          
 </blockquote>
 <h3 id="z-23-接上正式-gpu-apiq-07-有答案之後">Z-23 接上正式 GPU API（Q-07 有答案之後）<a class="headerlink" href="#z-23-接上正式-gpu-apiq-07-有答案之後" title="Permanent link">&para;</a></h3>
 <ol>
-<li><code>$root\config\ai-gateway\config.yaml</code>：填 <code>provider</code>、<code>base_url</code>、<code>model</code>（要金鑰時填 <code>api_key</code>；這個檔在主機的設定目錄，不在 repo，DEP-13）。院內範本的 <code>timeout_seconds: 120</code>、<code>health_timeout_seconds: 3</code>。存檔即生效，閘道不必重新啟動。</li>
+<li><code>$root\config\ai-gateway\config.yaml</code>：填 <code>provider</code>、<code>base_url</code>、<code>model</code>（要金鑰時填 <code>api_key</code>；這個檔在主機的設定目錄，不在 repo，DEP-13）。院內範本的 <code>num_ctx: 32768</code>、<code>reasoning_budget_tokens: 16384</code>、<code>timeout_seconds: 300</code>、<code>health_timeout_seconds: 3</code>，<code>reasoning</code> 不寫（＝<code>auto</code>，會思考的模型開到最高；迭代 37，之前的範本是 <code>num_ctx: 8192</code>、<code>timeout_seconds: 120</code>）。存檔即生效，閘道不必重新啟動。</li>
 <li>確認：Z-21 的最後一行改成 <code>200 {"status":"ok",…}</code>。</li>
 <li><code>$cfg</code> 的 AI 那一段（<code>LLM_MODEL_ID</code> 接閘道時<strong>留空</strong>：模型只由 <code>config.yaml</code> 決定；<code>LLM_TIMEOUT_SECONDS</code> 要比 <code>timeout_seconds</code> 大）：</li>
 </ol>
 <div class="highlight"><pre><span></span><code>LLM_PROVIDER=onprem
 LLM_ENDPOINT=http://ai-gateway:8000/v1
 LLM_MODEL_ID=
-LLM_TIMEOUT_SECONDS=150
+LLM_TIMEOUT_SECONDS=330
 </code></pre></div>
 <ol>
 <li><code>docker compose --env-file $cfg up -d api</code>（只換環境變數，<strong>不重建映像檔</strong>）。</li>
@@ -13949,9 +14005,24 @@ LLM_TIMEOUT_SECONDS=150
 <td>這是 DEP-40 在擋。改成 <code>onprem</code> 或 <code>mock</code></td>
 </tr>
 <tr>
+<td>呼叫紀錄寫 <code>模型輸出達長度上限，回答沒寫完</code></td>
+<td>思考型模型想太久，思考額度也用完（閘道紀錄檔寫「呼叫被截斷」與思考字數）</td>
+<td><code>config.yaml</code> 調高 <code>reasoning_budget_tokens</code>，<code>num_ctx</code> 跟著調（至少多 4096）；有寫 <code>reasoning: off</code> 就拿掉</td>
+</tr>
+<tr>
+<td>呼叫紀錄寫 <code>模型沒有產生回答（內容空白）</code></td>
+<td>模型正常結束但一個字都沒寫</td>
+<td>開閘道的紀錄檔看思考與回答字數；換模型前先試 <code>reasoning: high</code> 寫明</td>
+</tr>
+<tr>
+<td>閘道 <code>/health</code> 寫 <code>num_ctx（…）裝不下思考</code></td>
+<td><code>num_ctx</code> 比思考額度多不到 4096</td>
+<td>照訊息建議的值改 <code>num_ctx</code></td>
+</tr>
+<tr>
 <td>輸出前面有一段思考過程</td>
-<td>模型把思考放在 <code>&lt;think&gt;</code> 以外的格式</td>
-<td><code>config.yaml</code> 加 <code>reasoning: false</code>（方法一），或換模型</td>
+<td>模型把思考放在 <code>&lt;think&gt;</code> 以外的格式，或 <code>config.yaml</code> 寫了 <code>reasoning: off</code></td>
+<td>拿掉 <code>reasoning: off</code>（迭代 37 起預設會把思考分開收），還是一樣就換模型</td>
 </tr>
 </tbody>
 </table>

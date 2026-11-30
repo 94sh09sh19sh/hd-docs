@@ -1761,7 +1761,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.13）
+    異動紀錄（0.1～0.14）
   
 
     
@@ -3360,6 +3360,34 @@
     
   
     4.36 迭代 36：護理端意見表單連結（含 36.1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iterations/4-37-iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.37 迭代 37：思考型模型——思考開到最高、截斷照實回報
   
 
     
@@ -8805,6 +8833,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../testing/iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 37 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -13340,9 +13396,13 @@
 <ul>
 <li>院內那份 <code>config.yaml</code> 填 <code>provider: ollama</code>、<code>base_url</code>、<code>model</code>；Ollama 在同一台主機時 <code>base_url</code> 寫 <code>http://host.docker.internal:11434</code>（容器裡的 <code>127.0.0.1</code> 是容器自己），在別台就寫那台的院內位址（只進主機設定目錄與私人紀錄）</li>
 <li>範本 <code>services/ai-gateway/config.hospital.example.yaml</code> 現在預設 <code>provider: openai</code>、位址與模型留空；<strong>問到 Q-07 第 6、9 題（實際位址、模型）後再改範本</strong>（1125：能共用，學長說那套系統目前沒在用、使用者被指定用同一個端點）（改範本是動 <code>services/</code>，照常先問使用者）</li>
-<li>共用端點時：優先用對方已常駐的模型、不另外要模型（避免把對方的模型換出去）；背景佇列維持一次一件、不調高併發；逾時先照範本（閘道 120、後端 150 秒）實測，不夠兩個一起加大</li>
+<li>共用端點時：優先用對方已常駐的模型、不另外要模型（避免把對方的模型換出去）；背景佇列維持一次一件、不調高併發；逾時先照範本（閘道 120、後端 150 秒；迭代 37 起 300、330 秒）實測，不夠兩個一起加大</li>
 <li>Ollama 不提供語音辨識；迭代 34 的辨識端點另計（4.34）</li>
 </ul>
+<p><strong>1201 補（迭代 37）</strong>：硬性規則再加一條：</p>
+<ol>
+<li><strong>思考型模型的思考與回答分開算</strong>。各項功能的 <code>maxOutputTokens</code> 只算回答，思考額度由閘道另加（<code>config.yaml</code> 的 <code>reasoning_budget_tokens</code>），思考預設開到最高；<strong>被截斷或空白的回答一律是失敗</strong>，不得當成功交出（閘道回 <code>finish_reason: length</code>、後端 <code>HttpLlmProvider</code> 丟錯）。1201 前閘道一律回 <code>stop</code>，gpt-oss 這類模型的空白回答被當成成功（4.37）</li>
+</ol>
 <hr />
 <p><a href="../../">← 回實作規格書</a>　<a href="../../../../">← 回進度首頁</a></p>
 

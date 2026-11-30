@@ -71,7 +71,7 @@ ______________________________________________________________________
 LLM_PROVIDER=lab
 LLM_ENDPOINT=http://127.0.0.1:18000/v1
 LLM_MODEL_ID=
-LLM_TIMEOUT_SECONDS=300
+LLM_TIMEOUT_SECONDS=630
 ```
 
 `npm run dev`，護理端「系統管理」：供應者「實驗室 API」、資料離開院內標成「院外：僅得送合成資料」、模型識別字是 `config.yaml` 那一個、健康檢查通過。開 AI 總開關，替一位病歷號 `HD-TEST-` 開頭的病人產生衛教。**看完把 `.env` 改回 `LLM_PROVIDER=mock`。**
@@ -176,7 +176,7 @@ docker compose --env-file $cfg exec -T api node -e "fetch('http://ai-gateway:800
 
 ### Z-23 接上正式 GPU API（Q-07 有答案之後）
 
-1. `$root\config\ai-gateway\config.yaml`：填 `provider`、`base_url`、`model`（要金鑰時填 `api_key`；這個檔在主機的設定目錄，不在 repo，DEP-13）。院內範本的 `timeout_seconds: 120`、`health_timeout_seconds: 3`。存檔即生效，閘道不必重新啟動。
+1. `$root\config\ai-gateway\config.yaml`：填 `provider`、`base_url`、`model`（要金鑰時填 `api_key`；這個檔在主機的設定目錄，不在 repo，DEP-13）。院內範本的 `num_ctx: 32768`、`reasoning_budget_tokens: 16384`、`timeout_seconds: 300`、`health_timeout_seconds: 3`，`reasoning` 不寫（＝`auto`，會思考的模型開到最高；迭代 37，之前的範本是 `num_ctx: 8192`、`timeout_seconds: 120`）。存檔即生效，閘道不必重新啟動。
 1. 確認：Z-21 的最後一行改成 `200 {"status":"ok",…}`。
 1. `$cfg` 的 AI 那一段（`LLM_MODEL_ID` 接閘道時**留空**：模型只由 `config.yaml` 決定；`LLM_TIMEOUT_SECONDS` 要比 `timeout_seconds` 大）：
 
@@ -184,7 +184,7 @@ docker compose --env-file $cfg exec -T api node -e "fetch('http://ai-gateway:800
 LLM_PROVIDER=onprem
 LLM_ENDPOINT=http://ai-gateway:8000/v1
 LLM_MODEL_ID=
-LLM_TIMEOUT_SECONDS=150
+LLM_TIMEOUT_SECONDS=330
 ```
 
 1. `docker compose --env-file $cfg up -d api`（只換環境變數，**不重建映像檔**）。
@@ -206,14 +206,17 @@ ______________________________________________________________________
 
 ## 6. 疑難排解（AI 閘道特有的）
 
-| 症狀                                                      | 原因                                                                           | 處置                                                                 |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| 護理端「健康檢查」寫 `無法連線至推論伺服器`               | 後端連不到**閘道**（開發機：轉送斷了；院內：閘道沒起）                         | 開發機重開 Z-10；院內 Z-21                                           |
-| 健康檢查寫 `推論伺服器回應 HTTP 503`                      | 閘道在，但它後面不通或設定有誤                                                 | 開 `<閘道>/health` 看 `detail`                                       |
-| 健康檢查寫 `端點上找不到設定的模型`                       | 後端的 `LLM_MODEL_ID` 填了東西，與 `config.yaml` 不同                          | `LLM_MODEL_ID` 留空                                                  |
-| 換了 `config.yaml`，呼叫紀錄的模型沒變                    | 改到另一份檔案（實驗室：不是掛進容器的那個資料夾；院內：不是設定目錄底下那份） | `docker inspect <容器> --format '{{json .Mounts}}'` 看實際掛的是哪裡 |
-| 院內後端起不來：`正式環境設定下不得使用 LLM_PROVIDER=lab` | 有人把開發機的設定抄過來了                                                     | 這是 DEP-40 在擋。改成 `onprem` 或 `mock`                            |
-| 輸出前面有一段思考過程                                    | 模型把思考放在 `<think>` 以外的格式                                            | `config.yaml` 加 `reasoning: false`（方法一），或換模型              |
+| 症狀                                                      | 原因                                                                           | 處置                                                                                                        |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| 護理端「健康檢查」寫 `無法連線至推論伺服器`               | 後端連不到**閘道**（開發機：轉送斷了；院內：閘道沒起）                         | 開發機重開 Z-10；院內 Z-21                                                                                  |
+| 健康檢查寫 `推論伺服器回應 HTTP 503`                      | 閘道在，但它後面不通或設定有誤                                                 | 開 `<閘道>/health` 看 `detail`                                                                              |
+| 健康檢查寫 `端點上找不到設定的模型`                       | 後端的 `LLM_MODEL_ID` 填了東西，與 `config.yaml` 不同                          | `LLM_MODEL_ID` 留空                                                                                         |
+| 換了 `config.yaml`，呼叫紀錄的模型沒變                    | 改到另一份檔案（實驗室：不是掛進容器的那個資料夾；院內：不是設定目錄底下那份） | `docker inspect <容器> --format '{{json .Mounts}}'` 看實際掛的是哪裡                                        |
+| 院內後端起不來：`正式環境設定下不得使用 LLM_PROVIDER=lab` | 有人把開發機的設定抄過來了                                                     | 這是 DEP-40 在擋。改成 `onprem` 或 `mock`                                                                   |
+| 呼叫紀錄寫 `模型輸出達長度上限，回答沒寫完`               | 思考型模型想太久，思考額度也用完（閘道紀錄檔寫「呼叫被截斷」與思考字數）       | `config.yaml` 調高 `reasoning_budget_tokens`，`num_ctx` 跟著調（至少多 4096）；有寫 `reasoning: off` 就拿掉 |
+| 呼叫紀錄寫 `模型沒有產生回答（內容空白）`                 | 模型正常結束但一個字都沒寫                                                     | 開閘道的紀錄檔看思考與回答字數；換模型前先試 `reasoning: high` 寫明                                         |
+| 閘道 `/health` 寫 `num_ctx（…）裝不下思考`                | `num_ctx` 比思考額度多不到 4096                                                | 照訊息建議的值改 `num_ctx`                                                                                  |
+| 輸出前面有一段思考過程                                    | 模型把思考放在 `<think>` 以外的格式，或 `config.yaml` 寫了 `reasoning: off`    | 拿掉 `reasoning: off`（迭代 37 起預設會把思考分開收），還是一樣就換模型                                     |
 
 現場其他症狀見[《現場疑難排解》](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-troubleshooting/index.md)。
 

@@ -1757,7 +1757,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.13）
+    異動紀錄（0.1～0.14）
   
 
     
@@ -3344,6 +3344,34 @@
     
   
     4.36 迭代 36：護理端意見表單連結（含 36.1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-37-iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.37 迭代 37：思考型模型——思考開到最高、截斷照實回報
   
 
     
@@ -9083,6 +9111,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 37 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -13838,6 +13894,7 @@
 <li>它踩過的坑跟本系統會遇到的一樣：<strong>同一個 Ollama 一次只讓一件大工作跑</strong>、看圖冷啟動要 60 秒以上所以逾時給 180 秒、串流每 5 秒送心跳（第 3.3、3.4 節）</li>
 <li>用在本專案：<strong>程式一行都不用改</strong>，AI 閘道本來就照這種接法設計；要做的只有院內那一份 <code>config.yaml</code> 填上同一個端點與模型（第 5 節）</li>
 <li>但現在只有那套系統的公開程式碼，<strong>院內實際連到哪裡、裝了哪些模型都還不知道</strong>（第 6 節）；<strong>1125 學長說那套系統目前沒在用，使用者被指定用同一個端點</strong>，能不能共用不必再問；問到位址與模型之前 Q-07 照舊不結案</li>
+<li>1201：gpt-oss 這類思考型模型原本會回空白（第 5.3 節），同日迭代 37 修好（思考開到最高、上限另加思考額度），實驗室 <code>gpt-oss:20b</code>、<code>gpt-oss:120b</code> 都寫得出回答；院內照舊優先用對方常駐的模型</li>
 <li>語音：它在主機 CPU 上跑 <code>whisper-small</code> 轉文字，證明這台主機 CPU 跑得動小型辨識模型，但不懂台語，取代不了本系統選的 Breeze（第 5.5 節）</li>
 <li>參考程式的網址、作者與院內實際位址不寫進本文件，在私人 repo 的 <code>deploy/records/1123-ai-ref-system/</code></li>
 </ul>
@@ -14070,7 +14127,7 @@
 <tr>
 <td>逾時</td>
 <td>只有看圖 180 秒</td>
-<td>閘道 <code>timeout_seconds</code>（範本 120）＋後端 <code>LLM_TIMEOUT_SECONDS</code>（範本 150），健康檢查另外 3 與 5 秒</td>
+<td>閘道 <code>timeout_seconds</code>（範本 120，迭代 37 起 300）＋後端 <code>LLM_TIMEOUT_SECONDS</code>（範本 150，迭代 37 起 330），健康檢查另外 3 與 5 秒</td>
 </tr>
 <tr>
 <td>重試</td>
@@ -14155,11 +14212,11 @@
 </tr>
 <tr>
 <td>冷啟動超過逾時</td>
-<td>它的經驗是看圖模型 60 秒以上、主模型 120B 可能更久。第一次接上先照範本（閘道 120、後端 150）實測，不夠再兩個一起加大（後端要比閘道大）</td>
+<td>它的經驗是看圖模型 60 秒以上、主模型 120B 可能更久。第一次接上先照範本（閘道 120、後端 150；迭代 37 起 300、330）實測，不夠再兩個一起加大（後端要比閘道大）</td>
 </tr>
 <tr>
 <td>gpt-oss 是思考型模型</td>
-<td>閘道已會拿掉 <code>&lt;think&gt;</code> 區塊；~~<code>reasoning</code> 設定對 gpt-oss 有沒有作用<strong>要實測</strong>~~ <strong>1201 在實驗室實測：沒作用</strong>，<code>gpt-oss:20b</code> 把 400 個 token 全用在思考、內容空白；本系統各項 AI 功能的輸出上限 200～2000，照現在的程式<strong>不能直接用 gpt-oss</strong>（實作規格書 4.15「1201 實驗室模型重寫」）。院內要嘛選不思考的模型（實驗室上 <code>qwen2.5:72b-instruct</code> 可以），要嘛另排小迭代。繁體中文用語由迭代 17.3 的檢查擋</td>
+<td>閘道已會拿掉 <code>&lt;think&gt;</code> 區塊；~~<code>reasoning</code> 設定對 gpt-oss 有沒有作用<strong>要實測</strong>~~ <strong>1201 在實驗室實測：沒作用</strong>，<code>gpt-oss:20b</code> 把 400 個 token 全用在思考、內容空白。~~照現在的程式不能直接用 gpt-oss，院內要嘛選不思考的模型，要嘛另排小迭代~~ <strong>1201 使用者定排迭代 37、同日做完</strong>：思考開到最高、輸出上限另加思考額度、截斷照實回報；實驗室 <code>gpt-oss:20b</code> 約 18 秒、<code>gpt-oss:120b</code> 約 22 秒寫出回答（實作規格書 4.37）。<strong>院內可以直接用 gpt-oss</strong>。繁體中文用語由迭代 17.3 的檢查擋</td>
 </tr>
 <tr>
 <td>對方改設定、換模型、停機</td>
@@ -14239,7 +14296,7 @@
 <td>4</td>
 <td>端點上裝了哪些模型、哪個是常駐的？Ollama 的常駐時間（<code>OLLAMA_KEEP_ALIVE</code>）、同時載入數（<code>OLLAMA_MAX_LOADED_MODELS</code>）、同時處理數（<code>OLLAMA_NUM_PARALLEL</code>）怎麼設？</td>
 <td><code>model</code> 選哪個、冷啟動多久</td>
-<td>用對方常駐的 <code>gpt-oss:20b</code></td>
+<td>用對方常駐的 <code>gpt-oss:20b</code>（1201 迭代 37 起思考型模型可用）</td>
 </tr>
 <tr>
 <td>5</td>

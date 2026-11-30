@@ -1757,7 +1757,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.13）
+    異動紀錄（0.1～0.14）
   
 
     
@@ -3344,6 +3344,34 @@
     
   
     4.36 迭代 36：護理端意見表單連結（含 36.1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-37-iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.37 迭代 37：思考型模型——思考開到最高、截斷照實回報
   
 
     
@@ -9358,6 +9386,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 37 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -14382,12 +14438,12 @@
 
 <h1 id="血液透析平板照護輔助系統--完整手動測試手冊">血液透析平板照護輔助系統 — 完整手動測試手冊<a class="headerlink" href="#血液透析平板照護輔助系統--完整手動測試手冊" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p>從 <code>git clone</code> 一路走到每一個細節功能。每一項都寫明「怎麼做」與「應該看到什麼」。對應版本：迭代 36.1 · 248 條 API 路由 · 174 種稽核動作。資料庫已於 2026-09-10 改為本機 SQLite，建置步驟已隨之更新。 <strong>本頁是主手冊</strong>：環境建置、兩條主線、離線韌性、迭代 1／2 的細節功能、收工與附錄。迭代 3 之後每個迭代各有一本分冊，見 <a href="#13--迭代-3-36-分冊">§13 分冊索引</a>。</p>
+<p>從 <code>git clone</code> 一路走到每一個細節功能。每一項都寫明「怎麼做」與「應該看到什麼」。對應版本：迭代 37 · 248 條 API 路由 · 174 種稽核動作。資料庫已於 2026-09-10 改為本機 SQLite，建置步驟已隨之更新。 <strong>本頁是主手冊</strong>：環境建置、兩條主線、離線韌性、迭代 1／2 的細節功能、收工與附錄。迭代 3 之後每個迭代各有一本分冊，見 <a href="#13--迭代-3-37-分冊">§13 分冊索引</a>。</p>
 </blockquote>
 <p>本頁的核取方塊在 GitHub 上可直接勾選，用來記錄你走到哪裡；文件站上的是唯讀的，勾不動。</p>
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
-<li>主手冊：從 <code>git clone</code> 一路走到每一個細節功能，對應迭代 36.1、248 條 API 路由、174 種稽核動作</li>
+<li>主手冊：從 <code>git clone</code> 一路走到每一個細節功能，對應迭代 37、248 條 API 路由、174 種稽核動作</li>
 <li>00～02：開始之前、從 clone 到跑起來、冒煙測試</li>
 <li>03～05：主線 A 裝置綁定、主線 B 症狀回報與即時運作、離線韌性</li>
 <li>06～07：迭代 1／2 的細節功能逐項、自動化驗收腳本</li>
@@ -15334,7 +15390,7 @@ npm<span class="w"> </span>run<span class="w"> </span>dev
 <p>服務執行中直接複製 <code>.db</code> 可能拿到不一致的狀態，而且 WAL 模式的 <code>-wal</code>／<code>-shm</code> 與主檔是一組，只拿主檔會漏資料。備份一律用上面的線上備份（<code>VACUUM INTO</code>），備份檔也不得放到雲端硬碟或個人隨身碟（《資料庫使用規範》8.1）。</p>
 </blockquote>
 <hr />
-<h2 id="13--迭代-3-36-分冊">13 · 迭代 3-36 分冊<a class="headerlink" href="#13--迭代-3-36-分冊" title="Permanent link">&para;</a></h2>
+<h2 id="13--迭代-3-37-分冊">13 · 迭代 3-37 分冊<a class="headerlink" href="#13--迭代-3-37-分冊" title="Permanent link">&para;</a></h2>
 <p>迭代 3 之後的功能各自成冊。全部併進本頁會超過兩千行，翻起來反而找不到東西；分開之後每一冊都能單獨走完，前置條件寫在各冊開頭。</p>
 <table>
 <thead>
@@ -15595,10 +15651,15 @@ npm<span class="w"> </span>run<span class="w"> </span>dev
 <td>系統管理「營運參數與選項清單」的「意見表單網址」：預設空白、只收 https:// 與 500 字以內、要理由、寫稽核；護理端專業版右上角與簡易版登出旁一項「意見」，網址空白就不出現、新分頁開、不帶任何參數；所有登入的護理端帳號（含唯讀角色）看得到、病人端沒有；系統本身不連那個網址；36.1（§36.4）：常駐容器 <code>restart: always</code>，停了再開 Docker 服務自己回來、<code>stop</code> 之後也會回來、<code>down</code> 才不會</td>
 <td><code>at1</code>–<code>at17</code></td>
 </tr>
+<tr>
+<td><a href="../iteration-37/">迭代 37 — 思考型模型：思考開到最高、截斷照實回報</a></td>
+<td>AI 閘道的 <code>reasoning</code> 不寫＝<code>auto</code>（會思考的模型開到最高）、輸出上限另加思考額度、<code>num_ctx</code> 裝不下就是設定有誤、舊的 <code>reasoning: false</code> 讀得懂；實驗室 gpt-oss 等思考型模型寫得出回答、思考不混進回答，不思考的模型上限不變；被截斷或空白照實記成失敗，護理端不出現空白草稿</td>
+<td><code>au1</code>–<code>au13</code></td>
+</tr>
 </tbody>
 </table>
 <p>走的順序建議照迭代編號：後面的分冊會用到前面建立起來的東西（例如迭代 4 要先照迭代 3 分冊開啟 AI 總開關，迭代 6 的第三層要先有迭代 3 的臨床數值）。</p>
-<p><strong>開始任何一本分冊之前，先把這四樣東西準備好</strong>（四十九本分冊的「前置」都建立在這些上面）：</p>
+<p><strong>開始任何一本分冊之前，先把這四樣東西準備好</strong>（五十本分冊的「前置」都建立在這些上面）：</p>
 <table>
 <thead>
 <tr>

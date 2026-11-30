@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://94sh09sh19sh.github.io/hd-docs/latest/requirements/deployment-spec/">
       
       
-        <link rel="prev" href="../implementation-spec/iterations/4-36-iteration-36/">
+        <link rel="prev" href="../implementation-spec/iterations/4-37-iteration-37/">
       
       
         <link rel="next" href="../open-questions/">
@@ -1759,7 +1759,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.13）
+    異動紀錄（0.1～0.14）
   
 
     
@@ -3346,6 +3346,34 @@
     
   
     4.36 迭代 36：護理端意見表單連結（含 36.1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation-spec/iterations/4-37-iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.37 迭代 37：思考型模型——思考開到最高、截斷照實回報
   
 
     
@@ -9309,6 +9337,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 37 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -14848,11 +14904,11 @@
 </tr>
 <tr>
 <td><code>model</code></td>
-<td>優先用對方已常駐的模型，不另外要；要換先跟對方協調，否則雙方都要等冷啟動</td>
+<td>優先用對方已常駐的模型，不另外要；要換先跟對方協調，否則雙方都要等冷啟動。<strong>1201 迭代 37 起思考型模型（gpt-oss 等）可以直接用</strong>，不必另找不思考的模型（5.4「思考型模型」）</td>
 </tr>
 <tr>
 <td>併發與逾時</td>
-<td>背景佇列維持一次一件、不調高；逾時先照範本實測，不夠兩個一起加大（後端比閘道大）</td>
+<td>背景佇列維持一次一件、不調高；逾時先照範本實測（迭代 37 起閘道 300、後端 330 秒），不夠兩個一起加大（後端比閘道大）</td>
 </tr>
 <tr>
 <td>先問</td>
@@ -14893,6 +14949,10 @@
 <tr>
 <td>後端這一側</td>
 <td><code>LLM_ENDPOINT</code> 指向閘道；<strong><code>LLM_MODEL_ID</code> 留空</strong>，模型只由 <code>config.yaml</code> 決定；<code>LLM_TIMEOUT_SECONDS</code> 要比 <code>config.yaml</code> 的 <code>timeout_seconds</code> 大</td>
+</tr>
+<tr>
+<td>思考型模型（1201，迭代 37）</td>
+<td><code>reasoning</code> 不寫＝<code>auto</code>：會思考的模型開到最高；送給推論端點的上限是各功能要的回答長度加 <code>reasoning_budget_tokens</code>（預設 16384）；<code>num_ctx</code> 至少比它多 4096，不夠算「設定有誤」。關不掉思考的模型（gpt-oss）不要寫 <code>reasoning: off</code>。被截斷照實回報，後端記成失敗（實作規格書 4.37）</td>
 </tr>
 <tr>
 <td>閘道的映像檔</td>

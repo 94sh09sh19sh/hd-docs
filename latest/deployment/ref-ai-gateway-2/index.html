@@ -1757,7 +1757,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.13）
+    異動紀錄（0.1～0.14）
   
 
     
@@ -3344,6 +3344,34 @@
     
   
     4.36 迭代 36：護理端意見表單連結（含 36.1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-37-iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.37 迭代 37：思考型模型——思考開到最高、截斷照實回報
   
 
     
@@ -8789,6 +8817,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 37 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -13822,11 +13878,11 @@ docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </spa
 </tr>
 <tr>
 <td>其他</td>
-<td>範本的預設即可（<code>temperature: 0.2</code>、<code>num_ctx: 8192</code>、<code>timeout_seconds: 240</code>、<code>health_timeout_seconds: 3</code>）</td>
+<td>範本的預設即可（<code>temperature: 0.2</code>、<code>num_ctx: 32768</code>、<code>reasoning_budget_tokens: 16384</code>、<code>timeout_seconds: 600</code>、<code>health_timeout_seconds: 3</code>；<code>reasoning</code> 不寫＝<code>auto</code>）。含迭代 37 的版本起；之前的範本是 <code>num_ctx: 8192</code>、<code>timeout_seconds: 240</code></td>
 </tr>
 </tbody>
 </table>
-<p>範本的幾條規則（<code>config.example.yaml</code> 的註解）：後端的 <code>LLM_TIMEOUT_SECONDS</code> 要比 <code>timeout_seconds</code> 大（開發機建議 300），否則後端會先放棄；<code>health_timeout_seconds</code> 要比後端的 <code>LLM_HEALTH_TIMEOUT_SECONDS</code>（預設 5）小，否則看到的只是「閘道逾時」而不是真正的原因；推論端點要金鑰時才填 <code>api_key</code>（Ollama 不需要）。</p>
+<p>範本的幾條規則（<code>config.example.yaml</code> 的註解）：後端的 <code>LLM_TIMEOUT_SECONDS</code> 要比 <code>timeout_seconds</code> 大（開發機建議 630），否則後端會先放棄；<code>num_ctx</code> 至少比 <code>reasoning_budget_tokens</code> 多 4096，不夠閘道回「設定有誤」；gpt-oss 這類關不掉思考的模型<strong>不要寫 <code>reasoning: off</code></strong>（迭代 37）；<code>health_timeout_seconds</code> 要比後端的 <code>LLM_HEALTH_TIMEOUT_SECONDS</code>（預設 5）小，否則看到的只是「閘道逾時」而不是真正的原因；推論端點要金鑰時才填 <code>api_key</code>（Ollama 不需要）。</p>
 <p>存檔。<strong>不必重新啟動容器。</strong></p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>&lt;個人前綴&gt;-hd-ai-gateway<span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span><span class="m">127</span>.0.0.1:8000/health
 </code></pre></div>
