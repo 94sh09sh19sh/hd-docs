@@ -13569,7 +13569,7 @@
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
 <li>範圍：迭代 17 跑馬燈內容由 AI 生成、護理師核准，與 17.1～17.8 八次小迭代（都不是新範圍、不動迭代 18 內容）</li>
-<li>4.15（1005 實作完成）：護理師只核准 AI 生成的標題（12 字）與內容（60 字）、拿掉「一句話」；未核准草稿病人端收不到；送進 AI 的內容不含病人資料；驗收 8 條全通過；待做實驗室模型重寫隨版本帶入的草稿與護理站解析度實看</li>
+<li>4.15（1005 實作完成）：護理師只核准 AI 生成的標題（12 字）與內容（60 字）、拿掉「一句話」；未核准草稿病人端收不到；送進 AI 的內容不含病人資料；驗收 8 條全通過；隨版本帶入的草稿 1201 由實驗室模型重寫（13 則）；待做護理站解析度實看</li>
 <li>4.15.1（17.1，1006 完成）：「鎖定」統一叫「停用」並移到系統管理、刪除病人頁長期指定平板、簡易版改為把病人拖到平板、床號由院方資料補、一鍵展示病人端</li>
 <li>4.15.2（17.2，1007 完成）：簡易版中間改成平板格、病人框加重新整理與排序</li>
 <li>4.15.3（17.3，1007 完成）：所有 AI 生成內容禁用簡體字與中國大陸用語，三份字表，最後一次照樣交出</li>
@@ -13702,7 +13702,7 @@
 </tr>
 <tr>
 <td><strong>第一版隨版本帶入的草稿不是實驗室模型寫的</strong></td>
-<td>實驗室的連線資訊依 DEP-42 不在這台開發機上；這一版由開發端所用的模型（<code>claude-opus-5-5</code>）依相同的主題與寫作要求生成，資料檔與每一則的匯入稽核都寫明。實驗室連得上時以 <code>npm run marquee:bundle</code> 重新生成、版本號換新</td>
+<td>實驗室的連線資訊依 DEP-42 不在這台開發機上；這一版由開發端所用的模型（<code>claude-opus-5-5</code>）依相同的主題與寫作要求生成，資料檔與每一則的匯入稽核都寫明。實驗室連得上時以 <code>npm run marquee:bundle</code> 重新生成、版本號換新。<strong>1201 重新生成</strong>：見下方「1201 實驗室模型重寫」</td>
 <td><code>marquee-bundle.ts</code> 的 <code>generator</code></td>
 </tr>
 <tr>
@@ -13775,7 +13775,16 @@
 </tbody>
 </table>
 <p>既有腳本：<code>verify:acceptance</code>、<code>verify:iteration2</code>～<code>7</code>、<code>9</code>、<code>10</code>、<code>12:api</code>、<code>14:api</code>、<code>14-1:api</code>、<code>14-2:api</code>、<code>15:api</code>、<code>16:api</code>、<code>verify:iteration8</code>、<code>11</code>、<code>12</code>、<code>14</code>、<code>14-1</code>～<code>14-5</code>、<code>15</code>、<code>16</code>、<code>check:all</code> 六支全綠，其中五支依 1.1 的表跟著改。<strong><code>verify:iteration13</code> 不通過，與這次無關</strong>：它的第 2 步在 <code>apps/</code> 底下找 Ollama 字樣，找到的是迭代 13 自己那支 <code>verify-iteration13.ts</code>（迭代 16 的回歸清單也沒有它）；<code>verify:iteration13:api</code> 要 Docker Desktop，這次沒跑（迭代 17 沒有動 AI 閘道）。</p>
-<p><strong>待做</strong>：實驗室模型重寫隨版本帶入的草稿（<code>aa32</code>、<code>aa33</code>）；~~誰有權核准（Q-28 第 3 題）~~（1007 已答：所有護理師）；簡易版與專業版在護理站解析度下實際看過（<code>aa9</code>～<code>aa26</code>）。</p>
+<p><strong>1201 實驗室模型重寫</strong>（<code>aa32</code>、<code>aa33</code>）：</p>
+<ul>
+<li>開發機以 SSH 本機轉送接實驗室的 Ollama，AI 閘道跑在開發機上，後端 <code>LLM_PROVIDER=lab</code>；走的是正式功能那一條路（背景佇列、字數與用字檢查、AI 呼叫紀錄）</li>
+<li>模型：先試院內同主機常駐的 <code>gpt-oss:20b</code>，<strong>每一則都空白</strong>——它是思考型模型，閘道的 <code>reasoning: false</code> 對它沒作用，跑馬燈的輸出上限 200 個 token 全被思考用掉；<code>qwen3:30b-a3b</code> 關了思考仍把推想過程寫進內容；<code>gemma4:31b</code> 也空白；改用不思考的 <code>qwen2.5:72b-instruct</code>，七個主題各兩則、14 則都生成成功</li>
+<li>開發端逐則讀過：刪掉鹽分主題的「少鹽才能解渴」（意思不對：少鹽是減少口渴，不是解渴），留 13 則，版本 <code>2026-12-01.0227</code>；<code>generator</code> 只寫供應者與模型，沒有位址；<code>verify:iteration17</code> 八步通過</li>
+<li>順手修：產生腳本原本用 <code>JSON.stringify</code> 寫檔，鍵加了引號，<code>verify:iteration17</code> 讀成 0 則；改成照第一版的寫法輸出，另加 <code>--rewrite</code>（人工刪過幾則後照原寫法重寫）；驗收腳本不動</li>
+<li><strong>對院內的意思</strong>：院內推論端點若用 <code>gpt-oss</code>（同主機另一套系統用的就是它，清冊 Q-07 第 9 題），本系統各項 AI 功能的輸出上限（200～2000 個 token）會被思考吃掉、回空白，<strong>照現在的程式不能直接用</strong>；要嘛院內選不思考的模型，要嘛另排一個小迭代讓思考型模型有自己的輸出上限。使用者還沒決定，不排</li>
+<li>細節（轉送工具、閘道設定、各模型的原始回應）在私人 repo 的 <code>deploy/records/1201-lab-marquee/</code></li>
+</ul>
+<p><strong>待做</strong>：~~誰有權核准（Q-28 第 3 題）~~（1007 已答：所有護理師）；簡易版與專業版在護理站解析度下實際看過（<code>aa9</code>～<code>aa26</code>）。</p>
 <h2 id="4151-迭代-171停用統一把病人拖到平板一鍵展示病人端1006">4.15.1 迭代 17.1：停用統一、把病人拖到平板、一鍵展示病人端（1006）<a class="headerlink" href="#4151-迭代-171停用統一把病人拖到平板一鍵展示病人端1006" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p><strong>2026-10-06 完成。</strong> 使用者一次提出七件事，逐項紀錄在《<a href="../../../../notes/iteration-17-1-fixes/">迭代 17.1 修正紀錄</a>》，手動測試在《<a href="../../../../testing/iteration-17-1/">迭代 17.1 分冊</a>》（<code>aa37</code>～<code>aa66</code>）。不是新的範圍，迭代 18 的內容一項都沒動。</p>
