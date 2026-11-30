@@ -16,7 +16,7 @@
 
 ---
 
-> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 36](iteration-36.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-38-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 248 條；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
+> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 36](iteration-36.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-39-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 248 條；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
 
 | 方法／路徑 | 需要的權限 | 說明 |
 |---|---|---|
@@ -107,7 +107,7 @@
 | `GET /api/nursing-records/:id` | patient:monitor | （迭代 4）單筆護理記錄 |
 | `POST /api/nursing-records/events` | nursing-record:write | （迭代 4）以快速範本建立事件記錄 |
 | `POST /api/nursing-records/prefills` | nursing-record:write | （迭代 4）依病人自報建立預填草稿 |
-| `POST /api/nursing-records/:id/ai-draft` | nursing-record:write＋AI 開關 | （迭代 4）AI 草擬初稿，排入佇列 |
+| `POST /api/nursing-records/:id/ai-draft` | nursing-record:write＋AI 開關 | （迭代 4）AI 草擬初稿，排入佇列。迭代 39 起記錄建立時已自動排，這一支留作重試 |
 | `POST /api/nursing-records/:id/sign` | nursing-record:write | （迭代 4）簽核，之後不可修改。迭代 17.8 起有格式的記錄送 `sections`（只送 `finalText` 時照段名拆回）。迭代 26.3 起可帶 `handlerNurseId`：求助處置紀錄指的是那一次求助的處理者，其他紀錄是簽核的人 |
 | `POST /api/nursing-records/:id/post-vitals` | nursing-record:write | （迭代 17.8）把事件時間之後的院方量測補進反應那一段（只有草稿） |
 | `POST /api/nursing-records/:id/copied` | patient:monitor | （迭代 17.8）按了複製：只寫稽核（整份或哪一段），不送內容 |
@@ -139,7 +139,7 @@
 | ~~`GET /api/device/carousel`~~ | 裝置＋Token | （迭代 6）本次綁定的輪播內容與行為參數。**迭代 16 拿掉**，改為 `GET /api/device/home` |
 | ~~`POST /api/device/carousel/view-events`~~ | 裝置＋Token | （迭代 6）回報瀏覽事件。**迭代 16 拿掉**，改為 `POST /api/device/marquee/plays` |
 | `GET /api/carousel/items` | carousel-content:manage | （迭代 6）跑馬燈內容清單（含已下架；迭代 17 起含待核准與核准狀態） |
-| `POST /api/carousel/items` | carousel-content:manage | （迭代 6）新增或修改跑馬燈內容（帶 id 為修改）；迭代 17 起新增的一律待核准，護理師沒有 AI 時用它寫公告 |
+| `POST /api/carousel/items` | carousel-content:manage | （迭代 6）新增或修改跑馬燈內容（帶 id 為修改）；迭代 17 起新增的一律待核准，護理師沒有 AI 時用它寫公告；迭代 39 起多收 `itemKind`（公告或院內衛教）與 `topicCode`（院內衛教必填），AI 開不開都用它寫 |
 | `GET /api/carousel/view-stats?days=` | carousel-content:manage | （迭代 6）依卡片種類彙總的瀏覽狀況 |
 | `POST /api/clinical-values/file-imports` | clinical-value:manage | （迭代 6）Excel／CSV 匯入，整批全有或全無 |
 | `GET /api/import-field-mappings` | clinical-value:manage | （迭代 6）匯入欄位對應設定 |
@@ -181,9 +181,9 @@
 | `GET /api/device/home` | 裝置＋Token | （迭代 16）病人端首頁：本次透析面板、跑馬燈與行為參數、問卷是否到期 |
 | `POST /api/device/marquee/plays` | 裝置＋Token | （迭代 16）每播完一則記一筆播放（不含病人） |
 | `GET /api/carousel/draft-topics` | carousel-content:manage | （迭代 17）可以要草稿的衛教主題 |
-| `POST /api/carousel/drafts` | carousel-content:manage | （迭代 17）要一份 AI 草稿（主題或公告事由）；AI 總開關關閉時不存在 |
+| `POST /api/carousel/drafts` | carousel-content:manage | （迭代 17）要一份 AI 草稿；AI 總開關關閉時不存在。迭代 39 起只收「你知道嗎」，公告與院內衛教回 400 |
 | `POST /api/carousel/items/:id/approve` | carousel-content:manage | （迭代 17）核准即上架，可帶修改與播放床位；超過標題 12 字、內容 60 字擋下。迭代 26.3 起可帶 `handlerNurseId`（審閱的人） |
-| `POST /api/carousel/items/:id/reject` | carousel-content:manage | （迭代 17）退回（產生中的也能取消）。迭代 26.3 起可帶 `handlerNurseId`（產生中的取消不記） |
+| `POST /api/carousel/items/:id/reject` | carousel-content:manage | （迭代 17）退回（產生中的也能取消；迭代 39 起產生失敗的也能收起，衛教退回不再自動補一份）。迭代 26.3 起可帶 `handlerNurseId`（產生中的取消不記） |
 | `POST /api/carousel/items/:id/reopen` | carousel-content:manage | （迭代 17）撤回成待核准，病人端立刻收不到 |
 | `PUT /api/carousel/items/:id/schedule` | carousel-content:manage | （迭代 17）上下架時間 |
 | `GET /api/rules/admin` | feature-flag:manage | （迭代 18）書面確認閘門的狀態、每一條判斷規則與它的版本。不跟著開關擋 |

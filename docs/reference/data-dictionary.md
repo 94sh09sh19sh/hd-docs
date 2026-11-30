@@ -1348,8 +1348,8 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | `approved_by_id` | `TEXT?` | 誰核准的 | 外鍵 → `nurses.id`，`ON DELETE NO ACTION`。核准制度以前上架的內容為空。撤回成待核准時清掉（原本的核准者留在稽核軌跡 `CAROUSEL_ITEM_REOPENED`） |
 | `approved_at` | `TS?` | 什麼時候核准、上架 | 同上。畫面上「核准制度以前上架」就是這一欄為空的已核准內容 |
 | `ai_job_id` | `TEXT?` | 生成它的那一件背景工作 | 外鍵 → `ai_jobs.id`，`ON DELETE NO ACTION`。經它找得到那一次模型呼叫（`ai_jobs.ai_invocation_id` → `ai_invocations` 的模型、提示與輸出）；重新生成過的，最後一次那一筆記在 `ai_jobs` 上，每一次都在 `ai_invocations` |
-| `announcement_reason` | `TEXT?` | 公告事由：護理師輸入的那一句（例如「10/10 停診」） | 最長 100 字（`ANNOUNCEMENT_REASON_MAX_LENGTH`）。AI 只依它寫，送進模型的只有這一句。衛教與護理師直接寫的公告為空 |
-| `topic_code` | `TEXT?` | 衛教草稿的主題 | 附錄 C.6 的主題識別碼（衛教題庫 `quiz_topics.code`，`EDU_*`），**只能是啟用中的主題**。刻意不設外鍵，與 `education_contents.topic_code` 同一個寫法。公告為空。挑「最久沒生成過的主題」靠這一欄 |
+| `announcement_reason` | `TEXT?` | 公告事由：護理師輸入的那一句（例如「10/10 停診」） | 最長 100 字（`ANNOUNCEMENT_REASON_MAX_LENGTH`）。AI 只依它寫，送進模型的只有這一句。衛教與護理師直接寫的公告為空。**1201 迭代 39 起公告不再由 AI 寫，新的一則這一欄一律為空**，舊的照留 |
+| `topic_code` | `TEXT?` | 衛教草稿的主題 | 附錄 C.6 的主題識別碼（衛教題庫 `quiz_topics.code`，`EDU_*`），**只能是啟用中的主題**。刻意不設外鍵，與 `education_contents.topic_code` 同一個寫法。公告為空。挑「最久沒生成過的主題」靠這一欄（~~1201 迭代 39 起不再挑~~：院內衛教改由護理師直接寫，`source = MANUAL` 的院內衛教這一欄必填，由護理師選） |
 | `source` | `TEXT` | 這一則是怎麼來的 | 合法值 `MANUAL`（護理師撰寫，含核准制度以前的全部內容）/ `AI_GENERATED` / `BUNDLED`（隨版本帶入）（`CarouselItemSource`），預設 `MANUAL`；**迭代 20 加** `PATIENT_SELECTED`（病友選的小撇步，建立者是登入不了的系統帳號「病友選的小撇步」） |
 
 **隨版本帶入的草稿**：院內推論端點就位之前（Q-07），衛教草稿由開發端事先生成、存在 `apps/api/src/modules/carousel/marquee-bundle.ts`， **首次啟動時匯入為 `PENDING`、`source = BUNDLED`**，建立者是「隨版本帶入」那個系統帳號。每一則寫一筆 `MARQUEE_DRAFT_IMPORTED` 稽核（記下生成的模型與閘道設定），整批再寫一筆以 `MARQUEE-BUNDLE-<版本>` 為 `target_id` 的——**有這一筆就不再匯入**，護理師全部退回之後重新啟動也不會再倒一次。
