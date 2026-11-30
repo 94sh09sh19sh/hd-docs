@@ -13,7 +13,7 @@
 ## 怎麼用
 
 - 交接當天填空白處，**當場講一次、讓護理長與資訊室各自做一次「啟停」與「斷電之後」**，不是只講；交給護理長與資訊室各一份
-- 交接的方式（再進院現場教，還是用影片教）1118 開會問醫師（《[第五次進院紀錄](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/record-5-1116/index.md)》第 6 節）
+- 交接的方式 **1201 確定再進院現場教**（《[院內主機現況](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-status/index.md)》ST-19），時間醫師在跟護理長確認；1118 開會問的原題在《[第五次進院紀錄](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/record-5-1116/index.md)》第 6 節
 - 院內現況變了（例如平板到床、密碼移交、防毒加了），先改《[院內主機現況與未完成事項](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-status/index.md)》，再改這一份的對應欄位
 
 ## 交接紙
