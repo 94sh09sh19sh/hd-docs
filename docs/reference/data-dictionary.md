@@ -1,6 +1,6 @@
 # 血液透析平板照護輔助系統 — 資料字典
 
-**範圍**：目前資料庫實際蒐集的全部資料 — 111 張表、1178 個欄位、37 個 migration（`init`、`iteration3_closed_network`、`iteration4_ai_content`、`iteration5_help_resolution_shifts_baseline`、`iteration6_carousel_file_import`、`iteration7_update_runs`、`iteration9_navigation_content`、`iteration9_help_category_label`、`iteration10_kiosk_foreground`、`iteration12_kiosk_shell_version`、`iteration14_beds`、`iteration15_hospital_api`、`iteration17_marquee_approval`、`iteration17_7_device_targets`、`iteration17_8_nursing_record_format`、`iteration18_rule_engine`、`iteration18_1_rule_gate`、`iteration19_performance_rewards_external`、`iteration20_gamification_existing`、`iteration21_garden_gifts_shared`、`iteration22_mahjong_trends`、`iteration23_memory_album`、`iteration24_seed_bag_visitors`、`iteration25_emergency_quick_view`、`iteration26_1_dashboard_data`、`iteration26_3_handler_declarations`、`iteration27_1_patient_task_timing`、`iteration28_export_runs`、`iteration29_connect_dots`、`iteration30_4_connect_dots_part_b`、`iteration31_connect_dots_norm`、`iteration32_hospital_files`、`iteration32_1_stale_alert_hours`、`iteration33_help_countdown`、`iteration34_push_to_talk`、`iteration35_bedside_transcript`、`iteration36_feedback_form_url`）
+**範圍**：目前資料庫實際蒐集的全部資料 — 111 張表、1180 個欄位、38 個 migration（`init`、`iteration3_closed_network`、`iteration4_ai_content`、`iteration5_help_resolution_shifts_baseline`、`iteration6_carousel_file_import`、`iteration7_update_runs`、`iteration9_navigation_content`、`iteration9_help_category_label`、`iteration10_kiosk_foreground`、`iteration12_kiosk_shell_version`、`iteration14_beds`、`iteration15_hospital_api`、`iteration17_marquee_approval`、`iteration17_7_device_targets`、`iteration17_8_nursing_record_format`、`iteration18_rule_engine`、`iteration18_1_rule_gate`、`iteration19_performance_rewards_external`、`iteration20_gamification_existing`、`iteration21_garden_gifts_shared`、`iteration22_mahjong_trends`、`iteration23_memory_album`、`iteration24_seed_bag_visitors`、`iteration25_emergency_quick_view`、`iteration26_1_dashboard_data`、`iteration26_3_handler_declarations`、`iteration27_1_patient_task_timing`、`iteration28_export_runs`、`iteration29_connect_dots`、`iteration30_4_connect_dots_part_b`、`iteration31_connect_dots_norm`、`iteration32_hospital_files`、`iteration32_1_stale_alert_hours`、`iteration33_help_countdown`、`iteration34_push_to_talk`、`iteration35_bedside_transcript`、`iteration36_feedback_form_url`、`iteration38_export_hb_compatible`）
 
 **來源**：`apps/api/prisma/schema.prisma`、`apps/api/prisma/migrations/`、`packages/shared/src/constants.ts`、`packages/shared/src/platform.ts`、`packages/shared/src/education.ts`、`packages/shared/src/nursing.ts`、`packages/shared/src/operations.ts`、`packages/shared/src/carousel.ts`、`packages/shared/src/rules.ts`、`packages/shared/src/gamification.ts`、`packages/shared/src/mahjong.ts`、`packages/shared/src/patient-detail.ts`、`packages/shared/src/album.ts`、`packages/shared/src/connect-dots.ts`、`packages/shared/src/performance.ts`、`packages/shared/src/bedside.ts`、`packages/shared/src/data-export.ts`（匯出分類）
 
@@ -8,7 +8,7 @@
 
 ## 摘要
 
-- 目前資料庫實際蒐集的全部資料：111 張表、1178 個欄位、37 個遷移（迭代 27.1 與 32.1 的兩個只改兩個營運參數的值，不動欄位；迭代 36 只在 `operational_settings` 加一欄）；寫的是現況，與 `schema.prisma` 不一致時以後者為準
+- 目前資料庫實際蒐集的全部資料：111 張表、1180 個欄位、38 個遷移（迭代 27.1 與 32.1 的兩個只改兩個營運參數的值，不動欄位；迭代 36 只在 `operational_settings` 加一欄；迭代 38 只在 `export_runs` 加兩欄）；寫的是現況，與 `schema.prisma` 不一致時以後者為準
 - 每個欄位兩欄說明：給人看的（在真實世界是什麼、為什麼蒐集）、給 Agent 的（合法值、誰填、動了會踩到什麼）；1027 起每欄多一格「匯出分類」（研究用資料取出時怎麼處理，第三十一章）
 - 第一～五章是核心：帳號與憑證、主檔、排班與綁定、病人自述內容、稽核軌跡
 - 第六章起依迭代分章，從迭代 3 的系統治理一路到第三十四章迭代 35 的床邊對話記錄與護理人員錄音同意；迭代 31 的常模對照寫在第二十一章（規則引擎）與第二章（病人的教育年數）
@@ -173,7 +173,7 @@ SQLite 沒有嚴格型別（未使用 STRICT 表），欄位可以塞進任何�
 | 欄位 | 型別 | 給人看的說明 | 給 Agent 的說明 | 匯出分類 |
 |---|---|---|---|---|
 | `id` | `TEXT` | 病人的內部識別碼 | 主鍵。**跨表一律用這個**，不要用病歷號串接 | 一般 |
-| `medical_record_no` | `TEXT` UNIQUE | 病歷號。護理師在主控台上是用這個找病人的，蒐集它是為了讓系統對得上醫院既有的病人識別方式 | 唯一鍵。測試環境格式固定為 `HD-TEST-0001`。⛔ 產生測試資料時**只能**用這個合成格式。AI 閘道以 `HD-TEST-` 前綴判定合成資料，**無法證明是合成資料者一律視為真實病人資料**（`isSyntheticMedicalRecordNo`） | 直接識別 |
+| `medical_record_no` | `TEXT` UNIQUE | 病歷號。護理師在主控台上是用這個找病人的，蒐集它是為了讓系統對得上醫院既有的病人識別方式 | 唯一鍵。測試環境格式固定為 `HD-TEST-0001`。⛔ 產生測試資料時**只能**用這個合成格式。AI 閘道以 `HD-TEST-` 前綴判定合成資料，**無法證明是合成資料者一律視為真實病人資料**（`isSyntheticMedicalRecordNo`）。取出時（迭代 38）：假名化級加 `--hb-compatible` 時這一欄換成和實驗室 Hb 資料相同的代號，而不是 `ps-` 代號；只有 1～8 位純數字換得了，有一位不合就整次不取 | 直接識別 |
 | `display_name` | `TEXT` | 病人姓名，護理站畫面與平板歡迎畫面上顯示 | ⛔ 測試環境必為 faker 假名。送進 AI 流程前一律由去識別化移除 | 直接識別 |
 | `birth_date` | `TS?` | 出生日期。臨床上用於基本身分核對 | 選填。只有日期有意義，時間部分忽略 | 準識別 |
 | `gender` | `TEXT?` | 性別 | 選填。seed 產生 `'M'` / `'F'`，**應用層目前未強制列舉**，屬已知粗糙處 | 準識別 |
@@ -2139,7 +2139,7 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | 分類 | 是什麼 | 完整級 | 假名化級 |
 |---|---|---|---|
 | 一般 | 其餘的欄位 | 原值 | 原值；值裡的識別碼（UUID 樣式）換成這一次取出專用的代號，同一次取出裡照樣接得起來 |
-| 直接識別 | 姓名、病歷號、工作識別碼、床號、平板標籤、作業系統帳號、背書人 | 原值 | 整個值換成 `ps-` 代號；同一個值在哪一張表都是同一個代號 |
+| 直接識別 | 姓名、病歷號、工作識別碼、床號、平板標籤、作業系統帳號、背書人 | 原值 | 整個值換成 `ps-` 代號；同一個值在哪一張表都是同一個代號。例外（迭代 38）：加 `--hb-compatible` 時 `patients.medical_record_no` 換成實驗室 Hb 相容代號，跨次取出相同、不記對照表 |
 | 準識別 | 生日、性別、連線位址、瀏覽器資訊 | 原值 | 原值（所以假名化級仍屬個人資料）。**時間欄也都是準識別**，分析一定要用、兩級都照留，所以不逐欄標 |
 | 自由文字 | 人打的字、AI 的提示與輸出 | 原值 | 整欄不出；`--keep-free-text` 才保留 |
 | 刻意不取 | 密碼雜湊、兩種登入憑證、平板金鑰雜湊 | 清空（欄位照列） | 清空（欄位照列） |
@@ -2148,7 +2148,7 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 
 **十二類**（`--category` 收的類名；每張表只歸一類，完整清單用取出指令的 `--list` 印）：病人與療程、病人自述、臨床數值、護理紀錄、衛教與測驗、遊戲、AI、營運與績效、裝置與連線、稽核、系統設定、帳號。
 
-### `export_runs` — 資料取出紀錄（23 欄）
+### `export_runs` — 資料取出紀錄（25 欄）
 
 **蒐集的意義**：研究與模型訓練對臨床資料是目的外利用（規範 11.2、第 20 條），誰在什麼時候、依哪一份核准、取了哪些資料，日後一定會被問。取出指令寫不進資料庫（後端是唯一寫入者），所以由後端從它留下的檔案收。系統管理「資料取出紀錄」頁唯讀呈現，**頁面上沒有取出按鈕**。
 
@@ -2167,6 +2167,8 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | `row_count` | `INT` | 總共幾筆 | — | 一般 |
 | `with_parents` | `BOOL` | 有沒有連同上一層一起取 | — | 一般 |
 | `keep_free_text` | `BOOL` | 假名化級有沒有保留自由文字欄 | — | 一般 |
+| `hb_compatible` | `BOOL` | 病歷號有沒有換成和實驗室 Hb 資料相同的代號 | 迭代 38：指令的 `--hb-compatible`（只給假名化級）。舊版指令寫的行沒有這一欄，收進來當成 false | 一般 |
+| `hb_key_fingerprint` | `TEXT?` | 用的是哪一把實驗室金鑰 | 迭代 38：金鑰指紋，8 碼十六進位；同一把金鑰每次一樣，對得出哪幾次接得起來。**算不回金鑰**，金鑰本身不存任何地方。沒用 Hb 相容模式為空 | 一般 |
 | `source_backup` | `TEXT?` | 從哪一份備份取 | 只記檔名；當下的資料庫為空 | 一般 |
 | `purpose` | `TEXT` | 用途 | 指令的 `--purpose`，照打的字記 | 自由文字 |
 | `approval_no` | `TEXT` | 院方核准文號 | 指令的 `--approval`。**系統不驗真偽，驗的是院方**（Q-39） | 一般 |

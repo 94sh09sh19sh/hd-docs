@@ -48,7 +48,7 @@
 | [護理站登不進去與主機位址](ref-login.md)（[之一、之二：換主機位址](ref-login-switch-ip.md)，`T-xx`） | 護理端開得起來卻登不進去；主機位址要在名稱與 IP 之間換 |
 | [`.env` 怎麼填](ref-env.md)、[第 2 份](ref-env-2.md)（[之一、之二：開發機演練](ref-env-simulation.md)） | 範本多了變數、換版要補行、日後改某一項 |
 | [平板與外殼 App](ref-tablet.md)、[第 2 份](ref-tablet-2.md)、[第 3 份](ref-tablet-3.md)（`Y-xx`、`K-xx`） | 平板佈建、重新佈建、換外殼版本、金鑰、交給護理師的每日一頁 |
-| [取出資料](ref-data-export.md)（`U-xx`） | 院方核准一次研究用的資料取出之後 |
+| [取出資料](ref-data-export.md)（`U-xx`）；子文件《[之一：和實驗室既有的 Hb 假名化資料對上](ref-data-export-hb.md)》（U-10） | 院方核准一次研究用的資料取出之後；要和實驗室既有資料合併時另看之一 |
 | [從零部署本系統](ref-fresh-install.md)（第 1～7 份，`V-xx`；[之一、之二：容器路線的原冊](ref-fresh-install-detail.md)，`W-xx`） | 院內換主機或要在一台空機器上從頭部署 |
 | [現場疑難排解](ref-troubleshooting.md)、[第 2 份](ref-troubleshooting-2.md)（`X-xx`） | 症狀 → 先查什麼 → 怎麼處置的總表 |
 | [AI 閘道](ref-ai-gateway.md)、[第 2 份](ref-ai-gateway-2.md)、[第 3 份](ref-ai-gateway-3.md)（`Z-xx`） | 要接上 GPU 模型、開啟 AI 功能時 |
