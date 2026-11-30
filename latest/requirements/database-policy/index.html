@@ -2438,7 +2438,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.14）
+    異動紀錄（0.1～0.15）
   
 
     
@@ -4053,6 +4053,34 @@
     
   
     4.37 迭代 37：思考型模型——思考開到最高、截斷照實回報
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation-spec/iterations/4-38-iteration-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.38 迭代 38：取出時病歷號換成實驗室 Hb 相容代號
   
 
     
@@ -9526,6 +9554,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 38 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -12751,6 +12807,53 @@
   
   
   
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4_10" id="__nav_8_4_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    取出資料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_4_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    取出資料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../deployment/ref-data-export/" class="md-nav__link">
         
@@ -12768,6 +12871,42 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/ref-data-export-hb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    之一：和實驗室既有的 Hb 假名化資料對上（U-10）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -15785,12 +15924,13 @@
 <li><strong>用途、核准文號、經手人缺一不跑</strong>；系統不驗文號真偽，沒有核准不得執行是院方的規定，手冊寫明</li>
 <li><strong>兩個等級</strong>：完整（原值，只留主機；要搬到院內分析機器須院方核准）；假名化（直接識別欄換成代號、自由文字欄預設移除、精確時間保留）。<strong>假名化仍屬個人資料，不得稱為「去識別化」或「匿名」</strong>；系統不做匿名一級</li>
 <li><strong>假名化的金鑰與對照表只在主機的匯出目錄</strong>，不放進輸出包；每次取出換一把金鑰，所以要合併分析的表必須在同一次取出</li>
+<li><strong>例外：和實驗室既有的 Hb 假名化資料合併（1201 新增，迭代 38）</strong>：假名化級加 <code>--hb-compatible</code>，只有病人表的病歷號換成和實驗室 Hb 資料相同的固定代號，其他欄照上一條。範圍一定要有病人表；病歷號不是 1～8 位純數字的整次不取，由院方決定怎麼處理。金鑰由實驗室的金鑰保管人當場在主機的畫面上輸入，<strong>不存主機、不進任何檔案與紀錄</strong>，紀錄只有算不回金鑰的指紋；這一欄的代號不記對照表。這套代號可還原（認得幾位病人的病歷號就能反推金鑰），比每次換金鑰的代號容易被還原，核准時要讓院方知道；不得與病歷號原值放在一起</li>
 <li><strong>不取的</strong>：密碼雜湊、登入憑證、平板金鑰的雜湊（欄位照列、內容清空）；金鑰資料卷與設定目錄的 <code>.env</code></li>
 <li><strong>院內特定的值不進任何 repo、不進任何文件</strong>：主機位址、目錄實際路徑、核准文號、經手人姓名、假名化金鑰與對照表、任何一次取出的內容</li>
 </ul>
 <h3 id="203-取出紀錄">20.3 取出紀錄<a class="headerlink" href="#203-取出紀錄" title="Permanent link">&para;</a></h3>
 <ul>
-<li>每一次取出都留紀錄：誰、何時、什麼範圍（展開後的表）、哪一級、什麼用途、核准文號、每張表筆數、輸出檔的雜湊</li>
+<li>每一次取出都留紀錄：誰、何時、什麼範圍（展開後的表）、哪一級、什麼用途、核准文號、每張表筆數、輸出檔的雜湊；用了 Hb 相容模式的，另記這一點與金鑰指紋（迭代 38）</li>
 <li>指令把紀錄附加到<strong>備份目錄</strong>的 <code>export-log.jsonl</code>（1027 實作時由匯出目錄改過來：api 只掛備份與設定兩個主機目錄，讀不到匯出目錄，DEP-47）；api 啟動時與每小時收進稽核軌跡與 <code>export_runs</code> 表，收過沒有看紀錄的識別碼，檔案本身不改。api 沒開著時照樣取得出來，紀錄等下次啟動補收</li>
 <li>留存永久（8.2）；護理端系統管理只看得到紀錄，看不到資料</li>
 </ul>

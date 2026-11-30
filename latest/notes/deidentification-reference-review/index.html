@@ -1757,7 +1757,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.14）
+    異動紀錄（0.1～0.15）
   
 
     
@@ -3372,6 +3372,34 @@
     
   
     4.37 迭代 37：思考型模型——思考開到最高、截斷照實回報
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-38-iteration-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.38 迭代 38：取出時病歷號換成實驗室 Hb 相容代號
   
 
     
@@ -9014,6 +9042,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 38 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -12239,6 +12295,53 @@
   
   
   
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4_10" id="__nav_8_4_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    取出資料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_4_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    取出資料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../deployment/ref-data-export/" class="md-nav__link">
         
@@ -12256,6 +12359,42 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/ref-data-export-hb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    之一：和實驗室既有的 Hb 假名化資料對上（U-10）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -13644,7 +13783,7 @@
 <li>判斷一：抓取腳本寫檔時加密、本系統與 APP 組讀檔時解開——<strong>不做</strong>，金鑰與檔案在同一台主機，擋不住進得了主機的人；要加強改做資料夾權限與整顆磁碟加密（第 3 節）</li>
 <li>判斷二：取出那一關整個改用這套——<strong>不整個換</strong>；真要和 Hb 串接，只把病歷號那一欄做成選用模式，金鑰執行時輸入、不存主機（第 4 節）</li>
 <li>判斷三：用這套假名化後把病人資料整份丟進 Claude Code——<strong>不可以</strong>；只給程式、欄位結構與確定不含個資的統計（第 5 節）</li>
-<li>都沒有要改程式；第 4 節的選用模式等研究確定要串接、Q-06 有法務判定才排</li>
+<li>~~都沒有要改程式；第 4 節的選用模式等研究確定要串接、Q-06 有法務判定才排~~ <strong>1201 使用者開口排進來、同日做完（迭代 38）</strong>：取出時假名化級加 <code>--hb-compatible</code>，只有病人表的病歷號換成 Hb 相容代號，金鑰由保管人當場輸入、不存主機（第 4 節末）；用之前照舊要院方核准</li>
 <li>1129 學長提議腳本照這套加密、兩邊解開；APP 組用雙向傳輸線連外網主機，病人在家的食物與血壓傳進內網，透析結束時 LLM 的結果送到病人手機。評估在《之一》：腳本不加密；連線由內網發起、傳進來的先驗；外網與手機改用每支手機配對一次的隨機憑據，和 Hb 串接只做在取出那一關</li>
 </ul>
 <h2 id="1-參考資料是什麼">1. 參考資料是什麼<a class="headerlink" href="#1-參考資料是什麼" title="Permanent link">&para;</a></h2>
@@ -13786,6 +13925,7 @@
 <li>取出紀錄寫明用了 Hb 相容模式；核准時讓院方知道「認得幾位病人的病歷號就能還原」</li>
 </ol>
 <p>另一條路是程式完全不改、由持有金鑰的人在那一台主機重新對應，但這樣病歷號原值得帶過去，資料離開主機時就不是假名化級，不建議。</p>
+<p><strong>1201 實作（迭代 38）</strong>：使用者 1201 指出取出的資料對不上實驗室既有資料，要求照上面的做法加開關，<strong>務必讓之後取出到實驗室研究的資料能跟實驗室既有資料對上</strong>。上面五點全照做，開關叫 <code>--hb-compatible</code>；另加：範圍一定要有病人表、Key 與 Salt 各打兩次、摘要與取出紀錄記一個算不回金鑰的指紋、這一欄的代號不記對照表（兩組對應就能反推金鑰）。運算用合成金鑰與 <code>hash.py</code> 逐筆比對過。規則在《<a href="../../requirements/database-policy/">資料庫使用規範</a>》20.2，做法與驗收在《<a href="../../requirements/implementation-spec/">實作規格書</a>》4.38，院內步驟在部署手冊《<a href="../../deployment/ref-data-export-hb/">取出資料之一</a>》U-10。金鑰保管人同不同意到本系統主機輸入仍待問（《之一》第 5 節 A、B）。</p>
 <h2 id="5-判斷三假名化後把病人資料丟進-claude-code">5. 判斷三：假名化後把病人資料丟進 Claude Code<a class="headerlink" href="#5-判斷三假名化後把病人資料丟進-claude-code" title="Permanent link">&para;</a></h2>
 <p><strong>不可以。</strong> 「方便串接」的意思是同一個病人在各份資料的代號都一樣，這讓資料更容易被拼回是誰，不是更安全。</p>
 <table>

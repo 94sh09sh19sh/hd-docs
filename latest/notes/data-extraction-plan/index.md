@@ -152,6 +152,7 @@ ______________________________________________________________________
 - 代號用 HMAC 產生，金鑰每次取出隨機產生、**只寫在主機的匯出目錄**，要回推真實身分時由院方授權的人在主機上對照；對照表不放進輸出包
 - 不做第三級「匿名」：真正的去識別化要看用途與資料組合判斷，由院方或倫理審查委員會決定，系統不替他們宣稱
 - 1128 評估過改用實驗室 Hb 資料那一套固定金鑰的代號：不整個換，真要串接只把病歷號做成選用模式，見《[固定金鑰假名化程式參考評估](https://94sh09sh19sh.github.io/hd-docs/latest/notes/deidentification-reference-review/index.md)》第 4 節
+- **1201 做了那個選用模式（迭代 38）**：假名化級加 `--hb-compatible`，病人表的病歷號換成和實驗室 Hb 資料相同的代號，跨次取出相同、對得上實驗室既有資料；金鑰由實驗室保管人當場輸入、不存主機，這一欄不記對照表。規則在《[資料庫使用規範](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/database-policy/index.md)》20.2，步驟在部署手冊《[取出資料之一](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-data-export-hb/index.md)》U-10
 
 ### 5.7 驗證
 
