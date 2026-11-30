@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1202 — 照醫師建議，護理端放了意見表單連結（等院內換版）；紙卡先併行
+    1202 — 院內的 AI 寫得出草稿、不再讓護理師等；護理師意見的管道備齊（都等院內換版）
   
 
     
@@ -13646,7 +13646,7 @@
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
 <li>實作規格書 1.1「既有驗收腳本的刻意改動」的永久收入（1015 起），第二次起都寫在這裡</li>
-<li>目前累計三十六次：第二次是迭代 16（1005），最近一次是迭代 37（1201，<code>verify:iteration13:api</code> 的假端點補 <code>/api/show</code>、<code>num_ctx</code> 改 32768）；第三十一～三十五次是 1201 對 git 紀錄補記</li>
+<li>目前累計三十七次：第二次是迭代 16（1005），最近一次是迭代 39（1201，公告與院內衛教改護理師直接寫、護理紀錄建立就排，迭代 4、13、14、14.2、17、17.6、20 共八支跟著改）；第三十一～三十五次是 1201 對 git 紀錄補記</li>
 <li>共同原則：還成立的行為照驗、換一條路驗，檢查內容不放寬</li>
 <li>每一次的格式：一句為什麼要改，再一張「腳本／改了什麼／為什麼不算放寬」的表</li>
 <li>新的一次接在最下面、次數連號；程式註解照舊寫「實作規格書 1.1 第 X 次」</li>
@@ -14567,6 +14567,58 @@
 <td><code>verify:iteration13:api</code> 閘道設定</td>
 <td><code>num_ctx</code> 由 4096 改 32768</td>
 <td>換模型、換方法、端點不通、重新啟動後恢復照驗；4096 裝不下思考額度，照迭代 37 的規則就是設定有誤，跟這支腳本要驗的事無關</td>
+</tr>
+</tbody>
+</table>
+<p><strong>迭代 39 是第三十七次</strong>（1201，commit <code>9ecf2ae</code>；1201 文件收尾時漏記，同日補上）：SRS FR-N17 1201 改寫，跑馬燈的公告與院內衛教不再由 AI 生成、改由護理師直接寫（院內衛教要選附錄 C.6 的主題），簡易版「＋」不再看 AI 開關，退回不再自動補一份；FR-N04 1201 補，護理紀錄一建立就自動排 AI 初稿（實作規格書 4.39）。下面八支寫死了「要 AI 寫公告與衛教」「『＋』只在 AI 開著時出現」「建立後要按才排」，不改就一定不通過。程式註解寫的是「迭代 39 改寫」，沒寫「1.1 第三十七次」。</p>
+<table>
+<thead>
+<tr>
+<th>腳本</th>
+<th>改了什麼</th>
+<th>為什麼不算放寬</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verify:iteration4</code>（後端，事件記錄、依自報預填）</td>
+<td>不再按「要求 AI 草擬」，改驗建立時 <code>latestJob</code> 已排進佇列，再等那一件</td>
+<td>草擬完成、寫回初稿、呼叫紀錄的用途照驗；多驗「建立就排」，比原本嚴；按鈕留作重試，由 <code>verify:iteration39:api</code> 驗</td>
+</tr>
+<tr>
+<td><code>verify:iteration13:api</code>（三種方法寫報告）</td>
+<td>有自動排的那一件就等它，沒排到才按</td>
+<td>「送到推論端點、只送一次」照驗；13:api 要 Docker，1201 沒跑</td>
+</tr>
+<tr>
+<td><code>verify:iteration17:api</code> 驗收 1～4</td>
+<td>「要一份衛教、公告草稿並等它生成」改成「要 AI 寫被擋（400）」＋「護理師直接寫院內衛教」：沒選主題、主題不在附錄 C.6、公告帶主題、病友小撇步、超過字數都擋；待核准的平板收不到；稽核寫出主題；退回後 <code>next</code> 是空的；這一輪新增的跑馬燈 AI 呼叫沒有一筆是公告或衛教</td>
+<td>主題限附錄 C.6、字數上限、待核准不上平板、退回下架、不含病人資料照驗，改成驗新的那條路；被需求拿掉的只有「AI 生成」與「退回自動補一份」</td>
+</tr>
+<tr>
+<td><code>verify:iteration17</code>（靜態）</td>
+<td>「＋」與表單一律出現、「你知道嗎」另要 AI 開著；專業版直接寫不再看 AI；<code>createManual</code> 收公告或院內衛教且院內衛教必選主題；公告的提示函式拿掉；多驗「直接寫可以一步復原」與「升級前排進去的公告與衛教輪到時直接失敗」</td>
+<td>原本的復原、核准時再擋一次字數、不直接碰模型供應者照驗；多兩條</td>
+</tr>
+<tr>
+<td><code>verify:iteration14</code>（簡易版只用既有端點）</td>
+<td>加法清單多 <code>createCarouselItem</code>、<code>marqueeDraftTopics</code>，並驗兩版都用同一支</td>
+<td>兩支都是迭代 17 專業版就有的端點；「簡易版不呼叫清單外的函式」照驗</td>
+</tr>
+<tr>
+<td><code>verify:iteration14-2</code></td>
+<td>「＋」不再看 <code>aiOn</code>；表單預設改公告；用的端點多 <code>createCarouselItem</code></td>
+<td>放的位置、核准可以一步復原照驗</td>
+</tr>
+<tr>
+<td><code>verify:iteration17-6</code></td>
+<td>「＋」在框左欄那一條拿掉「只在 AI 開著」</td>
+<td>位置與不佔清單格子照驗</td>
+</tr>
+<tr>
+<td><code>verify:iteration20</code>（靜態）</td>
+<td>簡易版「你知道嗎」的條件改成 AI 開著且開關開著；生成那一條改認「其他種類直接失敗之後才是 <code>didYouKnowPrompt</code>」</td>
+<td>「開關關著不出現」照驗，多一個 AI 的條件，比原本嚴；「你知道嗎」照舊走同一條背景工作</td>
 </tr>
 </tbody>
 </table>

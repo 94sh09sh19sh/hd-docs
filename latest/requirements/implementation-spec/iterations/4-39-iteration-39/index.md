@@ -58,7 +58,7 @@
 
 **排在哪裡**：沒有相依，做好進下一個 tag（與 32.2～38 同一個）。
 
-**驗收現況（1201）**：`npm run verify:iteration39`（不需後端）六步全部通過，含迭代 14、17、20 的靜態驗收；`npm run verify:iteration39:api` 22 項全部通過（模擬供應者：AI 關著不排、開著建立就排且寫回初稿、自動排的還在排時按鈕 409、做完再按能重寫、依自報預填與結案自動建立的求助處置都排、稽核分得出自動與手動、公告與院內衛教要 AI 寫回 400、院內衛教直接寫、退回不再補、「你知道嗎」照舊）。回歸：`verify:iteration4`、`verify:iteration17:api`、`verify:iteration17-3`、`verify:iteration17-8:api`、`verify:iteration20:api`、`verify:iteration35:api`、`verify:iteration37:api`、`check:all`，以及 14、14.2、15、17、17.1、17.2、17.6、17.7、17.8、20、25、35、36、38 的靜態驗收都通過。`verify:iteration13.ts`、`verify:iteration4.ts`、`verify:iteration17.ts` 照新行為改了預期（13:api 要 Docker，這次沒跑）。簡易版用無頭 Chrome 在 1366×768 截過：院內衛教的表單（主題、標題、內容）放在框裡、整頁不捲動。手動測試在《[迭代 39](https://94sh09sh19sh.github.io/hd-docs/latest/testing/iteration-39/index.md)》（`aw1`～`aw12`）。
+**驗收現況（1201）**：`npm run verify:iteration39`（不需後端）六步全部通過，含迭代 14、17、20 的靜態驗收；`npm run verify:iteration39:api` 22 項全部通過（模擬供應者：AI 關著不排、開著建立就排且寫回初稿、自動排的還在排時按鈕 409、做完再按能重寫、依自報預填與結案自動建立的求助處置都排、稽核分得出自動與手動、公告與院內衛教要 AI 寫回 400、院內衛教直接寫、退回不再補、「你知道嗎」照舊）。回歸：`verify:iteration4`、`verify:iteration17:api`、`verify:iteration17-3`、`verify:iteration17-8:api`、`verify:iteration20:api`、`verify:iteration35:api`、`verify:iteration37:api`、`check:all`，以及 14、14.2、15、17、17.1、17.2、17.6、17.7、17.8、20、25、35、36、38 的靜態驗收都通過。迭代 4、13、17 的後端驗收與 14、14.2、17、17.6、20 的靜態驗收照新行為改了預期，逐支記在《[實作規格書之一](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/implementation-spec-script-changes/index.md)》第三十七次（13:api 要 Docker，這次沒跑）。簡易版用無頭 Chrome 在 1366×768 截過：院內衛教的表單（主題、標題、內容）放在框裡、整頁不捲動。手動測試在《[迭代 39](https://94sh09sh19sh.github.io/hd-docs/latest/testing/iteration-39/index.md)》（`aw1`～`aw12`）。
 
 沒做的：升級前就排在佇列裡的公告與衛教「輪到時直接失敗」只驗了程式碼（靜態），沒有造一件舊工作實際跑一次；`marquee:bundle` 改寫後沒有接實驗室實際生成一次（型別檢查通過）。
 
