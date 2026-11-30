@@ -319,8 +319,8 @@ git clone 下來的原始碼（主機上，本系統自己的目錄）
 |---|---|
 | 要改什麼 | 照上表：`config.yaml` 填 `provider: ollama`、`base_url`、`model`，後端 `LLM_PROVIDER=onprem`，compose 加 `--profile ai`。**不改程式** |
 | `base_url` | Ollama 在同一台主機：`http://host.docker.internal:11434`（容器裡的 `127.0.0.1` 是容器自己；只聽主機本機介面時轉不轉得過去要實測）；在別台：那台的院內位址，**只寫進主機設定目錄與私人紀錄** |
-| `model` | 優先用對方已常駐的模型，不另外要；要換先跟對方協調，否則雙方都要等冷啟動 |
-| 併發與逾時 | 背景佇列維持一次一件、不調高；逾時先照範本實測，不夠兩個一起加大（後端比閘道大） |
+| `model` | 優先用對方已常駐的模型，不另外要；要換先跟對方協調，否則雙方都要等冷啟動。**1201 迭代 37 起思考型模型（gpt-oss 等）可以直接用**，不必另找不思考的模型（5.4「思考型模型」） |
+| 併發與逾時 | 背景佇列維持一次一件、不調高；逾時先照範本實測（迭代 37 起閘道 300、後端 330 秒），不夠兩個一起加大（後端比閘道大） |
 | 先問 | ~~能不能共用、換模型停機會不會通知、主機有沒有 GPU~~（**1125**：學長說那套系統目前沒在用，使用者被指定用同一個端點；應用主機沒有 GPU，語音放推論主機）；剩實際位址、常駐模型與 Ollama 設定（清冊 Q-07 第 6、9 題）；問到之前院內範本照舊留空 |
 | 語音 | Ollama 不提供語音辨識；求助錄音（SRS FR-S20）的辨識端點另計，不開 DEP-16 的例外（1124 使用者定：切句放辨識端點，見 DEP-16），其餘待清冊 Q-41。**1124 迭代 34**：語音閘道 `services/speech-gateway` 已做（compose 的 `ai` profile、不開埠、**不含模型**，切句交給辨識端點）；辨識端點（whisper.cpp server）位址只寫在設定目錄的 `speech-gateway/config.yaml`，公開位址判設定有誤；後端 `SPEECH_GATEWAY_URL` 只准院內位址；`check:egress` 掃語音閘道。院內範本 `config.hospital.example.yaml` 留空等 Q-07。**辨識端點要開 whisper.cpp server 的 VAD 選項**（附 Silero VAD 模型檔），那台機器 **1125 使用者定放推論主機**（院內只有部署主機與推論主機兩台，部署主機沒有 GPU、跑不動；清冊 Q-07 第 11 題）。**1125 迭代 35**：床邊對話走語音閘道的 `/v1/bedside`；語氣與聲音事件的 SenseVoiceSmall 在辨識端點那一台跑官方 `api.py`，位址寫在同一份 `config.yaml` 的 `emotion_endpoint`（一樣只准院內位址，不用就整段刪掉；不通時只少語氣兩欄、其他照回，`/health` 只回報不擋）；後端 `SPEECH_GATEWAY_BEDSIDE_TIMEOUT_SECONDS`（預設 420）要比閘道的 `bedside_timeout_seconds`（300）加語氣端點的時間大 |
 
@@ -335,6 +335,7 @@ git clone 下來的原始碼（主機上，本系統自己的目錄）
 | 生效方式 | 存檔即生效：閘道每個請求比對檔案的修改時間。**不重新啟動閘道、不重建任何映像檔** |
 | 改壞了 | 不沿用舊設定。閘道回「設定有誤」、`/health` 不通過，後端的健康檢查跟著不通過，AI 總開關開不起來 |
 | 後端這一側 | `LLM_ENDPOINT` 指向閘道；**`LLM_MODEL_ID` 留空**，模型只由 `config.yaml` 決定；`LLM_TIMEOUT_SECONDS` 要比 `config.yaml` 的 `timeout_seconds` 大 |
+| 思考型模型（1201，迭代 37） | `reasoning` 不寫＝`auto`：會思考的模型開到最高；送給推論端點的上限是各功能要的回答長度加 `reasoning_budget_tokens`（預設 16384）；`num_ctx` 至少比它多 4096，不夠算「設定有誤」。關不掉思考的模型（gpt-oss）不要寫 `reasoning: off`。被截斷照實回報，後端記成失敗（實作規格書 4.37） |
 | 閘道的映像檔 | 只有程式與鎖定版本的套件，不含設定檔、不含模型；建置時連 Docker Hub、Debian 與 Python 套件來源（Q-32），執行時只連 `config.yaml` 指定的推論端點 |
 
 ---

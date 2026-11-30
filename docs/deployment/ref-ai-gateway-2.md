@@ -175,9 +175,9 @@ nano <指定路徑>/<個人資料夾>/hd-ai-gateway/config.yaml
 | `provider` | `ollama`（先用方法一，langchain-ollama） |
 | `base_url` | Z-08 測通的那一個，例如 `http://host.docker.internal:11434` |
 | `model` | Z-04 挑的那一個，一字不差（含冒號後面的標籤） |
-| 其他 | 範本的預設即可（`temperature: 0.2`、`num_ctx: 8192`、`timeout_seconds: 240`、`health_timeout_seconds: 3`） |
+| 其他 | 範本的預設即可（`temperature: 0.2`、`num_ctx: 32768`、`reasoning_budget_tokens: 16384`、`timeout_seconds: 600`、`health_timeout_seconds: 3`；`reasoning` 不寫＝`auto`）。含迭代 37 的版本起；之前的範本是 `num_ctx: 8192`、`timeout_seconds: 240` |
 
-範本的幾條規則（`config.example.yaml` 的註解）：後端的 `LLM_TIMEOUT_SECONDS` 要比 `timeout_seconds` 大（開發機建議 300），否則後端會先放棄；`health_timeout_seconds` 要比後端的 `LLM_HEALTH_TIMEOUT_SECONDS`（預設 5）小，否則看到的只是「閘道逾時」而不是真正的原因；推論端點要金鑰時才填 `api_key`（Ollama 不需要）。
+範本的幾條規則（`config.example.yaml` 的註解）：後端的 `LLM_TIMEOUT_SECONDS` 要比 `timeout_seconds` 大（開發機建議 630），否則後端會先放棄；`num_ctx` 至少比 `reasoning_budget_tokens` 多 4096，不夠閘道回「設定有誤」；gpt-oss 這類關不掉思考的模型**不要寫 `reasoning: off`**（迭代 37）；`health_timeout_seconds` 要比後端的 `LLM_HEALTH_TIMEOUT_SECONDS`（預設 5）小，否則看到的只是「閘道逾時」而不是真正的原因；推論端點要金鑰時才填 `api_key`（Ollama 不需要）。
 
 存檔。**不必重新啟動容器。**
 

@@ -50,8 +50,12 @@ LlmProviderPort ── HttpLlmProvider ──▶ AI 閘道（services/ai-gateway
 
 - 院內那份 `config.yaml` 填 `provider: ollama`、`base_url`、`model`；Ollama 在同一台主機時 `base_url` 寫 `http://host.docker.internal:11434`（容器裡的 `127.0.0.1` 是容器自己），在別台就寫那台的院內位址（只進主機設定目錄與私人紀錄）
 - 範本 `services/ai-gateway/config.hospital.example.yaml` 現在預設 `provider: openai`、位址與模型留空；**問到 Q-07 第 6、9 題（實際位址、模型）後再改範本**（1125：能共用，學長說那套系統目前沒在用、使用者被指定用同一個端點）（改範本是動 `services/`，照常先問使用者）
-- 共用端點時：優先用對方已常駐的模型、不另外要模型（避免把對方的模型換出去）；背景佇列維持一次一件、不調高併發；逾時先照範本（閘道 120、後端 150 秒）實測，不夠兩個一起加大
+- 共用端點時：優先用對方已常駐的模型、不另外要模型（避免把對方的模型換出去）；背景佇列維持一次一件、不調高併發；逾時先照範本（閘道 120、後端 150 秒；迭代 37 起 300、330 秒）實測，不夠兩個一起加大
 - Ollama 不提供語音辨識；迭代 34 的辨識端點另計（4.34）
+
+**1201 補（迭代 37）**：硬性規則再加一條：
+
+12. **思考型模型的思考與回答分開算**。各項功能的 `maxOutputTokens` 只算回答，思考額度由閘道另加（`config.yaml` 的 `reasoning_budget_tokens`），思考預設開到最高；**被截斷或空白的回答一律是失敗**，不得當成功交出（閘道回 `finish_reason: length`、後端 `HttpLlmProvider` 丟錯）。1201 前閘道一律回 `stop`，gpt-oss 這類模型的空白回答被當成成功（4.37）
 
 ---
 

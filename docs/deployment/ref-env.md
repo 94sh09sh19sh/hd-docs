@@ -199,11 +199,11 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 | `LLM_ENDPOINT` | （空白） |
 | `LLM_API_KEY` | （空白） |
 | `LLM_MODEL_ID` | （空白） |
-| `LLM_TIMEOUT_SECONDS` | `150` |
+| `LLM_TIMEOUT_SECONDS` | `330`（含迭代 37 的 tag 起；`v0.5.0` 的範本是 `150`，照用的是哪一個 tag 的範本） |
 | `LLM_HEALTH_TIMEOUT_SECONDS` | `5` |
 
 - **絕對不要填 `lab`**。實驗室在院外，後端看到 `lab` 會直接拒絕啟動（DEP-40）——那是刻意擋的，不是壞掉。
-- 日後接上院內正式 GPU API 時才改成 `onprem`（`LLM_ENDPOINT` 填 `http://ai-gateway:8000/v1`、以 `--profile ai` 啟動閘道），做法在《[AI 閘道](ref-ai-gateway-3.md)》Z-23。推論端點、模型與參數不寫在這裡，寫在設定目錄底下的 `ai-gateway\config.yaml`；`LLM_MODEL_ID` 接閘道時**留空**（模型只由 `config.yaml` 決定，FR-S13）；`LLM_TIMEOUT_SECONDS` 要比 `config.yaml` 的 `timeout_seconds` 大，否則後端會比閘道先放棄。
+- 日後接上院內正式 GPU API 時才改成 `onprem`（`LLM_ENDPOINT` 填 `http://ai-gateway:8000/v1`、以 `--profile ai` 啟動閘道），做法在《[AI 閘道](ref-ai-gateway-3.md)》Z-23。推論端點、模型與參數不寫在這裡，寫在設定目錄底下的 `ai-gateway\config.yaml`；`LLM_MODEL_ID` 接閘道時**留空**（模型只由 `config.yaml` 決定，FR-S13）；`LLM_TIMEOUT_SECONDS` 要比 `config.yaml` 的 `timeout_seconds` 大，否則後端會比閘道先放棄（迭代 37 起思考開到最高，範本是閘道 300、這裡 330）。
 
 ### 1.9 其他營運參數
 
