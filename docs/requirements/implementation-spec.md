@@ -220,6 +220,8 @@ request to https://binaries.prisma.sh/... failed, reason: getaddrinfo ENOTFOUND 
 | 4.37 | [迭代 37：思考型模型——思考開到最高、截斷照實回報（1201 新增，1201 完成）](implementation-spec/iterations/4-37-iteration-37.md) |
 | 4.38 | [迭代 38：取出時病歷號換成實驗室 Hb 相容代號（1201 新增，1201 完成）](implementation-spec/iterations/4-38-iteration-38.md) |
 | 4.39 | [迭代 39：跑馬燈不等 AI、護理紀錄初稿提早算（1201 新增，1201 完成）](implementation-spec/iterations/4-39-iteration-39.md) |
+| 4.40 | [迭代 40：稽核批次 A——資料不寫到錯的病人、求助一定有人看到（1202 新增，1202 完成）](implementation-spec/iterations/4-40-iteration-40.md) |
+| 4.41 | [迭代 41：稽核批次 B——升級與還原不會壞在半路（1202 新增，1202 完成）](implementation-spec/iterations/4-41-iteration-41.md) |
 
 ## 5. 每次迭代開始前，Agent 應自我檢查
 

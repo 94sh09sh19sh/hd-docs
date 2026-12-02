@@ -49,13 +49,12 @@ Get-Content "$root\backups\<備份檔名>.sha256"
 2. 停後端、把新版的資料庫移到旁邊、還原更新前備份、啟動（第二、三條各是一整行）：
 
    ```powershell
-   docker compose --env-file $cfg stop api
-   docker compose --env-file $cfg run --rm --no-deps --entrypoint sh api -c "mkdir -p /data/before-rollback && mv /data/hd.db /data/hd.db-wal /data/hd.db-shm /data/before-rollback/ 2>/dev/null; ls -l /data/before-rollback"
+   docker compose --env-file $cfg rm --stop --force api docker compose --env-file $cfg run --rm --no-deps --entrypoint sh api -c "mkdir -p /data/before-rollback && mv /data/hd.db /data/hd.db-wal /data/hd.db-shm /data/before-rollback/ 2>/dev/null; ls -l /data/before-rollback"
    docker compose --env-file $cfg run --rm --no-deps api node_modules/.bin/ts-node --project apps/api/tsconfig.json apps/api/scripts/restore-backup.ts --from /backups/<備份檔名> --to /data/hd.db --sha256 <雜湊>
    docker compose --env-file $cfg up -d
    ```
 
-   `hd.db` 與 `-wal`、`-shm` 是一組，三個一起移（DEP-09）；`ls -l` 印得出移過去的檔才往下。
+   `hd.db` 與 `-wal`、`-shm` 是一組，三個一起移（DEP-09）；`ls -l` 印得出移過去的檔才往下。第一條是停掉並移除 `api` 容器（1202 迭代 41 起，原本是 `stop api`）：只是停著的話，Docker Desktop 中途重新啟動會把它帶回來，開著 `/data` 裡的資料庫。
 
 3. W-19 ③ 有把閘道一起換新版的話，閘道也退回：`docker compose --env-file $cfg --profile ai up -d ai-gateway`
 
@@ -63,7 +62,7 @@ Get-Content "$root\backups\<備份檔名>.sha256"
 
 | 看什麼 | 應該是 |
 |---|---|
-| 還原輸出 | `[2]` 之後有 `✓ 與備份歷程上的紀錄相符`、`[4] 完整性檢查：ok`、`[5] 下一步：還原的就是 DATABASE_URL 指向的正本，直接啟動服務即可。` |
+| 還原輸出 | `[2]` 之後有 `✓ 與備份歷程上的紀錄相符`、`[4] 完整性檢查：ok`，最後一段：退回的舊 tag 是 1202（迭代 41）以前的印 `[5] 下一步：還原的就是 DATABASE_URL 指向的正本，直接啟動服務即可。`；之後的印 `[5] 版本：備份與目前程式的遷移一致。還原的就是 DATABASE_URL 指向的正本，直接啟動服務即可。` |
 | `docker ps` | `api`、`nurse-web`、`patient-web` 的映像檔是 `hd-tablet-care:<舊 tag>` |
 | 護理端 | 版本標記是舊版；護理站 Ctrl＋F5 後登得進去 |
 | 抓取腳本 | 不受影響、照跑（它是主機上的排程，不在 compose 裡） |
@@ -79,7 +78,11 @@ Get-Content "$root\backups\<備份檔名>.sha256"
 
 | 症狀 | 處置 |
 |---|---|
-| `還原中止：目的檔 hd.db 已存在；還原不覆蓋任何既有檔案，請換一個路徑` | 第二條沒把 `hd.db` 移走：多半是 `stop api` 沒成功、或打錯。看第二條 `ls -l` 的輸出，重打第一、二條 |
+| `還原中止：目的檔 hd.db 已存在；還原不覆蓋任何既有檔案，請換一個路徑` | 第二條沒把 `hd.db` 移走：多半是第一條沒成功、或打錯。看第二條 `ls -l` 的輸出，重打第一、二條 |
+| `還原中止：目的地旁邊還有 hd.db-wal…`（迭代 41 起） | 第二條只移走了主檔，`-wal`／`-shm` 還在：留著會被套用到還原出來的檔上。重打第二條，`ls -l` 要看得到三個檔 |
+| `[5] 版本：這份備份比目前的程式舊，還有 N 個遷移沒有套用…`（迭代 41 起） | 執行還原的是新版映像檔：第 1 步的 `HD_IMAGE_TAG` 沒改回舊 tag、或改了沒存。還原本身已完成，**不要**再跑一次還原；改好 `.env` 後直接打第四條 `up -d`，`docker ps` 看到舊 tag 才算數 |
+| `[5] 版本：這份備份比目前的程式新…` | 拿錯備份（拿到新版之後拍的）。`docker compose --env-file $cfg rm --stop --force api`，把剛還原的 `hd.db` 也移到旁邊，換成 `hd-before-update-*` 那一份重做第二、三條 |
+| 還原輸出有「備份裡有 N 個開始了沒做完的遷移」 | 這份備份是在遷移中途拍的，不能用。**停手**，打電話給開發端 |
 | `還原中止：找不到備份檔 …` | 檔名打錯（要含 `.db` 的整個檔名），或用了 Git Bash |
 | `還原中止：SHA-256 與備份歷程上的紀錄不符，備份檔可能已損毀或被更動` | 雜湊抄錯；用 `Get-Content` 那一條重新複製。還是不符就打電話給開發端，不要換別份硬還原 |
 | `還原中止：完整性檢查未通過：…` | 那份備份壞了。**停手**，`/data/before-rollback/` 不要動，打電話給開發端 |

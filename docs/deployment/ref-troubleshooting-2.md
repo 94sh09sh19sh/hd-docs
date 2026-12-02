@@ -128,7 +128,7 @@
 |---|---|
 | **這是正確行為** | 更新期間的寫入會落在備份與遷移之間的空窗裡 |
 | **處置** | `.\scripts\service-stop.ps1`，確認行程數 0 再重跑 |
-| **容器路線** | ✓ 適用。訊息是 `更新中止：後端服務還在執行`：先 `docker compose --env-file $cfg stop api` 再重跑；**不要加 `--allow-running`**，那是演練用的（《[本系統換版與退回](ref-upgrade.md)》W-19 ④） |
+| **容器路線** | ✓ 適用。訊息是 `更新中止：後端服務還在執行`：先 `docker compose --env-file $cfg rm --stop --force api` 再重跑；**不要加 `--allow-running`**，那是演練用的（《[本系統換版與退回](ref-upgrade.md)》W-19 ④） |
 
 ### X-30 更新停在備份那一步
 
