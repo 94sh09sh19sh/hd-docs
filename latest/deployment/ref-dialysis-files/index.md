@@ -160,7 +160,7 @@ docker compose --env-file $cfg exec -T api node apps/api/dist/hospital-api-probe
 系統管理 → 稽核軌跡：
 
 - **「院方資料格式不符，該次透析未寫入」**（卡片表格的「格式不符」欄也是這個數）：🏥 應該沒有；有的話抄原因（不含病歷號），多半是床號或療程欄位對不上，回來看。🧪 每一輪都會有 1 筆，是模擬資料故意放的壞資料（模擬辛，每列少兩欄），正常
-- **「院方 API：整批未寫入，共 1 處問題。第 1 列 value：目標脫水量超出可接受的範圍 0～8000 mL」**（1116 院內看到很多筆）：**不擋、不停用**。被擋的只有那位病人那一次的四個數值（理想體重、目標脫水量、結束體重、實際脫水量），療程、床位、生命徵象照常寫；每 3 分鐘重讀一次就再記一筆，所以很多筆。**含迭代 32.2 的版本換上之後**（1124 做完，下一個 tag）：超出範圍的照院方的值寫，這一句不再出現；只剩「目標脫水量是負數」或「目標脫水量的值讀不懂」這類，被擋的只有那一個值，另外三個照寫。查是負的還是太大（只印次數與最小最大，不印病人）：
+- **「院方 API：整批未寫入，共 1 處問題。第 1 列 value：目標脫水量超出可接受的範圍 0～8000 mL」**（1116 院內看到很多筆）：**不擋、不停用**。被擋的只有那位病人那一次的四個數值（理想體重、目標脫水量、結束體重、實際脫水量），療程、床位、生命徵象照常寫；每 3 分鐘重讀一次就再記一筆，所以很多筆。**含迭代 32.2 的版本換上之後**（1124 做完，下一個 tag）：超出範圍的照院方的值寫，這一句不再出現；只剩「目標脫水量是負數」或「目標脫水量的值讀不懂」這類，被擋的只有那一個值，另外三個照寫。**含迭代 42 的版本換上之後**（1202 做完，下一個 tag）：超出可能範圍的（目標、實際脫水量大於 8000 mL，理想、結束體重小於 20 或大於 200 kg）照寫，但多一筆 **「院方數值超出可能範圍」**（只寫欄位、不寫值，同一次療程同一個值只一筆）、護理端那一床標「院方數值待確認」、病人平板那個數字底下一行「請護理師幫您確認」——**不擋、不停用**，請護理師向院方確認後改正，改正後 3 分鐘內標示自己消失；結束體重這樣填錯不會自動下機，過了預計結束照「待確認下機」點。查是負的還是太大（只印次數與最小最大，不印病人）：
 
 ```
 docker compose --env-file $cfg exec -T api node -e "const f=require('./apps/api/dist/modules/hospital-sync/hospital-files.js'),p=require('./apps/api/dist/modules/hospital-sync/hospital-api.format.js');(async()=>{const d=await f.readDialysisDay(process.env.HOSPITAL_DIALYSIS_LIST_DIR,p.hospitalLocalDate(new Date()));const v=p.validateRows(f.mergeDialysisSegments(d.segments)).dialyses.map(x=>x.ufTargetMl).filter(x=>x!==null);console.log('dialyses',v.length,'negative',v.filter(x=>x<0).length,'over8000',v.filter(x=>x>8000).length,'min',Math.min(...v),'max',Math.max(...v))})()"

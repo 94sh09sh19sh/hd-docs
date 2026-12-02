@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1202 — 院內的 AI 寫得出草稿、不再讓護理師等；護理師意見的管道備齊（都等院內換版）
+    1202 — 全專案檢查後最要緊的先修好、院方數值填錯會標示；院內的 AI 寫得出草稿（都等院內換版）
   
 
     
@@ -10299,6 +10299,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-42/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 42 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15837,6 +15865,7 @@
 </tbody>
 </table>
 <p><strong>數字</strong>：五格，脈搏、透析前體重、理想體重、相差、目標脫水量。每格是名稱（20px）、數值（數值字級）、資料時間（20px）。 <strong>藍本的紅綠色與「輕／重」橫條不搬</strong>——顏色與橫條會把數字變成評語。相差寫 <code>+2.4</code>、<code>-0.3</code>，不寫「多」「少」「超過」。體重與脫水量一律以<strong>公斤</strong>寫到小數一位：院方 API 的脫水量是公升，1 公升約 1 公斤，而病人與醫護口頭說的是「今天脫幾公斤」。讀到 0 的那一格不出現，沒有值的格子不留空殼。</p>
+<p><strong>院方數值明顯填錯</strong>（1202，迭代 42）：理想體重、目標脫水量超出可能範圍（後端判斷，<code>PanelNumber.toConfirm</code>）時，原值照顯示，數字底下多一行「請護理師幫您確認」（<code>PANEL_NUMBER_TO_CONFIRM_NOTE</code>，<code>.panel-number-note</code>）：最小字級、墨色，<strong>不用紅色、不閃動、不寫「錯誤」或「填錯」</strong>——那是評語，病人要做的只是告訴護理師。理想體重明顯填錯時「相差」那一格不出現（衍生值不是院方原值）。平板不自己判斷。1280×800 加這一行不捲動；文案請長者看過（Q-31）</p>
 <p><strong>單位一律中文</strong>：脫水量與體重「公斤」、脈搏「次／分」，<strong>血壓「毫米汞柱」</strong>（1025 迭代 27.2 補，1027 實作；原本漏寫）。不用 mmHg 這類英文縮寫。圖的單位寫在標題右邊、小一級（<code>LineChart</code> 的 <code>unit</code>）；線尾的數字不帶單位。</p>
 <p><strong>跑馬燈</strong>（<code>Marquee.tsx</code>）：</p>
 <table>
@@ -16547,6 +16576,7 @@
 <li><strong>右上角是床號</strong>，字級與原本的床號相同（<code>--t-bed-no</code>）。接了院方資料：正在服務病人的平板標院方的那一床（配好的當下後端就把平板放過去），沒在用的不標；沒接：平板設在哪一床標哪一床，床號是一顆按鈕，點了長出床號列、再點一床就換（要有裝置管理權限）</li>
 <li>左上角是狀態圖示與序號，後面接平板的警示（離線、尚未佈建、跳出固定畫面、版本）。沒在用叫「<strong>空著</strong>」、畫平板、虛線框</li>
 <li>格子裡其餘與床位格相同：病人（拖到候床或下機）與進度條、待確認下機、求助、院方床位有問題、只在這一床播的內容。<strong>樣式沿用 <code>.bed</code> 那一套</strong></li>
+<li><strong>院方數值待確認</strong>（1202，迭代 42）：這一床的院方數值有明顯填錯的（<code>PatientLiveState.hospitalValuesToConfirm</code>），格子多一行 <code>bed-note</code>：<code>file-question-mark</code>＋「院方數值待確認」（注意色）；滑鼠停留寫是哪幾個值。只是一行狀態：不響聲、不跳通知、不進求助橫幅、不是按鈕。專業版即時總覽同一列一個 <code>pill-warn</code>，總覽螢幕模式狀態列接「・院方數值待確認」；床邊前速覽那一格後面加「（待確認）」，理想體重明顯填錯時不算差</li>
 <li><strong>右邊只剩兩框</strong>：病人、公告與院內衛教。平板框（平板就在中間）與當班護理師框（床位分配到專業版）拿掉，兩框的底色一起拿掉</li>
 <li>公告與院內衛教拖到<strong>有床號的平板</strong>＝只在它那一床播；沒有床號的平板拿著內容時不亮（<strong>1007 迭代 17.7 改寫，見本節最後</strong>）</li>
 <li>沒有平板、院方資料說正在透析的病人：原本畫在床上，改成在<strong>病人框最上面</strong>，角落標 <code>activity</code>；過了預計結束很久的改標 <code>clock-alert</code>，拖到「下機」就是確認</li>
@@ -17001,6 +17031,7 @@
 <p>病人端另有：<code>house</code> 回首頁、~~<code>clock</code> 療程時間~~（1025 迭代 27.2 拿掉，進度條改寫字；1027 已從登記表拿掉）、 <code>laugh</code>／<code>smile</code>／<code>meh</code>／<code>frown</code>／<code>angry</code> 心情的五個等級、<code>circle</code> 選項「沒有」、<code>square</code>／<code>square-check</code> 複選、 <code>lightbulb</code> 說明（點開看更多），以及求助類別（下一段）。 <strong>1010 迭代 20 補</strong>：<code>book-heart</code> 我的衛教小本子、<code>users</code> 病友小撇步（我也是這樣做的；護理端核准清單的病友小撇步也用它）；兩端共用的貼圖 <code>heart</code> 送你一顆愛心、<code>thumbs-up</code> 給你按個讚、<code>sun</code> 祝你今天好心情、<code>hand-heart</code> 我們都在這裡，<code>message-square-heart</code> 護理師回你的一句話（預設回覆）；護理端另有 <code>scroll-text</code> 跑馬燈的「你知道嗎」。 <strong>1011 迭代 22 補</strong>（病人端）：<code>grid-2x2</code> 麻將連連看（遊戲選單、開一桌）、<code>scan-search</code> 麻將的提示（框出一對可以消的牌）、<code>calendar-check</code> 今日牌局。<code>lightbulb</code> 已經是「說明（點開看更多）」、<code>layout-grid</code> 已經是護理端的「全部床位」，所以不用它們。</p>
 <p><strong>1011 迭代 23 補</strong>（病人端）：<code>album</code> 老台灣記憶相簿（遊戲選單、翻開相簿）、<code>skip-forward</code> 跳過這張、三個回憶小貼紙 <code>hand</code> 我用過、<code>house-heart</code> 我家也有、<code>user-round</code> 想起某個人。<code>house</code> 已經是「回首頁」、<code>users</code> 已經是「病友小撇步」、<code>book-image</code> 已經是「台灣花卉圖鑑」，所以不用它們。<strong>1018 迭代 24.4</strong>：<code>book-image</code> 改叫「圖鑑」，相簿的「我的相簿」也用它（同一個意思：自己收集的東西），沒有新的圖示。</p>
 <p><strong>1202 迭代 40 補</strong>（病人端）：<code>bell-electric</code> 請按床邊呼叫鈴（平板通知不到、或求助送出後護理站一直沒回應；畫的是牆上的電鈴）。用在求助畫面那一句、求助區的「沒人接手」、基本資訊區的「護理站未回應」三處。<code>bell-ring</code> 已經是「求助（通知護理站）」、<code>hourglass</code> 已經是「等待中」，所以不用它們。</p>
+<p><strong>1202 迭代 42 補</strong>（護理端）：<code>file-question-mark</code> 院方數值待確認（院方的體重或脫水量超出可能範圍；畫的是文件加問號）。用在簡易版平板格的那一行。<code>clock-alert</code> 已經是「待確認下機」、<code>refresh-cw-off</code> 已經是「院方資料未更新」、<code>message-circle-question</code> 已經是「其他（請說明）」，所以不用它們。</p>
 <p><strong>1027 迭代 29 補</strong>（病人端）：<code>waypoints</code> 連點成畫（遊戲選單、開始一盤；畫的是幾個點連成一條線）。<code>grid-2x2</code> 已經是「麻將連連看」，所以不用它。</p>
 <p><strong>1015 迭代 25 補</strong>（護理端，1018 登記進 <code>sync-icons.mjs</code>）：<code>id-card</code> 床邊前速覽（簡易版已接手的格子上重開、專業版緊急通報頁的「病人簡介」）。<code>clipboard-list</code> 已經是「透析前問卷」、<code>user-check</code> 已經是「護理師已接手」，所以不用它們。</p>
 <p><strong>1010 迭代 21 補</strong>（病人端）：<code>gamepad-2</code> 遊戲（基本資訊區的遊戲圖示與遊戲選單）、<code>sprout</code> 透析小花園、<code>droplet</code> 澆水（<code>droplets</code> 已經是護理端的「生理食鹽水回填」，所以用單一顆的）、<code>book-image</code> 台灣花卉圖鑑、<code>trees</code> 大家的花園、<code>gift</code> 送花給護理站、<code>history</code> 以前的花園；護理端 <code>flower-2</code> 病人送給護理站的花。同日修好圖示產生器的一個舊問題：屬性名稱帶數字的（<code>&lt;line&gt;</code> 的 <code>x1</code>、<code>y2</code>）原本被漏掉，<code>line</code> 畫不出來；護理端的 <code>badge-alert</code>、<code>user-plus</code>、<code>unlink</code> 因此補回原本少掉的幾筆線。</p>
@@ -17179,6 +17210,12 @@
 <td>注意</td>
 <td><code>unlink</code>（斷開的鏈）</td>
 <td>護理端床位格、病人框</td>
+</tr>
+<tr>
+<td>院方數值待確認（迭代 42）</td>
+<td>注意</td>
+<td><code>file-question-mark</code>（文件加問號）</td>
+<td>護理端簡易版平板格</td>
 </tr>
 </tbody>
 </table>
@@ -17471,6 +17508,11 @@
 <td>3.5.4、4.4 接緊急通報先開床邊前速覽、頂端求助橫幅的修剪（1018 迭代 25）</td>
 <td>護理端 <code>bedside-brief.tsx</code>（速覽與折線圖，兩版共用）、<code>simple/Workbench.tsx</code> 的 <code>briefId</code> 與 <code>.wb-brief-layer</code>、<code>simple/TabletCell.tsx</code> 的 <code>onOpenBrief</code> 與 <code>.bed-brief</code>、<code>pages/HelpRequestsPage.tsx</code> 的「病人簡介」、<code>realtime-context.tsx</code> 的 <code>pruneAlerts</code>；後端 <code>help-bedside.service.ts</code></td>
 <td><code>verify:iteration25</code>：修剪實際跑七種情形、紅框與格子只開速覽、整個簡易版只有速覽呼叫確認、速覽的格子位置與不捲動、樣式沒有語意色、用字沒有判讀；<code>verify:iteration25:api</code>：速覽的數值與模擬院方資料逐欄一致</td>
+</tr>
+<tr>
+<td>2.5、3.5.3 院方數值明顯填錯的兩端標示（1202 迭代 42）</td>
+<td>判斷只在 <code>@hd/shared</code> 的 <code>hospitalValueImplausible()</code>；病人端 <code>TodayPanel.tsx</code> 的 <code>.panel-number-note</code>；護理端 <code>simple/TabletCell.tsx</code>、<code>pages/OverviewPage.tsx</code>、<code>pages/WallDisplayPage.tsx</code>、<code>bedside-brief.tsx</code>，狀態在 <code>status-visuals.ts</code> 的 <code>HOSPITAL_VALUE_CONFIRM_VISUAL</code></td>
+<td><code>verify:iteration42</code>：兩端前端不各自判斷、病人端只多一行字且不用紅色不閃動、字在自帶字型裡、護理端三處標示不響聲不進求助橫幅、圖示登記；<code>verify:iteration42:api</code>：假院方 API 上兩端實際帶到</td>
 </tr>
 <tr>
 <td>4.6 圖示（0926）</td>

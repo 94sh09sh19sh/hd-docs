@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1202 — 院內的 AI 寫得出草稿、不再讓護理師等；護理師意見的管道備齊（都等院內換版）
+    1202 — 全專案檢查後最要緊的先修好、院方數值填錯會標示；院內的 AI 寫得出草稿（都等院內換版）
   
 
     
@@ -9904,6 +9904,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iteration-42/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 42 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -14802,7 +14830,7 @@
 <p>對應《實作規格書》4.32.2：院方資料這條路只擋負數與讀不懂的值，四個值分開判斷；人工輸入與檔案匯入的範圍照舊。沒有遷移。改值的做法與 <code>ap5</code> 相同：把 <code>&lt;模擬資料夾&gt;/dialysis-list/</code> 當月檔的最後一段整段複製到檔尾，<code>Date:</code> 改成晚幾秒，再改那一段裡模擬甲每一列的第 16 欄（目標脫水量，公升）；存檔時最後要換行，不然會被當成寫到一半。模擬院方 API 下一輪會再寫正常的值蓋過去，看完之前先停掉它。</p>
 </blockquote>
 <ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>ap25</code> <strong>［開發機→平板→護理端］</strong> 🛠 模擬甲的第 16 欄改成 <code>74.6</code>，按「立即同步」。 → 成功；模擬甲的平板「本次透析」面板目標脫水量寫 <strong>74.6 公斤</strong>，理想體重照舊；五格數字都在格子裡、整頁不捲動；脫水量圖的「預計」虛線照舊是設定脫水量。選單 →「臨床數值」→ 模擬甲：目標脫水量 74600 mL、來源「院方 API」。稽核軌跡<strong>沒有</strong>「目標脫水量超出可接受的範圍」。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>ap25</code> <strong>［開發機→平板→護理端］</strong> 🛠 模擬甲的第 16 欄改成 <code>74.6</code>，按「立即同步」。 → 成功；模擬甲的平板「本次透析」面板目標脫水量寫 <strong>74.6 公斤</strong>，理想體重照舊；五格數字都在格子裡、整頁不捲動；脫水量圖的「預計」虛線照舊是設定脫水量。選單 →「臨床數值」→ 模擬甲：目標脫水量 74600 mL、來源「院方 API」。稽核軌跡<strong>沒有</strong>「目標脫水量超出可接受的範圍」。<strong>迭代 42 起</strong>（1202）：74.6 公升超出可能範圍，算「明顯填錯」——面板那一格底下多一行「請護理師幫您確認」，護理端那一床標「院方數值待確認」，稽核多一筆「院方數值超出可能範圍」（不寫值）；原值照顯示不變，見《<a href="../iteration-42/">迭代 42</a>》<code>az3</code>～<code>az7</code>。</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>ap26</code> <strong>［開發機→平板→護理端］</strong> 🛠 同一欄改成 <code>-1.2</code>，按「立即同步」。 → 成功；面板的目標脫水量照舊是上一個值（74.6，負數沒寫進去），理想體重照舊；稽核軌跡多一筆「院方 API：整批未寫入，共 1 處問題。第 1 列 value：目標脫水量是負數」，句子裡<strong>沒有</strong> -1.2 這個值。</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>ap27</code> <strong>［護理端］</strong> 選單 →「臨床數值」→ 人工輸入，模擬甲、目標脫水量 <code>74600</code>。 → 被擋：「目標脫水量 74600 超出可接受的輸入範圍 0～8000 mL（請確認是否漏打或多打小數點）」，什麼都沒寫進去（人工輸入照舊擋）。</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>ap28</code> <strong>［開發機］</strong> 🛠 跑 <code>npm run verify:iteration32-2</code>（不需要後端，五步：只擋負數與讀不懂的值、四個值分開送、人工輸入與檔案匯入照舊、讀到 0 與用到這四個值的地方、介面檢查與 32、32.1 的驗收）與 <code>npm run verify:iteration32-2:api</code>（要 Prisma、不必開後端，五步：接假的院方 API 兩輪、被擋的稽核、病人端面板 74.6、下機的四個值、人工輸入照舊擋）。 → 兩支都全部通過。</li>
