@@ -260,6 +260,8 @@
 
 **數字**：五格，脈搏、透析前體重、理想體重、相差、目標脫水量。每格是名稱（20px）、數值（數值字級）、資料時間（20px）。 **藍本的紅綠色與「輕／重」橫條不搬**——顏色與橫條會把數字變成評語。相差寫 `+2.4`、`-0.3`，不寫「多」「少」「超過」。體重與脫水量一律以**公斤**寫到小數一位：院方 API 的脫水量是公升，1 公升約 1 公斤，而病人與醫護口頭說的是「今天脫幾公斤」。讀到 0 的那一格不出現，沒有值的格子不留空殼。
 
+**院方數值明顯填錯**（1202，迭代 42）：理想體重、目標脫水量超出可能範圍（後端判斷，`PanelNumber.toConfirm`）時，原值照顯示，數字底下多一行「請護理師幫您確認」（`PANEL_NUMBER_TO_CONFIRM_NOTE`，`.panel-number-note`）：最小字級、墨色，**不用紅色、不閃動、不寫「錯誤」或「填錯」**——那是評語，病人要做的只是告訴護理師。理想體重明顯填錯時「相差」那一格不出現（衍生值不是院方原值）。平板不自己判斷。1280×800 加這一行不捲動；文案請長者看過（Q-31）
+
 **單位一律中文**：脫水量與體重「公斤」、脈搏「次／分」，**血壓「毫米汞柱」**（1025 迭代 27.2 補，1027 實作；原本漏寫）。不用 mmHg 這類英文縮寫。圖的單位寫在標題右邊、小一級（`LineChart` 的 `unit`）；線尾的數字不帶單位。
 
 **跑馬燈**（`Marquee.tsx`）：
@@ -579,6 +581,7 @@
 - **右上角是床號**，字級與原本的床號相同（`--t-bed-no`）。接了院方資料：正在服務病人的平板標院方的那一床（配好的當下後端就把平板放過去），沒在用的不標；沒接：平板設在哪一床標哪一床，床號是一顆按鈕，點了長出床號列、再點一床就換（要有裝置管理權限）
 - 左上角是狀態圖示與序號，後面接平板的警示（離線、尚未佈建、跳出固定畫面、版本）。沒在用叫「**空著**」、畫平板、虛線框
 - 格子裡其餘與床位格相同：病人（拖到候床或下機）與進度條、待確認下機、求助、院方床位有問題、只在這一床播的內容。**樣式沿用 `.bed` 那一套**
+- **院方數值待確認**（1202，迭代 42）：這一床的院方數值有明顯填錯的（`PatientLiveState.hospitalValuesToConfirm`），格子多一行 `bed-note`：`file-question-mark`＋「院方數值待確認」（注意色）；滑鼠停留寫是哪幾個值。只是一行狀態：不響聲、不跳通知、不進求助橫幅、不是按鈕。專業版即時總覽同一列一個 `pill-warn`，總覽螢幕模式狀態列接「・院方數值待確認」；床邊前速覽那一格後面加「（待確認）」，理想體重明顯填錯時不算差
 - **右邊只剩兩框**：病人、公告與院內衛教。平板框（平板就在中間）與當班護理師框（床位分配到專業版）拿掉，兩框的底色一起拿掉
 - 公告與院內衛教拖到**有床號的平板**＝只在它那一床播；沒有床號的平板拿著內容時不亮（**1007 迭代 17.7 改寫，見本節最後**）
 - 沒有平板、院方資料說正在透析的病人：原本畫在床上，改成在**病人框最上面**，角落標 `activity`；過了預計結束很久的改標 `clock-alert`，拖到「下機」就是確認
@@ -780,6 +783,8 @@
 
 **1202 迭代 40 補**（病人端）：`bell-electric` 請按床邊呼叫鈴（平板通知不到、或求助送出後護理站一直沒回應；畫的是牆上的電鈴）。用在求助畫面那一句、求助區的「沒人接手」、基本資訊區的「護理站未回應」三處。`bell-ring` 已經是「求助（通知護理站）」、`hourglass` 已經是「等待中」，所以不用它們。
 
+**1202 迭代 42 補**（護理端）：`file-question-mark` 院方數值待確認（院方的體重或脫水量超出可能範圍；畫的是文件加問號）。用在簡易版平板格的那一行。`clock-alert` 已經是「待確認下機」、`refresh-cw-off` 已經是「院方資料未更新」、`message-circle-question` 已經是「其他（請說明）」，所以不用它們。
+
 **1027 迭代 29 補**（病人端）：`waypoints` 連點成畫（遊戲選單、開始一盤；畫的是幾個點連成一條線）。`grid-2x2` 已經是「麻將連連看」，所以不用它。
 
 **1015 迭代 25 補**（護理端，1018 登記進 `sync-icons.mjs`）：`id-card` 床邊前速覽（簡易版已接手的格子上重開、專業版緊急通報頁的「病人簡介」）。`clipboard-list` 已經是「透析前問卷」、`user-check` 已經是「護理師已接手」，所以不用它們。
@@ -830,6 +835,7 @@
 | 待確認下機（迭代 15） | 注意 | `clock-alert`（時鐘加驚嘆號） | 護理端床位格 |
 | 院方資料未更新（迭代 15） | 注意 | `refresh-cw-off`（被斜線劃掉的雙箭頭圈） | 護理端簡易版上面那一條 |
 | 沒有自動接上（迭代 15） | 注意 | `unlink`（斷開的鏈） | 護理端床位格、病人框 |
+| 院方數值待確認（迭代 42） | 注意 | `file-question-mark`（文件加問號） | 護理端簡易版平板格 |
 
 - **病人端「紅色只給求助」這一條不變**。病人端的求助區是唯一的警示色；其他狀態用注意色與完成色
 - 護理端的緊急床位格有**一次性**的進場強調（三次閃爍後停住），之後靠紅框與八角形持續示警（4.4）
@@ -996,6 +1002,7 @@
 | 3.3、3.5.3 專業版新增裝置、拿掉病人頁、排班頁的病人順序；簡易版草稿換則（1007 迭代 17.6） | `packages/shared/src/navigation.ts`；護理端 `pages/DevicesPage.tsx`、`SystemTabletsCard.tsx`、`ConsolePage.tsx`（呼叫 `simple/model.ts` 的 `trayOrder`）；`simple/Trays.tsx` 的 `ContentTray`、`workbench.css` 的 `.draft-pager` | `verify:iteration17-6`：草稿換則、「＋」不佔格子、新增裝置只呼叫註冊與讀清單、解除佈建在系統管理、病人頁拿掉且主列 6 項、排班頁用 `trayOrder` 與重新整理 |
 | 3.3、3.5.3 新增病人回到開關後面、平板管理、內容拖到平板、開發床號（1007 迭代 17.7） | `packages/shared/src/platform.ts` 的 `MANUAL_PATIENT_CREATE`、`beds.ts` 的 `DEFAULT_BED_NOS`；護理端 `pages/ConsolePage.tsx`、`SystemPage.tsx`、`SystemTabletsCard.tsx`；`simple/model.ts` 的 `tabletTakesContent`、`actions.tsx` 的 `pushContent`／`approveDraft` | `verify:iteration17-7`：兩個版本看同一個開關、預設關閉；分頁改名；床號格式（實際讀共用套件）；`tabletTakesContent` 拿假資料跑五種情形 |
 | 3.5.4、4.4 接緊急通報先開床邊前速覽、頂端求助橫幅的修剪（1018 迭代 25） | 護理端 `bedside-brief.tsx`（速覽與折線圖，兩版共用）、`simple/Workbench.tsx` 的 `briefId` 與 `.wb-brief-layer`、`simple/TabletCell.tsx` 的 `onOpenBrief` 與 `.bed-brief`、`pages/HelpRequestsPage.tsx` 的「病人簡介」、`realtime-context.tsx` 的 `pruneAlerts`；後端 `help-bedside.service.ts` | `verify:iteration25`：修剪實際跑七種情形、紅框與格子只開速覽、整個簡易版只有速覽呼叫確認、速覽的格子位置與不捲動、樣式沒有語意色、用字沒有判讀；`verify:iteration25:api`：速覽的數值與模擬院方資料逐欄一致 |
+| 2.5、3.5.3 院方數值明顯填錯的兩端標示（1202 迭代 42） | 判斷只在 `@hd/shared` 的 `hospitalValueImplausible()`；病人端 `TodayPanel.tsx` 的 `.panel-number-note`；護理端 `simple/TabletCell.tsx`、`pages/OverviewPage.tsx`、`pages/WallDisplayPage.tsx`、`bedside-brief.tsx`，狀態在 `status-visuals.ts` 的 `HOSPITAL_VALUE_CONFIRM_VISUAL` | `verify:iteration42`：兩端前端不各自判斷、病人端只多一行字且不用紅色不閃動、字在自帶字型裡、護理端三處標示不響聲不進求助橫幅、圖示登記；`verify:iteration42:api`：假院方 API 上兩端實際帶到 |
 | 4.6 圖示（0926） | `scripts/sync-icons.mjs` 的登記表 → 兩端的 `src/icon-data.ts` | `verify:iteration14`：畫面用到的每個圖示名稱都在登記表裡；登記表沒有重複 |
 | 4.7 狀態色配形狀（0926） | 兩端的 `src/status-visuals.ts` | `verify:iteration14`：每一種狀態都同時有語意色與圖示 |
 | 4.9 字型（0926） | `src/assets/fonts/NotoSansTC-subset.woff2`、`scripts/subset-font.py` | `check:egress` 擋院外字型；`verify:iteration14` 確認兩端的 `@font-face` 指向自帶檔案 |
