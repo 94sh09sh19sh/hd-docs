@@ -3441,6 +3441,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-40-iteration-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.40 迭代 40：稽核批次 A——資料不寫到錯的病人、求助一定有人看到
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-41-iteration-41/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.41 迭代 41：升級與還原不會壞在半路（全專案稽核批次 B）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -9544,6 +9600,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 40 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-41/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 41 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -14735,11 +14847,12 @@ HOSPITAL_LAB_FIELD_MAP=
 <p>🏥 先確認現在沒有透析、已經跟護理站講過（1029 在治療中停了後端、沒先講，舊第十八冊之一 O-08）。這一步到 ⑤ <code>up -d</code> 之間護理站會看到斷線紅框，<code>up -d</code> 之後就會消失。</p>
 <p>三行，第三行是一整行，不要斷開：</p>
 <div class="highlight"><pre><span></span><code><span class="nv">$tag</span> <span class="p">=</span> <span class="n">git</span> <span class="n">describe</span> <span class="p">-</span><span class="n">-tags</span>
-<span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="nv">$cfg</span> <span class="n">stop</span> <span class="n">api</span>
+<span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="nv">$cfg</span> <span class="nb">rm </span><span class="p">-</span><span class="n">-stop</span> <span class="p">-</span><span class="n">-force</span> <span class="n">api</span>
 <span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="nv">$cfg</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="p">-</span><span class="n">-no-deps</span> <span class="n">api</span> <span class="n">node</span> <span class="n">apps</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">scripts</span><span class="p">/</span><span class="n">db-update</span><span class="p">.</span><span class="n">mjs</span> <span class="p">-</span><span class="n">-note</span> <span class="s2">"&lt;舊 tag&gt; → </span><span class="p">$(</span><span class="nv">$tag</span><span class="p">)</span><span class="s2">（第 N 次進院）"</span>
 </code></pre></div>
 <p>第一行把 ① 確認過的版本存進 <code>$tag</code>，<code>--note</code> 的說明就自動帶上，<strong>不必手改</strong>（1029 照抄成字面的 <code>&lt;新 tag&gt;</code>）。打 <code>$tag</code> 看一下，應該正好是 <code>&lt;新 tag&gt;</code>。<code>--note</code> 只改 <code>&lt;舊 tag&gt;</code> 與 <code>第 N 次進院</code>，例如 1116 是 <code>"v0.4.0 → $($tag)（第五次進院）"</code>。</p>
-<p><code>db-update.mjs</code> 先量備份目的地的空間（<code>備份目的地可用 … MB，這次更新需要 … MB，夠</code>），印 <code>版本更新流程（《資料庫使用規範》第 18 條）</code>、執行身分、目標版本（<code>package.json</code> 的號碼加「｜正式環境設定」），接著六段，任何一段沒過就停，資料庫不會被動到：</p>
+<p>第二行是「停掉並移除 <code>api</code> 容器」（1202 迭代 41 起，原本是 <code>stop api</code>）：<code>restart: always</code> 的容器只是停著的話，Docker Desktop 在更新期間重新啟動（例如市集自動更新），會把<strong>舊版</strong>的 <code>api</code> 自己帶回來接手正在更新的資料庫。移除之後就不會；⑤ 的 <code>up -d</code> 會照新版重建，<code>nurse-web</code>、<code>patient-web</code> 不受影響。</p>
+<p><code>db-update.mjs</code> 先量備份目的地的空間（<code>備份目的地可用 … MB，這次更新需要 … MB，夠</code>），印 <code>版本更新流程（《資料庫使用規範》第 18 條）</code>、執行身分、目標版本（<code>package.json</code> 的號碼加「｜正式環境設定」），接著六段，任何一段沒過就停；停在 <code>[5]</code> 之前的，資料庫不會被動到：</p>
 <table>
 <thead>
 <tr>
@@ -14792,7 +14905,7 @@ HOSPITAL_LAB_FIELD_MAP=
 <tbody>
 <tr>
 <td><code>更新中止：後端服務還在執行。…</code></td>
-<td>上一行的 <code>stop api</code> 沒做或沒成功，再打一次 <code>stop api</code>。<strong>不要加 <code>--allow-running</code></strong>，那是演練用的</td>
+<td>上一行的 <code>rm --stop --force api</code> 沒做或沒成功，再打一次。<strong>不要加 <code>--allow-running</code></strong>，那是演練用的</td>
 </tr>
 <tr>
 <td><code>更新中止：備份目的地可用空間 … MB，不足以完成這次更新。需要 … MB…</code></td>
@@ -14811,8 +14924,12 @@ HOSPITAL_LAB_FIELD_MAP=
 <td>資料卷不是原本那一個，或 <code>/data/hd.db</code> 不見了。<strong>停手</strong>，<code>docker volume ls --filter name=hd-tablet-care</code> 抄下來</td>
 </tr>
 <tr>
-<td><code>更新中止：套用遷移失敗（結束狀態 N）：…</code></td>
-<td>備份已做、已驗證，資料庫在遷移那一步停下。整段抄下來，照下一列讓舊版回來</td>
+<td><code>更新中止：套用遷移失敗（結束狀態 N）：…</code>，後面接「資料庫可能已經被部分改動（停在遷移中途）」</td>
+<td>遷移跑到一半停下，資料庫可能已經改了一半。<strong>不要重跑第三行、不要只換回舊 tag 就啟動</strong>（舊版程式接到半套用的 schema 會出錯）。整段抄下來，照第 2 份 W-20 退回：用訊息裡寫的 <code>hd-before-update-&lt;時間&gt;.db</code>（就是 <code>[3]</code> 抄的那一份）</td>
+</tr>
+<tr>
+<td><code>更新中止：資料庫裡有開始了沒做完的遷移：…</code></td>
+<td>上一次更新停在遷移中途、沒有退回就又跑了一次。這一次沒有動任何東西；照上一列做 W-20</td>
 </tr>
 <tr>
 <td>其他任何「中止」</td>
@@ -14820,7 +14937,8 @@ HOSPITAL_LAB_FIELD_MAP=
 </tr>
 </tbody>
 </table>
-<p>「中止」之後重跑：排除原因後再打一次第三行（訊息裡寫的 <code>npm run db:update</code> 是開發機的寫法，主機上一律用上面那條 <code>docker compose … run</code>）。</p>
+<p>「中止」之後重跑：只有接「資料庫沒有被改動」的那幾種可以，排除原因後再打一次第三行（訊息裡寫的 <code>npm run db:update</code> 是開發機的寫法，主機上一律用上面那條 <code>docker compose … run</code>）。上面兩列遷移中途停下的，一律先退回，不重跑。</p>
+<p><code>&lt;新 tag&gt;</code> 是 1202（迭代 41）以前的版本時，遷移中途失敗也會印「資料庫沒有被改動」，那是舊版的錯誤訊息：只要看到 <code>套用遷移失敗</code>，一樣照 W-20 退回。</p>
 <h4 id="⑤-啟動新版確認">⑤ 啟動新版、確認<a class="headerlink" href="#⑤-啟動新版確認" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="nv">$cfg</span> <span class="n">up</span> <span class="n">-d</span>
 <span class="n">docker</span> <span class="nb">ps </span><span class="p">-</span><span class="n">-format</span> <span class="s2">"{{.Names}}  {{.Image}}  {{.Status}}"</span>

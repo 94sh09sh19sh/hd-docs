@@ -3441,6 +3441,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-40-iteration-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.40 迭代 40：稽核批次 A——資料不寫到錯的病人、求助一定有人看到
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-41-iteration-41/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.41 迭代 41：升級與還原不會壞在半路（全專案稽核批次 B）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -10131,6 +10187,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 40 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-41/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 41 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15472,6 +15584,8 @@
 <li><strong>輪播卡片的高度以內容區為基準計算</strong>，不是以整個畫面為基準</li>
 <li><strong>非輪播時求助區也在</strong>，位置與尺寸完全相同——這才是 FR-P13 所說的「位置固定」</li>
 <li><strong>1125 迭代 35 多一列、不動求助區</strong>：床邊對話正在記錄時，內容區與求助區之間多一列「正在記錄對話，給護理紀錄用」（<code>.app-recording</code> 的第二列，見 2.4）；求助區仍是最後一列、高度仍是 <code>--dock-h</code>，只有內容區矮一條。往後要在外框加東西照這個做法：加在內容區與求助區之間，不得壓縮或移動求助區</li>
+<li><strong>求助區有五種外觀</strong>（1202 迭代 40 加第五種），位置與尺寸都一樣、每一種都有字（P-4）：可以按（<code>READY</code>，紅色、<code>bell-ring</code>「我需要協助」）、已經在求助畫面上（<code>IN_HELP</code>，灰色「正在填寫求助」）、還在取求助類別（<code>PREPARING</code>，灰色「正在準備」＋「需要護理人員時，請先按床邊呼叫鈴」）、離線（<code>OFFLINE</code>，黃框、<code>wifi-off</code>「請按床邊呼叫鈴」＋「目前無法通知護理站」）、<strong>送出的求助超過門檻還沒有護理師接手</strong>（<code>UNANSWERED</code>，與離線同一個黃框、<code>bell-electric</code>「請按床邊呼叫鈴」＋「護理站還沒回應」，按了照樣進求助畫面）。順序：求助畫面上 → 準備中 → 離線 → 沒人接手 → 可以按。紅色仍然只給可以按的那一種</li>
+<li><strong>兩層錯誤邊界</strong>（1202 迭代 40，稽核 PAT-04）：以前整棵畫面樹沒有錯誤邊界，一個元件拋例外（例如舊版程式收到不認得的花的代號）整台白畫面，求助區也一起消失。現在內容區一層（<code>ContentBoundary</code>，包在 <code>PatientShell</code> 裡、只包內容，<strong>求助區在它外面</strong>）：任務或遊戲畫面出錯就回首頁，首頁自己壞掉時內容區只寫「需要護理人員時，請按床邊的呼叫鈴」、30 秒後再畫一次；最外層一層（<code>RootBoundary</code>，連外框都壞了）：整頁只有「需要護理人員時，請按床邊的呼叫鈴」與「平板正在重新開啟」，<strong>不畫求助鈕</strong>（外框可能就是壞掉的那一塊），20 秒後自動重新載入，10 分鐘內已經重載 3 次就改成每 5 分鐘一次（不無限迴圈，也不停在靜態畫面不動）。新畫面不必自己包錯誤邊界</li>
 </ul>
 <p><strong>驗收方式</strong>：在輪播進行中截圖，量求助區的位置與尺寸；退出輪播再截一次。<strong>兩張圖上那塊區域必須一模一樣，而且輪播卡片的任何一個字都不得落在那塊區域裡。</strong></p>
 <h3 id="24-0926-起的病人端版面首頁三區任務依時點出現">2.4 0926 起的病人端版面：首頁三區、任務依時點出現<a class="headerlink" href="#24-0926-起的病人端版面首頁三區任務依時點出現" title="Permanent link">&para;</a></h3>
@@ -15595,6 +15709,10 @@
 <li><strong>求助一點送出與倒數</strong>（1124，迭代 33，FR-P06 1123 改寫；開關「求助倒數自動送出」預設關，關著時與上一條完全一樣）：類別頁上方一列是倒數——一個圓圈（<code>--icon-option</code> 大小、線寬 6、一般色 <code>--c-accent</code>、底圈 <code>--c-line</code>）加一句 <code>--t-lead</code>「還沒選也沒關係，N 秒後會自動通知護理站」；<strong>圈一秒短一格，沒有轉場、動畫、閃爍與聲音，也不是紅色</strong>（紅色只給求助），不能點。點一個類別就送出，換到「已經通知護理站」（完成色加 <code>circle-check</code>）＋類別＋三顆急迫度，<strong>現在那一級框線加粗到 6px、圓點換成勾</strong>（形狀不同，不只靠顏色）；三顆照樣可以點，改的是同一則。倒數跑完送出「病人還沒選」，類別格照留、上方那一列換成「已經通知護理站」。這一列佔掉的高度由類別分頁自己量，放不下就多一頁，不捲動</li>
 <li><strong>按住說話</strong>（1124，迭代 34，FR-P20；開關「按住說話」預設關，還要病人登記錄音同意、外殼 0.4.0 以上）：「其他」兩類<strong>送出之後</strong>，說明框與一顆大按鈕排同一列（<code>.note-row</code>，按鈕欄至少 15em，頁面不因此變高）；按鈕是一般的 <code>.option</code>（<code>mic</code> 圖示＋「按住說話」）。<strong>病人端唯一的「按住」</strong>（P-5 的例外）：按下就錄、放開就送，手指滑出按鈕照樣收得到放開；按著的時候換 <code>--c-accent</code> 實底、<code>--c-accent-ink</code> 字，字換成「正在聽，說完就放開」（形狀之外字也換，不只靠顏色）；<strong>沒有聲音、動畫、轉場、閃爍，也不是紅色</strong>。放開後按鈕底下一句 <code>.task-note</code>：轉寫中「正在把你說的寫下來」（<code>hourglass</code>）、只碰一下「要一直按著說話，說完再放開」、沒聽到「沒有聽清楚，可以再按住說一次，或用打的」、失敗「現在沒辦法寫下來，請用打的；護理師已經在過來的路上」、三次用完按鈕變灰「已經說過三次了，還要補充請用打的」。轉寫直接出現在說明框，不必再按送出</li>
 <li><strong>床邊對話正在記錄</strong>（1125，迭代 35，FR-P21；開關「床邊對話記錄」預設關，還要病人與那一床當班的負責護理師都登記錄音同意）：臨床組與「還沒選」的求助送出後，後端說要錄才開麥克風；錄音期間外框多一列（<code>.bedside-bar</code>，<code>.app-recording</code> 把版面改成三列：內容區、這一列、求助區）：左邊 <code>mic</code> 圖示＋「正在記錄對話，給護理紀錄用」（<code>--c-accent</code>、粗體），右邊兩顆一般按鈕「結束記錄」「不要記錄」（至少 <code>--touch-min</code>、<code>--c-line</code> 框線、白底）。<strong>放在外框不放首頁</strong>：首頁的求助狀態那一列已經滿了，而且病人離開求助畫面去做別的事也要看得到、按得到；求助區位置與尺寸不變（2.2）。<strong>沒有聲音、動畫、閃爍，也不是紅色</strong>（<code>--c-alert</code> 只給求助區）；「不要記錄」按下就刪、不再問一次（病人改變心意要一步做到，P-5）；停了那一列就拿掉，按了「結束記錄」「不要記錄」的會出一句提示「已停止記錄」「錄音已刪掉」（六個字以內，迭代 27.1；「不要記錄」一直送不上去時是「請告訴護理師」）</li>
+<li><strong>求助送出之後一直沒人接手</strong>（1202，迭代 40，稽核 CARE-10 平板這一步）：送出超過營運參數「求助未接手改提示呼叫鈴」（<code>HELP_UNACKNOWLEDGED_CALL_BELL_SECONDS</code>，暫定 90 秒，待護理長確認，清冊 Q-19 第 5 題）還是待處理、沒有護理師接手，三處一起改口，<strong>都用 <code>bell-electric</code>（床邊呼叫鈴）</strong>：求助畫面的「已經通知護理站」換成「護理站還沒回應，請按床邊呼叫鈴」（注意色）；求助區換成第五種外觀（2.3）；基本資訊區的「已通知護理站」換成「護理站未回應」（注意色，六個字以內）。病人以為有人會來而不去按呼叫鈴，比誠實說「還沒人回應」更危險。伺服器端的計時與升級另等 Q-19 答覆</li>
+<li><strong>送不出去一律說同一句</strong>（1202，迭代 40，稽核 PAT-02）：求助送不出去，不論斷線、逾時、伺服器出錯還是後端拒收，都只寫「沒辦法通知護理站，請按床邊呼叫鈴或出聲叫護理人員」，不顯示後端回的原文（以前病人會看到英文的 Internal server error）</li>
+<li><strong>倒數自動送出失敗會再試</strong>（1202，迭代 40，稽核 CARE-12）：以前失敗一次就永久停掉。現在隔 3 秒再試、一共 5 次（含第一次），規則寫在 <code>@hd/shared</code> 的 <code>help-countdown</code> 狀態機；再試期間倒數圈不畫（不會停在「0 秒後」），一直寫呼叫鈴那一句；用完才停</li>
+<li><strong>問卷沒有送出去要說</strong>（1202，迭代 40，稽核 PAT-03、PAT-09）：以前後端退回（題庫改版、伺服器出錯）照樣說「已送出」。伺服器出錯改成存著再送（照舊說「會自動送出」）；後端不收時留在問卷畫面，最上面一句注意色：題目換了「題目改過了，請再填一次」（從第一題重填）、沒換「沒有送出去，請告訴護理師」、平板存不了也送不出去「沒有送出去，請再按一次送出」</li>
 <li><strong>「其他」那一框（如廁、環境、口渴、機器）是功能開關，預設關閉</strong>（0929）：關閉時只剩「不舒服」一框，組尾接非臨床組的「其他，請有人過來一下」。按鈕少一半；要上廁所、機器在叫，仍然有一顆送得出去</li>
 <li>為什麼時點是營運參數不是寫死：~~療程長度因人而異，四小時是常態不是規定~~，護理部要能改。<strong>1007 更正</strong>：本透析中心透析一律四小時，是院方硬性規定；時點照舊是營運參數（問卷與衛教要在第幾分鐘出現是另一件事），療程一律在開始後四小時結束，院方資料有沒有預計結束時間都一樣（迭代 17.5）</li>
 </ul>
@@ -16826,6 +16944,7 @@
 </table>
 <p>病人端另有：<code>house</code> 回首頁、~~<code>clock</code> 療程時間~~（1025 迭代 27.2 拿掉，進度條改寫字；1027 已從登記表拿掉）、 <code>laugh</code>／<code>smile</code>／<code>meh</code>／<code>frown</code>／<code>angry</code> 心情的五個等級、<code>circle</code> 選項「沒有」、<code>square</code>／<code>square-check</code> 複選、 <code>lightbulb</code> 說明（點開看更多），以及求助類別（下一段）。 <strong>1010 迭代 20 補</strong>：<code>book-heart</code> 我的衛教小本子、<code>users</code> 病友小撇步（我也是這樣做的；護理端核准清單的病友小撇步也用它）；兩端共用的貼圖 <code>heart</code> 送你一顆愛心、<code>thumbs-up</code> 給你按個讚、<code>sun</code> 祝你今天好心情、<code>hand-heart</code> 我們都在這裡，<code>message-square-heart</code> 護理師回你的一句話（預設回覆）；護理端另有 <code>scroll-text</code> 跑馬燈的「你知道嗎」。 <strong>1011 迭代 22 補</strong>（病人端）：<code>grid-2x2</code> 麻將連連看（遊戲選單、開一桌）、<code>scan-search</code> 麻將的提示（框出一對可以消的牌）、<code>calendar-check</code> 今日牌局。<code>lightbulb</code> 已經是「說明（點開看更多）」、<code>layout-grid</code> 已經是護理端的「全部床位」，所以不用它們。</p>
 <p><strong>1011 迭代 23 補</strong>（病人端）：<code>album</code> 老台灣記憶相簿（遊戲選單、翻開相簿）、<code>skip-forward</code> 跳過這張、三個回憶小貼紙 <code>hand</code> 我用過、<code>house-heart</code> 我家也有、<code>user-round</code> 想起某個人。<code>house</code> 已經是「回首頁」、<code>users</code> 已經是「病友小撇步」、<code>book-image</code> 已經是「台灣花卉圖鑑」，所以不用它們。<strong>1018 迭代 24.4</strong>：<code>book-image</code> 改叫「圖鑑」，相簿的「我的相簿」也用它（同一個意思：自己收集的東西），沒有新的圖示。</p>
+<p><strong>1202 迭代 40 補</strong>（病人端）：<code>bell-electric</code> 請按床邊呼叫鈴（平板通知不到、或求助送出後護理站一直沒回應；畫的是牆上的電鈴）。用在求助畫面那一句、求助區的「沒人接手」、基本資訊區的「護理站未回應」三處。<code>bell-ring</code> 已經是「求助（通知護理站）」、<code>hourglass</code> 已經是「等待中」，所以不用它們。</p>
 <p><strong>1027 迭代 29 補</strong>（病人端）：<code>waypoints</code> 連點成畫（遊戲選單、開始一盤；畫的是幾個點連成一條線）。<code>grid-2x2</code> 已經是「麻將連連看」，所以不用它。</p>
 <p><strong>1015 迭代 25 補</strong>（護理端，1018 登記進 <code>sync-icons.mjs</code>）：<code>id-card</code> 床邊前速覽（簡易版已接手的格子上重開、專業版緊急通報頁的「病人簡介」）。<code>clipboard-list</code> 已經是「透析前問卷」、<code>user-check</code> 已經是「護理師已接手」，所以不用它們。</p>
 <p><strong>1010 迭代 21 補</strong>（病人端）：<code>gamepad-2</code> 遊戲（基本資訊區的遊戲圖示與遊戲選單）、<code>sprout</code> 透析小花園、<code>droplet</code> 澆水（<code>droplets</code> 已經是護理端的「生理食鹽水回填」，所以用單一顆的）、<code>book-image</code> 台灣花卉圖鑑、<code>trees</code> 大家的花園、<code>gift</code> 送花給護理站、<code>history</code> 以前的花園；護理端 <code>flower-2</code> 病人送給護理站的花。同日修好圖示產生器的一個舊問題：屬性名稱帶數字的（<code>&lt;line&gt;</code> 的 <code>x1</code>、<code>y2</code>）原本被漏掉，<code>line</code> 畫不出來；護理端的 <code>badge-alert</code>、<code>user-plus</code>、<code>unlink</code> 因此補回原本少掉的幾筆線。</p>
@@ -17230,12 +17349,17 @@
 <tr>
 <td>2.4 求助一點送出與倒數（1124 迭代 33）</td>
 <td><code>@hd/shared</code> 的 <code>help-countdown.ts</code>；<code>tasks/HelpTask.tsx</code> 的 <code>HelpCountdown</code>、<code>styles.css</code> 的 <code>.help-countdown</code>、<code>.severity-current</code></td>
-<td><code>verify:iteration33</code>：狀態機實際走一次（送出、更新同一則、還沒選、開了又關、失敗不重送）、開關關著照舊、倒數圈沒有動畫與紅色、現在那一級形狀不同、新字在自帶字型裡</td>
+<td><code>verify:iteration33</code>：狀態機實際走一次（送出、更新同一則、還沒選、開了又關；自動送出失敗 ~~不重送~~ 1202 迭代 40 起隔 3 秒再試、共 5 次）、開關關著照舊、倒數圈沒有動畫與紅色、現在那一級形狀不同、新字在自帶字型裡</td>
 </tr>
 <tr>
 <td>2.4 按住說話（1124 迭代 34）</td>
 <td><code>PushToTalk.tsx</code>、<code>voice-capture.ts</code>、<code>public/voice-worklet.js</code>；<code>styles.css</code> 的 <code>.note-row</code>、<code>.ptt</code>、<code>.ptt-holding</code></td>
 <td><code>verify:iteration34</code>：只在「其他」送出之後、只有這一顆用按住（pointer，沒有計時器與滑動）、按著字與底色都換、沒有動畫與紅色、外殼 0.4.0 以上才畫、新字在自帶字型裡</td>
+</tr>
+<tr>
+<td>2.3、2.4 求助與問卷的失敗路徑（1202 迭代 40）</td>
+<td>病人端 <code>ErrorBoundary.tsx</code>、<code>crash-recovery.ts</code>、<code>help-safety.ts</code>、<code>device-error.ts</code>；<code>PatientShell.tsx</code> 的 <code>UNANSWERED</code>；<code>@hd/shared</code> 的 <code>help-countdown.ts</code>（自動送出再試）</td>
+<td><code>verify:iteration40-patient</code>：錯誤邊界兩層且求助區在內容那一層外面、倒數開關凍結在開啟畫面那一刻、5xx 存著再送與 400 不說已送出、沒人接手三處改口且用 <code>bell-electric</code>、自動送出再試的間隔與上限、本機資料庫開不起來不當成斷線、裝置驗證失敗先清資料；<code>verify:iteration33</code> 的失敗那一條同步改成再試</td>
 </tr>
 <tr>
 <td>2.2、2.4 床邊對話正在記錄（1125 迭代 35）</td>

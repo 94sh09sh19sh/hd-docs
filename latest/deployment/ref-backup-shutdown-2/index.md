@@ -23,7 +23,7 @@
 docker compose --env-file $cfg stop
 ```
 
-只停後端（換版、還原時）是 `docker compose --env-file $cfg stop api`。
+只停後端（換版、還原時）是 `docker compose --env-file $cfg rm --stop --force api`：停掉並移除 `api` 容器，Docker Desktop 中途重新啟動也不會把它自己帶回來（1202 迭代 41 起，原本是 `stop api`）；之後 `up -d` 會重建。
 
 **成功**：每個容器印 `Stopped`；接著做 S-04。
 
