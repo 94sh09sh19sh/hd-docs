@@ -170,7 +170,7 @@ Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" | Select-Object Proces
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
-| 1202 | 2026-12-02 | 迭代 36.1 起 compose 改 `restart: always`：暫停（`stop`）後 Docker 一重新啟動容器就會回來，`v0.5.0` 以前不會；要它不回來一律 `down`，暫停途中被打斷先 `down` 再照原步驟的出錯處置 |
+| [1202](https://94sh09sh19sh.github.io/hd-docs/1202/deployment/ref-backup-shutdown/) | 2026-12-02 | 迭代 36.1 起 compose 改 `restart: always`：暫停（`stop`）後 Docker 一重新啟動容器就會回來，`v0.5.0` 以前不會；要它不回來一律 `down`，暫停途中被打斷先 `down` 再照原步驟的出錯處置 |
 | [1118](https://94sh09sh19sh.github.io/hd-docs/1118/deployment/ref-backup-shutdown/) | 2026-11-18 | 首次定版。1117 部署手冊整套重寫時由舊冊改寫而成（舊冊號見目錄最後的對照），步驟編號不變；1118 照每份約 300 行的上限拆檔，後段移到同一套的下一份 |
 
 [← 回部署手冊目錄](index.md)

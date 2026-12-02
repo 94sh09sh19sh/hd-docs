@@ -2502,7 +2502,7 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
-| 1202 | 2026-12-02 | `operational_settings` 加 `text_value`（迭代 36 意見表單網址）；`export_runs` 加 `hb_compatible`、`hb_key_fingerprint`，假名化級加 `--hb-compatible` 時病歷號換成和實驗室 Hb 資料相同的代號（迭代 38）；第二十章公告事由、衛教主題兩欄加註迭代 39 起公告與院內衛教改由護理師直接寫；改成 1180 欄、38 個遷移 |
+| [1202](https://94sh09sh19sh.github.io/hd-docs/1202/reference/data-dictionary/) | 2026-12-02 | `operational_settings` 加 `text_value`（迭代 36 意見表單網址）；`export_runs` 加 `hb_compatible`、`hb_key_fingerprint`，假名化級加 `--hb-compatible` 時病歷號換成和實驗室 Hb 資料相同的代號（迭代 38）；第二十章公告事由、衛教主題兩欄加註迭代 39 起公告與院內衛教改由護理師直接寫；改成 1180 欄、38 個遷移 |
 | [1125](https://94sh09sh19sh.github.io/hd-docs/1125/reference/data-dictionary/) | 2026-11-25 | 迭代 33 `help_requests` 加三欄；新增第三十三章（迭代 34 錄音四張表）、第三十四章（迭代 35 床邊對話五張表）；改成 1177 欄、36 個遷移 |
 | [1118](https://94sh09sh19sh.github.io/hd-docs/1118/reference/data-dictionary/) | 2026-11-18 | 遷移改成 33 個（迭代 32.1 只改兩個營運參數的值）；「未更新」提示時段參數預設改成 8～23 時；部署手冊 1117 重寫、1118 拆檔，舊冊號的稱呼與連結改指到內容現在所在的那一份 |
 | [1111](https://94sh09sh19sh.github.io/hd-docs/1111/reference/data-dictionary/) | 2026-11-11 | 迭代 30.4、30.5 連點成畫的版面代號與點數；迭代 32 讀檔紀錄與相關營運參數；1111 檢驗資料先不讀 |

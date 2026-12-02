@@ -182,6 +182,6 @@ JPEG 已經壓過，再用 zstd 或 gzip 幾乎縮不了。
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
-| 1202 | 2026-12-02 | 首次定版。1201 建立：動態 QR 碼的加速技術，噴泉碼、調低錯誤更正、一畫面多碼、快的解碼器，公開實測每秒 60～1700 KB；QR 碼＋LT 噴泉碼＋ZXing 全是 MIT、Apache 且專利已到期，AGPL 實作只拿來量速度；依 APP 組回覆的照片大小推估床邊鏡頭選對最差 24 張約 3 分 40 秒、選錯約 17 分鐘，要做雛型量過 |
+| [1202](https://94sh09sh19sh.github.io/hd-docs/1202/notes/deidentification-reference-review-outbound-qr/) | 2026-12-02 | 首次定版。1201 建立：動態 QR 碼的加速技術，噴泉碼、調低錯誤更正、一畫面多碼、快的解碼器，公開實測每秒 60～1700 KB；QR 碼＋LT 噴泉碼＋ZXing 全是 MIT、Apache 且專利已到期，AGPL 實作只拿來量速度；依 APP 組回覆的照片大小推估床邊鏡頭選對最差 24 張約 3 分 40 秒、選錯約 17 分鐘，要做雛型量過 |
 
 [← 回上層文件](deidentification-reference-review-outbound.md)　[← 回其他文件總表](index.md)　[← 回進度首頁](../index.md)

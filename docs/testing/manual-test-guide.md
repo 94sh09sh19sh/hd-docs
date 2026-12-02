@@ -809,7 +809,7 @@ npm run db:restore -- --from <BACKUP_DIR 裡的備份檔> --to <新的絕對路�
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
-| 1202 | 2026-12-02 | 對應版本改到迭代 42、248 條 API 路由、175 種稽核動作；§13 標題改成迭代 3-42 分冊，加迭代 36～42 的列 |
+| [1202](https://94sh09sh19sh.github.io/hd-docs/1202/testing/manual-test-guide/) | 2026-12-02 | 對應版本改到迭代 42、248 條 API 路由、175 種稽核動作；§13 標題改成迭代 3-42 分冊，加迭代 36～42 的列 |
 | [1125](https://94sh09sh19sh.github.io/hd-docs/1125/testing/manual-test-guide/) | 2026-11-25 | 對應版本改到迭代 35；§13 標題改成迭代 3-35 分冊，加迭代 32.2、32.3、33～35 的列，迭代 31、34 補上漏掉的項次欄 |
 | [1118](https://94sh09sh19sh.github.io/hd-docs/1118/testing/manual-test-guide/) | 2026-11-18 | 對應版本改到迭代 32.1；部署手冊 1117 重寫、1118 拆檔，舊冊號的稱呼與連結改指到內容現在所在的那一份 |
 | [1111](https://94sh09sh19sh.github.io/hd-docs/1111/testing/manual-test-guide/) | 2026-11-11 | 對應迭代 32、228 條路由；§13 加迭代 32 分冊 |

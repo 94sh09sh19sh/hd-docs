@@ -829,7 +829,7 @@ npm run db:restore -- --from <備份檔> --to <還原後的路徑> --sha256 <備
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
-| 1202 | 2026-12-02 | 重新開機後服務會不會自己回來：不等院內實測，1126 迭代 36.1 把 `restart` 改成 `always`，開發機停了再開 Docker Desktop 三個服務自己回來、`unless-stopped` 則全停；含 36.1 的版本換版時重做 SY-07 |
+| [1202](https://94sh09sh19sh.github.io/hd-docs/1202/notes/deployment-drills/) | 2026-12-02 | 重新開機後服務會不會自己回來：不等院內實測，1126 迭代 36.1 把 `restart` 改成 `always`，開發機停了再開 Docker Desktop 三個服務自己回來、`unless-stopped` 則全停；含 36.1 的版本換版時重做 SY-07 |
 | [1118](https://94sh09sh19sh.github.io/hd-docs/1118/notes/deployment-drills/) | 2026-11-18 | 11.2 記第五次進院前的第二輪開發機模擬（照新的抓取腳本與本系統兩冊演練：各步結果、手冊與程式改了什麼、待決、判定 v0.5.0 可以帶進院），補 SY-12～SY-14、SY-M3 與撤除；部署手冊 1117 重寫、1118 拆檔，舊冊號的稱呼與連結改指到內容現在所在的那一份 |
 | [1111](https://94sh09sh19sh.github.io/hd-docs/1111/notes/deployment-drills/) | 2026-11-11 | 第十七冊 1029 第一輪演練紀錄（第 11 節）與第三次進院的探測輸出（12.1） |
 | [0930](https://94sh09sh19sh.github.io/hd-docs/0930/notes/deployment-drills/) | 2026-09-30 | 第 8 節容器部署在開發機上從零實測、更新與回退；第 9 節外殼 APK 建置；第 10 節 AI 閘道本機實測（實驗室位址與帳號不入文件）；路線 A、B 與安裝包的演練保留為歷史紀錄；Q-27、Q-32 的 0930 答覆 |
