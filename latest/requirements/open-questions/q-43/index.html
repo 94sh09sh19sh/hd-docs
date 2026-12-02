@@ -1759,7 +1759,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.17）
+    異動紀錄（0.1～0.18）
   
 
     
@@ -3513,7 +3513,7 @@
   <span class="md-ellipsis">
     
   
-    4.42 迭代 42：院方數值明顯填錯時兩端標示、不拿來計算
+    4.42 迭代 42：院方數值明顯填錯時兩端標示、不拿來計算（含 42.1）
   
 
     
@@ -14351,11 +14351,11 @@
 </tr>
 <tr>
 <td><strong>卡住</strong></td>
-<td>迭代 42 的界線準不準（實作規格書 4.42）；不擋實作，1202 已用暫定值做完</td>
+<td>迭代 42 的界線準不準（實作規格書 4.42）；不擋實作，1202 已用暫定值做完；脫水量的新界線排成迭代 42.1</td>
 </tr>
 <tr>
 <td><strong>狀態</strong></td>
-<td>待提出（1202 新增）</td>
+<td><strong>部分已回覆（1202 開會）</strong>：第 1、2 題答（脫水量大於 15000 mL）；剩第 3、4 題</td>
 </tr>
 </tbody>
 </table>
@@ -14379,13 +14379,13 @@
 <tr>
 <td>1</td>
 <td>目標脫水量多少以上一定是填錯？</td>
-<td>大於 8000 mL</td>
+<td>~~大於 8000 mL~~ <strong>1202 答：大於 15000 mL</strong></td>
 <td>請醫師給一個數字；本院單次透析的實際上限再多留一點餘裕</td>
 </tr>
 <tr>
 <td>2</td>
 <td>實際脫水量多少以上一定是填錯？</td>
-<td>大於 8000 mL</td>
+<td>~~大於 8000 mL~~ <strong>1202 答：大於 15000 mL</strong></td>
 <td>與第 1 題相同即可</td>
 </tr>
 <tr>
@@ -14402,8 +14402,25 @@
 </tr>
 </tbody>
 </table>
+<p><strong>1202 開會答覆</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>題</th>
+<th>答覆</th>
+<th>對本系統</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1、2 題</td>
+<td>目標與實際脫水量的上限從 8000 mL 改成 15000 mL</td>
+<td><code>HOSPITAL_VALUE_PLAUSIBLE_RANGES</code> 的兩個脫水量改 15000 mL，排成<strong>迭代 42.1</strong>（實作規格書 4.42.1），程式等使用者開口；人工輸入的範圍（0～8000 mL）不跟著動。改了之後 8000～15000 mL 的院方值照常顯示、照常計算，1116 那 3 次（最大 74.6 公升）仍是明顯填錯</td>
+</tr>
+</tbody>
+</table>
 <p><strong>現況／暫代做法</strong></p>
-<p>迭代 42 <strong>已實作</strong>（1202），用上表的暫定值（<code>@hd/shared</code> 的 <code>HOSPITAL_VALUE_PLAUSIBLE_RANGES</code>）；醫師答了只改這一組常數、換版生效，人工輸入的範圍不動。院內要換到含迭代 42 的 tag 才有。</p>
+<p>迭代 42 <strong>已實作</strong>（1202），用上表的暫定值（<code>@hd/shared</code> 的 <code>HOSPITAL_VALUE_PLAUSIBLE_RANGES</code>）；醫師答了只改這一組常數、換版生效，人工輸入的範圍不動。脫水量 15000 mL 要等迭代 42.1 做完，在那之前程式照舊是 8000 mL。體重（第 3 題）照舊暫定 20.0～200.0 kg。院內要換到含迭代 42（脫水量含 42.1）的 tag 才有。</p>
 <hr />
 <p><a href="../">← 回尚待確認事項清冊</a>　<a href="../../../">← 回進度首頁</a></p>
 

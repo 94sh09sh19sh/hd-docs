@@ -1757,7 +1757,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.17）
+    異動紀錄（0.1～0.18）
   
 
     
@@ -3511,7 +3511,7 @@
   <span class="md-ellipsis">
     
   
-    4.42 迭代 42：院方數值明顯填錯時兩端標示、不拿來計算
+    4.42 迭代 42：院方數值明顯填錯時兩端標示、不拿來計算（含 42.1）
   
 
     
@@ -14560,7 +14560,8 @@
 <ol>
 <li>停後端、把新版的資料庫移到旁邊、還原更新前備份、啟動（第二、三條各是一整行）：</li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="nv">$cfg</span> <span class="nb">rm </span><span class="p">-</span><span class="n">-stop</span> <span class="p">-</span><span class="n">-force</span> <span class="n">api</span> <span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="nv">$cfg</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="p">-</span><span class="n">-no-deps</span> <span class="p">-</span><span class="n">-entrypoint</span> <span class="n">sh</span> <span class="n">api</span> <span class="n">-c</span> <span class="s2">"mkdir -p /data/before-rollback &amp;&amp; mv /data/hd.db /data/hd.db-wal /data/hd.db-shm /data/before-rollback/ 2&gt;/dev/null; ls -l /data/before-rollback"</span>
+<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="nv">$cfg</span> <span class="nb">rm </span><span class="p">-</span><span class="n">-stop</span> <span class="p">-</span><span class="n">-force</span> <span class="n">api</span>
+<span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="nv">$cfg</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="p">-</span><span class="n">-no-deps</span> <span class="p">-</span><span class="n">-entrypoint</span> <span class="n">sh</span> <span class="n">api</span> <span class="n">-c</span> <span class="s2">"mkdir -p /data/before-rollback &amp;&amp; mv /data/hd.db /data/hd.db-wal /data/hd.db-shm /data/before-rollback/ 2&gt;/dev/null; ls -l /data/before-rollback"</span>
 <span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="nv">$cfg</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="p">-</span><span class="n">-no-deps</span> <span class="n">api</span> <span class="n">node_modules</span><span class="p">/.</span><span class="n">bin</span><span class="p">/</span><span class="n">ts-node</span> <span class="p">-</span><span class="n">-project</span> <span class="n">apps</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">tsconfig</span><span class="p">.</span><span class="n">json</span> <span class="n">apps</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">scripts</span><span class="p">/</span><span class="nb">restore-backup</span><span class="p">.</span><span class="n">ts</span> <span class="p">-</span><span class="n">-from</span> <span class="p">/</span><span class="n">backups</span><span class="p">/&lt;</span><span class="n">備份檔名</span><span class="p">&gt;</span> <span class="p">-</span><span class="n">-to</span> <span class="p">/</span><span class="n">data</span><span class="p">/</span><span class="n">hd</span><span class="p">.</span><span class="n">db</span> <span class="p">-</span><span class="n">-sha256</span> <span class="p">&lt;</span><span class="n">雜湊</span><span class="p">&gt;</span>
 <span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="nv">$cfg</span> <span class="n">up</span> <span class="n">-d</span>
 </code></pre></div>
@@ -14704,6 +14705,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>1202</td>
+<td>2026-12-02</td>
+<td>W-20 退回時停後端改用 <code>rm --stop --force api</code>，免得 Docker Desktop 中途重新啟動把它帶回來（迭代 41）；還原輸出 <code>[5]</code> 分新舊兩種原文，出錯處置加四種：<code>-wal</code>／<code>-shm</code> 還在、用新版映像檔還原（不重跑，改回舊 tag 直接 <code>up -d</code>）、拿錯較新的備份、備份裡有沒做完的遷移（停手找開發端）</td>
+</tr>
 <tr>
 <td><a href="https://94sh09sh19sh.github.io/hd-docs/1118/deployment/ref-upgrade-2/">1118</a></td>
 <td>2026-11-18</td>

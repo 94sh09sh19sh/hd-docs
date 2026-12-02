@@ -1757,7 +1757,7 @@
   <span class="md-ellipsis">
     
   
-    異動紀錄（0.1～0.17）
+    異動紀錄（0.1～0.18）
   
 
     
@@ -3511,7 +3511,7 @@
   <span class="md-ellipsis">
     
   
-    4.42 迭代 42：院方數值明顯填錯時兩端標示、不拿來計算
+    4.42 迭代 42：院方數值明顯填錯時兩端標示、不拿來計算（含 42.1）
   
 
     
@@ -8698,6 +8698,67 @@
     <span class="md-ellipsis">
       
         11 · 重置到乾淨狀態
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12--附錄--資料庫位置備份與還原" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12 · 附錄 — 資料庫位置、備份與還原
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12 · 附錄 — 資料庫位置、備份與還原">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#換一個新的資料庫檔案" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        換一個新的資料庫檔案
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#線上備份與還原演練" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        線上備份與還原演練
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13--迭代-3-42-分冊" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13 · 迭代 3-42 分冊
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#版本歷程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        版本歷程
       
     </span>
   </a>
@@ -15397,6 +15458,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#12--附錄--資料庫位置備份與還原" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12 · 附錄 — 資料庫位置、備份與還原
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12 · 附錄 — 資料庫位置、備份與還原">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#換一個新的資料庫檔案" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        換一個新的資料庫檔案
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#線上備份與還原演練" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        線上備份與還原演練
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13--迭代-3-42-分冊" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13 · 迭代 3-42 分冊
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#版本歷程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        版本歷程
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -16327,11 +16449,20 @@ npx<span class="w"> </span>dotenv<span class="w"> </span>-e<span class="w"> </sp
 <p><strong>地雷｜重置噴 <code>database disk image is malformed</code>，資料庫變成 0 byte</strong></p>
 <p><code>migrate reset</code> 是<strong>兩段動作</strong>：先清空、再建表。撞到殘留的 <code>-wal</code>／<code>-shm</code> 檔時，它會清完才失敗，於是你得到一個 <strong>0 byte 的 <code>hd.db</code></strong>——舊資料已經沒了，新的也還沒建起來。看起來很嚇人，其實只是做到一半。</p>
 <p>最常見的成因是<strong>後端還開著</strong>（SQLite 只容許一個寫入者，WAL 檔還被它抓著），其次是上一次不正常結束留下的 WAL 檔。收拾方式固定三步，資料反正已經沒了，刪掉沒有損失：</p>
-<p>```bash</p>
-<h1 id="①-先照-08-確認-3000517351745555-都沒有行程監聽">① 先照 §08 確認 3000／5173／5174／5555 都沒有行程監聽<a class="headerlink" href="#①-先照-08-確認-3000517351745555-都沒有行程監聽" title="Permanent link">&para;</a></h1>
-<h1 id="②-把主檔與兩個附屬檔一起刪掉路徑換成你的-database_url-rm--f-dhd-datahddb-dhd-datahddb-wal-dhd-datahddb-shm">② 把主檔與兩個附屬檔一起刪掉（路徑換成你的 DATABASE_URL） rm -f /d/hd-data/hd.db /d/hd-data/hd.db-wal /d/hd-data/hd.db-shm<a class="headerlink" href="#②-把主檔與兩個附屬檔一起刪掉路徑換成你的-database_url-rm--f-dhd-datahddb-dhd-datahddb-wal-dhd-datahddb-shm" title="Permanent link">&para;</a></h1>
-<h1 id="powershellremove-item-dhd-datahddb">PowerShell：Remove-Item D:\hd-data\hd.db*<a class="headerlink" href="#powershellremove-item-dhd-datahddb" title="Permanent link">&para;</a></h1>
-<h1 id="③-回專案根目錄重建不必再跑-reset-npm-run-prismadeploy--w-hdapi-npm-run-dbseed-">③ 回專案根目錄重建（不必再跑 reset） npm run prisma:deploy -w @hd/api npm run db:seed ```<a class="headerlink" href="#③-回專案根目錄重建不必再跑-reset-npm-run-prismadeploy--w-hdapi-npm-run-dbseed-" title="Permanent link">&para;</a></h1>
+<div class="highlight"><pre><span></span><code><span class="c1"># ① 先照 §08 確認 3000／5173／5174／5555 都沒有行程監聽</span>
+
+<span class="c1"># ② 把主檔與兩個附屬檔一起刪掉（路徑換成你的 DATABASE_URL）</span>
+
+rm<span class="w"> </span>-f<span class="w"> </span>/d/hd-data/hd.db<span class="w"> </span>/d/hd-data/hd.db-wal<span class="w"> </span>/d/hd-data/hd.db-shm
+
+<span class="c1"># PowerShell：Remove-Item D:\hd-data\hd.db*</span>
+
+<span class="c1"># ③ 回專案根目錄重建（不必再跑 reset）</span>
+
+npm<span class="w"> </span>run<span class="w"> </span>prisma:deploy<span class="w"> </span>-w<span class="w"> </span>@hd/api
+
+npm<span class="w"> </span>run<span class="w"> </span>db:seed
+</code></pre></div>
 <p>跑完的結果與 <code>i1</code> 成功時完全相同：五個 migration、8 位病人、15 台平板、新的 <code>.device-keys.json</code>。 <strong>三個檔案一定要一起刪</strong>，只刪主檔的話，殘留的 WAL 會再讓下一次建表失敗一次。</p>
 <p><strong>補充｜你目前這個資料庫</strong></p>
 <p>2026-09-10 改用本機 SQLite 時是從零開始建立的，Supabase 上的舊資料依《資料庫使用規範》第 15 條不遷移、直接捨棄。之後殘留的少量資料是驗收腳本留下的（工作ID 以 <code>VERIFY</code>／<code>V2</code>～<code>V6</code> 開頭、病歷號以 <code>HD-VERIFY</code>／<code>HD-V2</code>／<code>HD-TEST-V3</code> 之類的前置字開頭），不影響功能。</p>
@@ -16706,6 +16837,11 @@ npm<span class="w"> </span>run<span class="w"> </span>dev
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>1202</td>
+<td>2026-12-02</td>
+<td>對應版本改到迭代 42、248 條 API 路由、175 種稽核動作；§13 標題改成迭代 3-42 分冊，加迭代 36～42 的列</td>
+</tr>
 <tr>
 <td><a href="https://94sh09sh19sh.github.io/hd-docs/1125/testing/manual-test-guide/">1125</a></td>
 <td>2026-11-25</td>
