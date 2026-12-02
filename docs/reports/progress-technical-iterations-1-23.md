@@ -624,6 +624,7 @@
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
+| 1202 | 2026-12-02 | 跑馬燈隨版本帶入的草稿補 `--rewrite` 重寫方式；1201 改由實驗室非思考型模型重寫成 13 則，思考型模型會把輸出上限用光 |
 | [1118](https://94sh09sh19sh.github.io/hd-docs/1118/reports/progress-technical-iterations-1-23/) | 2026-11-18 | 部署手冊 1117 重寫、1118 拆檔，舊冊號的稱呼與連結改指到內容現在所在的那一份 |
 | [1021](https://94sh09sh19sh.github.io/hd-docs/1021/reports/progress-technical-iterations-1-23/) | 2026-10-21 | 首次定版。1015 從技術端進度報告第 6 節一次性收入迭代 1～23 的完成範圍 |
 

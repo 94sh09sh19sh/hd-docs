@@ -326,5 +326,6 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
+| 1202 | 2026-12-02 | 首次定版。1201 建立：稽核之一之一（臨床即時流程）完整版，共 16 則（重大 2、高 1）與最佳化 5 則；重大是求助推播失敗不補送（CARE-02）與沒人接手或沒有護理端在線時平板仍說已通知（CARE-10），高是總覽的平板連線狀態不更新（CARE-01）；3 則獨立查證成立或部分成立，一則牽涉安全細節只列主題 |
 
 [← 回上層文件](project-audit-care.md)　[← 回系列入口](project-audit.md)　[← 回其他文件總表](index.md)

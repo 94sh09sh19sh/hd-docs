@@ -142,6 +142,7 @@ Select-String -Path $cfg -Pattern '^(HD_PUBLIC_API_URL|CORS_ORIGINS|MDM_KIOSK_BA
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
+| 1202 | 2026-12-02 | 開發機演練的 `.env` 範例 `LLM_TIMEOUT_SECONDS` 由 150 改 330，配合迭代 37 思考型模型的閘道逾時拉長 |
 | [1118](https://94sh09sh19sh.github.io/hd-docs/1118/deployment/ref-env-simulation-2/) | 2026-11-18 | 首次定版。1118 照每份約 300 行的上限由《`.env` 怎麼填之一：開發機演練》拆出，內容與步驟編號不動 |
 
 [← 回部署手冊目錄](index.md)

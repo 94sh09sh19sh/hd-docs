@@ -49,7 +49,8 @@ Get-Content "$root\backups\<備份檔名>.sha256"
 2. 停後端、把新版的資料庫移到旁邊、還原更新前備份、啟動（第二、三條各是一整行）：
 
    ```powershell
-   docker compose --env-file $cfg rm --stop --force api docker compose --env-file $cfg run --rm --no-deps --entrypoint sh api -c "mkdir -p /data/before-rollback && mv /data/hd.db /data/hd.db-wal /data/hd.db-shm /data/before-rollback/ 2>/dev/null; ls -l /data/before-rollback"
+   docker compose --env-file $cfg rm --stop --force api
+   docker compose --env-file $cfg run --rm --no-deps --entrypoint sh api -c "mkdir -p /data/before-rollback && mv /data/hd.db /data/hd.db-wal /data/hd.db-shm /data/before-rollback/ 2>/dev/null; ls -l /data/before-rollback"
    docker compose --env-file $cfg run --rm --no-deps api node_modules/.bin/ts-node --project apps/api/tsconfig.json apps/api/scripts/restore-backup.ts --from /backups/<備份檔名> --to /data/hd.db --sha256 <雜湊>
    docker compose --env-file $cfg up -d
    ```
@@ -112,6 +113,7 @@ Get-Content "$root\backups\<備份檔名>.sha256"
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
+| 1202 | 2026-12-02 | W-20 退回時停後端改用 `rm --stop --force api`，免得 Docker Desktop 中途重新啟動把它帶回來（迭代 41）；還原輸出 `[5]` 分新舊兩種原文，出錯處置加四種：`-wal`／`-shm` 還在、用新版映像檔還原（不重跑，改回舊 tag 直接 `up -d`）、拿錯較新的備份、備份裡有沒做完的遷移（停手找開發端） |
 | [1118](https://94sh09sh19sh.github.io/hd-docs/1118/deployment/ref-upgrade-2/) | 2026-11-18 | 首次定版。1118 照每份約 300 行的上限由《本系統換版與退回》拆出，內容與步驟編號不動 |
 
 [← 回部署手冊目錄](index.md)

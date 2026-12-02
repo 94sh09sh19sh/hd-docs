@@ -268,5 +268,6 @@ take(sessionCandidates, Math.max(0, weights.sessionEvent - picked.length));
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
+| 1202 | 2026-12-02 | 首次定版。1201 建立：稽核之五之一（AI 生成內容、護理紀錄與語音）完整版，共 16 則（高 2）與最佳化 4 則；高是 AI 路徑的院內位址檢查（AI-01，與 SEC-12、DEPLOY-06 同一件事）與改過預填後舊初稿照樣寫入（AI-02），兩則查證成立；四則牽涉安全細節只列主題 |
 
 [← 回上層文件](project-audit-features.md)　[← 回系列入口](project-audit.md)　[← 回其他文件總表](index.md)
