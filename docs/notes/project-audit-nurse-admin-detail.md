@@ -64,6 +64,7 @@
 - 影響：Q-13 答覆回來時要調整的就是這張清單；現在停用路徑整條不通，改字也會默默丟資料。
 - 建議修法：DTO 加 `@IsOptional() @IsString() @MaxLength(80) hint?: string | null`；服務在 `input.hint === undefined` 時沿用 `before?.hint`；新增表單在代號已存在時改成提示「此代號已存在，請用該列的按鈕」，或後端加 `mode: 'create'` 遇重複回 409。工作量：小。風險：DTO 改了之後確認結案畫面讀取的 hint 不受影響。
 - 驗證方式：擴充 `verify-iteration5.ts`：用和前端相同的 body（含 `hint: null`）停用一筆、確認 200；對有小字的選項停用後再讀，小字仍在。
+- **修正（1204，迭代 43，只修 DTO 部分）**：DTO 補 `hint`（選填、200 字以內），停用／啟用不再 400；「upsert 新增時清掉既有小字、代號重複不提示」的 service 部分還沒修。細節在實作規格書 4.43
 
 ### NADMIN-02 切換病人時不清舊資料、不擋舊請求
 
