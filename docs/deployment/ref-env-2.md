@@ -141,6 +141,7 @@ Select-String -Path $cfg -Pattern '^[^#].*(<|>|hd-server|localhost)'
 | `HD_SHELL_SIGNING` | **不准改** |
 | `HD_BACKUP_DIR`、`HD_CONFIG_DIR` | `up -d`。舊資料夾裡的備份要先搬過去，並知會負責把備份送往另一台機器的人 |
 | `HD_EXPORT_DIR` | 不必重新啟動，下一次取出就寫到新位置。舊位置裡的匯出檔照《[取出資料](ref-data-export.md)》第 7 步刪掉 |
+| `HD_EXPORT_KEY_DIR`（選填，迭代 45 起） | 不必重新啟動，下一次假名化取出就寫到新位置。舊位置（資料卷或舊目錄）裡的對照資料夾照《[取出資料](ref-data-export.md)》U-08 刪掉或由院方決定留著 |
 | `HD_DIALYSIS_LIST_DIR`、`HD_LAB_DIR`、`COMPOSE_FILE`（啟用、停用讀檔） | `docker compose --env-file $cfg up -d`，再跑讀檔檢查；整套做法照《[讀檔：啟用、檢查、停用](ref-dialysis-files.md)》。停用＝`HD_DIALYSIS_LIST_DIR` 清空、`COMPOSE_FILE` 改回註解，已經寫進主機的資料不會被刪 |
 | `HOSPITAL_LAB_FIELD_MAP` | `up -d` |
 

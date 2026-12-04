@@ -225,6 +225,7 @@ request to https://binaries.prisma.sh/... failed, reason: getaddrinfo ENOTFOUND 
 | 4.42 | [迭代 42：院方數值明顯填錯時兩端標示、不拿來計算（含 42.1）](implementation-spec/iterations/4-42-iteration-42.md) |
 | 4.43 | [迭代 43：稽核批次 C——之後每一批都有回歸可靠（1204 新增，1204 完成）](implementation-spec/iterations/4-43-iteration-43.md) |
 | 4.44 | [迭代 44：稽核批次 D——帳號與傳輸（1204 新增，1204 完成）](implementation-spec/iterations/4-44-iteration-44.md) |
+| 4.45 | [迭代 45：稽核批次 E——資料正確性（1204 新增，1204 完成）](implementation-spec/iterations/4-45-iteration-45.md) |
 
 ## 5. 每次迭代開始前，Agent 應自我檢查
 

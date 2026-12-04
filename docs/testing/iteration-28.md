@@ -39,7 +39,7 @@
 - [ ] `al1` **［終端機］** 🛠 `npm run data:export -- --list`。 → 十二類依序列出（病人與療程…帳號），每一類底下每張表一列：英文表名、中文名稱、幾筆、最早與最晚日期；最後一句「--list 不寫任何檔案，不算一次取出」。匯出目錄裡沒有多出任何東西。
 - [ ] `al2` **［終端機］** `npm run data:export -- --all --level full --purpose 驗收 --approval 驗收-001 --operator 測試者`。 → 先印摘要（等級完整、當下的資料庫、寫到哪個資料夾、共 98 張表、預估大小、用途、核准文號、經手人），停在「確認無誤請輸入 yes」；打 `yes`。 → 「取出完成。」，資料夾 `hd-export-<日期時間>-full`。
 - [ ] `al3` **［檔案總管］** 開 `al2` 的資料夾。 → 有 `讀我.txt`、`data.sqlite`、`tables`（98 個 CSV）、`manifest.json`、`schema.prisma`、`data-dictionary.md`、`SHA256SUMS.txt`；`讀我.txt` 最後一段的筆數與 `al1` 一致。
-- [ ] `al4` **［終端機］** `--category 病人自述 --level pseudonymized …`（用途等三個照 `al2`）。 → 只有病人自述那 8 張表的 CSV。
+- [ ] `al4` **［終端機］** `--category 病人自述 --level pseudonymized …`（用途等三個照 `al2`）。 → 只有病人自述那 8 張表的 CSV。（迭代 45 起金鑰與對照表改放 `HD_EXPORT_KEY_DIR` 指的對照目錄，不在匯出目錄底下；開發機沒設時假名化級不跑，見 [iteration-45.md](iteration-45.md)）
 - [ ] `al5` **［終端機］** `--category 臨床數值 --tables help_requests --level pseudonymized …`。 → 臨床數值 5 張＋`help_requests`，共 6 張（聯集）。
 - [ ] `al6` **［終端機］** 依序試：什麼範圍都不給；`--tables help_requets`；`--category 病人自訴`；`--all --tables patients`；拿掉 `--approval`；拿掉 `--level`。 → 每一次都停在「沒有取出：…」，打錯的兩次列出最接近的 `help_requests`、`病人自述`；匯出目錄裡沒有多出任何東西。
 
@@ -48,7 +48,7 @@
 - [ ] `al7` **［試算表］** 開 `al3` 的 `tables\nurses.csv`。 → 中文不是亂碼；`password_hash` 那一欄**欄名在、內容全空**；工作識別碼與姓名是原值。時間欄寫成 `…T13:25:00.000+08:00`。
 - [ ] `al8` **［SQLite 檢視工具］** 開 `al3` 的 `data.sqlite`，看 `nurses.password_hash`、`devices.api_key_hash`、`nurse_sessions.token_id`。 → 全空；`nurse_sessions` 有不只一列時仍開得起來（那一欄的唯一索引已拿掉，`manifest.json` 的 `sqliteNote` 有寫）。
 - [ ] `al9` **［檔案總管］** 在 `al4` 的資料夾裡搜尋任何一位病人的病歷號（`HD-TEST-`）與姓名。 → 找不到。`help_requests.csv` 沒有 `message`、`resolution_note` 兩欄；`patient_id` 是 `ps-` 開頭的代號，與 `symptom_reports.csv` 同一位病人的代號相同。
-- [ ] `al10` **［檔案總管］** 看匯出目錄。 → `假名化對照\<al4 的資料夾名>\` 底下有 `金鑰.txt` 與 `對照表.csv`；**`al4` 的資料夾裡沒有**任何金鑰或對照表；假名化級沒有 `data.sqlite`。
+- [ ] `al10` **［檔案總管］** 看匯出目錄。 → `假名化對照\<al4 的資料夾名>\` 底下有 `金鑰.txt` 與 `對照表.csv`；**`al4` 的資料夾裡沒有**任何金鑰或對照表；假名化級沒有 `data.sqlite`。（迭代 45 起金鑰與對照表改放 `HD_EXPORT_KEY_DIR` 指的對照目錄，不在匯出目錄底下；開發機沒設時假名化級不跑，見 [iteration-45.md](iteration-45.md)）
 - [ ] `al11` **［終端機］** `--tables help_requests --with-parents --level pseudonymized …`。 → 多了病人、療程、平板、綁定、護理師幾張；`patients.csv` 的病歷號與姓名是代號、沒有 `note` 欄；`nurses.csv` 的密碼雜湊是空的；沒有再往上帶（沒有 `nurse_sessions`）。
 - [ ] `al12` **［檔案總管］** 開 `al4` 的 `manifest.json`。 → `referencedButNotExported` 列出病人、療程等「指向了但沒取」的表；每張表的每一欄有 `class`（匯出分類）與 `treatment`（處理方式）。
 

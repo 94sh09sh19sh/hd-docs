@@ -357,6 +357,17 @@
 | `verify:iteration17-6` | 多一條斷言：重發金鑰要確認、不再出現「本機測試可以直接用這個網址」 | 只加不減；「新增裝置只有註冊與清單」那條沒動 |
 | `verify:iteration32`、`32-2`、`32-3`、`33`、`34`、`35`、`36`、`42`、`43-errors` 的 `:api` | 隨機挑的埠抽到 fetch 封鎖的保留埠（3659、4045、4190）就重抽；全量回歸時 32.3 抽到過，回「bad port」 | 只換埠，步驟與斷言一條沒動 |
 
+**迭代 45 是第四十三次**（1204）：稽核批次 E 讓 SOP 查詢改非同步（AI-08）、同類求助合併（CARE-14）、取出的對照目錄改位置（HOSP-18）。
+
+| 腳本 | 改了什麼 | 為什麼不算放寬 |
+|---|---|---|
+| `verify:iteration4:api`、`verify:iteration13:api` | SOP 查詢改成送出後輪詢 `GET /sop/queries/:id` 到不是「正在產生回答」為止，再照原本的斷言比對 | 斷言的回答內容、引用段落、拒答條件一條沒動，只是取得結果的方式從同步改成輪詢 |
+| `verify:iteration17-3:api` | SOP 用語重寫次數的預期從 2 改 1 | SOP 改成用語不合不重送（直接回原文段落），其他功能的重寫上限照舊驗 |
+| `verify:iteration34:api`、`verify:iteration35:api` | 同一次綁定連送的第二則求助改用不同急迫度（34）或帶不同附註（35） | 兩支要驗的是「各自一則」的後續行為；同類別、同急迫度、同附註會被合併是本迭代刻意的新規則，另由 `verify:iteration45-H` 驗 |
+| `verify:iteration28:api`、`verify:iteration38:api` | 對照表、金鑰、Hb 不合規則名單的讀取位置改到對照目錄；28 第 7 步觸發失敗的方式從「先佔掉輸出資料夾名稱」改成驗收開關 `HD_EXPORT_VERIFY_AT=patients:fail` | 原本的觸發方式靠的是一個 bug（資料夾已存在時會把既有資料夾刪掉），已修成事前擋下；「取出失敗要記一筆 FAILED、不留輸出」的斷言照舊 |
+| `verify:iteration32`（靜態） | 一行原始碼比對的函式名稱從 `latestFileContentHash` 改成 `latestFileApplied` | 函式改名（改成取最近一輪成功的那筆），比對的行為不變 |
+| `verify:iteration32-3`（靜態） | 「同一次透析用療程識別」那條比對 `importValues(dialysis, patient, session.id, actor, now` 之後允許再接參數 | HOSP-03 多傳一個「當天清單裡這位病人只有一次透析」的旗標；前五個參數（含療程識別）照舊逐字比對 |
+
 
 ---
 

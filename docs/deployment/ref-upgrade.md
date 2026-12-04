@@ -22,7 +22,7 @@
 | 1001 | 從零部署 `v0.3.0` | — | 全新填 | 第一次建 | 《[第二次進院紀錄（1001）](record-2-1001.md)》 |
 | 1029 | `v0.3.0` → `v0.4.0` | 19 個，全部只做加法 | 多一個必填 `HD_EXPORT_DIR`，另兩行院方 API 變數留空 | 不換、APK 不重建 | 一路沒出錯；建置不到一分鐘（主機有快取），見《[第三次進院紀錄（1029）](record-3-1029.md)》 |
 | 1116 | `v0.4.0` → `v0.5.0` | 3 個，只做加法（迭代 30.4 連點成畫、32 院方資料讀檔、32.1 未更新提示時段） | 補四行院方資料讀檔設定，先留空，啟用讀檔時才填 | 不換、APK 不重建 | 建置 68 秒、`db-update` 成功、讀檔啟用，見《[第五次進院紀錄（1116）](record-5-1116.md)》 |
-| 下一次 | `v0.5.0` → `<新 tag>` | 1117 時 master 在 `v0.5.0` 之後沒有新遷移 | 1117 時範本只修了一行斷掉的註解（第 1.3 節） | 1117 時 compose 沒改；`restart` 預定在下一個 tag 改（舊第二十四冊 SY-M4 例外），改了要重驗重新開機 | — |
+| 下一次 | `v0.5.0` → `<新 tag>` | 1204 時 master 在 `v0.5.0` 之後有 9 個新遷移（迭代 33～36、38、44、45）；迭代 45 的兩個在既有表建唯一索引前先清重複（第 1.4 節） | 1117 時範本只修了一行斷掉的註解（第 1.3 節）；1204 起多一行選填 `HD_EXPORT_KEY_DIR`，空著就好 | 1117 時 compose 沒改；`restart` 預定在下一個 tag 改（舊第二十四冊 SY-M4 例外），改了要重驗重新開機 | — |
 
 1116 之後院內主機的狀態：`api`、`nurse-web`、`patient-web` 是 `hd-tablet-care:v0.5.0`，`ai-gateway` 仍是 `v0.4.0`（兩版之間閘道沒改、AI 關著，1116 沒建它）；`.env` 的讀檔設定已填（`HD_DIALYSIS_LIST_DIR`、`COMPOSE_FILE` 帶 `docker-compose.dialysis-files.yml`）。主機現況的唯一真本是《[院內主機現況與未完成事項](ref-status.md)》。
 
@@ -70,6 +70,26 @@ git diff --stat <舊 tag> <新 tag> -- apps/api/prisma/migrations deploy/hospita
 | `services/shell-builder/shell.pin` | 外殼換版 | APK 要重建、平板要重裝（《[平板與外殼 App](ref-tablet.md)》）；沒變就不必（DEP-20） |
 
 `v0.5.0` → master（1117）：只有 `deploy/hospital.env.example` 修了一行（`v0.5.0` 範本第 98 行斷掉的註解接回去），其他都沒變。
+
+### 1.4 迭代 45 的遷移會先清重複（1204）
+
+新 tag 含迭代 45 時，`[5]` 會套用三個遷移：`20261205100000_iteration45_data_guard`、`20261205100100_iteration45_hospital_sync`、`20261205100200_iteration45_ai_game`。都只加欄、加表、加索引，但其中三個唯一索引建在既有的表上，**建之前先處理重複**：
+
+| 索引 | 重複時遷移怎麼做 |
+|---|---|
+| 錄音同意：每位病人一列有效 | 留最新登記的那一列，較舊的標成撤回（不刪） |
+| 臨床數值：同病人、同種數值、同資料時間一列現行 | 留最晚寫入的那一列，較舊的標成被它覆蓋（前一版保留，不刪） |
+| 生命徵象：同療程、同紀錄時間一列 | 刪掉院方更正開始時間留下的副本，留最後寫入的那一份（是院方同一筆紀錄的重複，不是護理師輸入的資料） |
+
+不查也可以換，遷移會自己處理；想先知道院內有幾組，換版前用 SQLite 檢視工具開**最新一份備份的複本**（不要開正本，《[取出資料](ref-data-export.md)》U-09 的做法）執行下面三句，筆數記進當趟進院冊（從 `v0.5.0` 換上來時第二句會說沒有 `speech_consents` 這張表：那張表迭代 34 才有，院內不會有重複，不算錯）：
+
+```sql
+SELECT treatment_session_id, recorded_at, COUNT(*) FROM dialysis_vital_records GROUP BY 1, 2 HAVING COUNT(*) > 1;
+SELECT patient_id, COUNT(*) FROM speech_consents WHERE withdrawn_at IS NULL GROUP BY 1 HAVING COUNT(*) > 1;
+SELECT patient_id, value_code, measured_at, COUNT(*) FROM clinical_values WHERE superseded_by_id IS NULL AND superseded_at IS NULL GROUP BY 1, 2, 3 HAVING COUNT(*) > 1;
+```
+
+迭代 45 新的設定值（AI 工作的時限與次數、SOP 逾時、取出的對照目錄）都有預設，**換版不必改 `.env`**（《[`.env` 怎麼填](ref-env.md)》1.2、1.8）。
 
 ## 2. 換版
 

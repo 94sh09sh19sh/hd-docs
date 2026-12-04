@@ -9,14 +9,14 @@
 ## 摘要
 
 - 主手冊 §09 路由表的永久收入（1015 起），往後只在本頁維護
-- 目前 249 條，逐條對齊後端啟動時印出的清單（數 `Mapped {` 的行數）；迭代 44 加 1 條（重發平板金鑰）
+- 目前 250 條，逐條對齊後端啟動時印出的清單（數 `Mapped {` 的行數）；迭代 45 加 1 條（SOP 查詢結果輪詢）
 - 每一列寫方法與路徑、需要的權限、說明；拿掉的端點加刪除線並註明哪個迭代拿掉
 - 新迭代加了端點就補列；數字一改，本頁說明、主手冊檔頭與 §09 第一段三處一起改
 - 怎麼帶憑證與 `h1`、`h2` 兩項仍在主手冊 §09
 
 ---
 
-> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 44](iteration-44.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-44-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 249 條；1204 迭代 44 加 1 條（`/devices/:id/rotate-key`），用全新的資料庫起一次後端重數（`Mapped {` 249 行），與表一致，迭代 37～43 沒有動到路由；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
+> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 45](iteration-45.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-45-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 250 條；1204 迭代 45 加 1 條（`GET /sop/queries/:id`），照原始碼的路由裝飾器重數：`@Get／@Post／@Patch／@Put／@Delete` 從 247 變 248，加 2 支 `@Sse` 共 250，與上一次的 249 加 1 一致，沒有拿掉的端點；1204 迭代 44 加 1 條（`/devices/:id/rotate-key`），用全新的資料庫起一次後端重數（`Mapped {` 249 行），與表一致，迭代 37～43 沒有動到路由；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
 
 | 方法／路徑 | 需要的權限 | 說明 |
 |---|---|---|
@@ -51,7 +51,7 @@
 | `POST /api/device/session/cleared` | 裝置金鑰 | 回報本地資料已清除 |
 | `POST /api/device/symptom-reports` | 裝置＋Token | 送出症狀問卷 |
 | `GET /api/device/symptom-reports/mine` | 裝置＋Token | 本次綁定已送出的回報 |
-| `POST /api/device/help-requests` | 裝置＋Token | 送出求助 |
+| `POST /api/device/help-requests` | 裝置＋Token | 送出求助。迭代 45 起同一次綁定、還沒人接手、類別與急迫度相同、沒帶說明或說明相同的，併進原本那一則（回 `duplicate`、`merged` 都是 true，護理端再響一次） |
 | `GET /api/device/help-requests/mine` | 裝置＋Token | 本次綁定的求助狀態 |
 | `PATCH /api/device/help-requests/:id` | 裝置＋Token | 迭代 33：送出之後改同一則（類別、急迫度、說明）；只改這次綁定、還沒結案的 |
 | `POST /api/device/help-requests/dismissed` | 裝置＋Token | 迭代 33：倒數期間按回首頁（開了又關），只記一筆稽核、回 204 |
@@ -68,7 +68,7 @@
 | `GET /api/help-requests/:id` | patient:monitor | 單筆通報 |
 | `POST /api/help-requests/:id/acknowledge` | help-request:handle | 接手。1018 迭代 25.2 起簡易版只在床邊前速覽的「我接手」呼叫（點紅框只開速覽）。迭代 26.3 起可帶 `handlerNurseId`（「獎勵制度」開著時按名字就是接手；關著時帶了回 409、指名的人不在名單上回 400） |
 | `POST /api/help-requests/:id/resolve` | help-request:handle | 處理完成。1018 迭代 25.3 起臨床組（結果不是「病人自行取消」）在同一個交易裡建立「求助處置」護理紀錄草稿，建不起來時整筆不成立（409）。迭代 26.3 起可帶 `handlerNurseId`（接手時沒指名的在結案補選） |
-| `POST /api/help-requests/:id/cancel` | help-request:handle | 取消 |
+| `POST /api/help-requests/:id/cancel` | help-request:handle | 取消。迭代 45 起接手、到達、結案、取消都改成「只改指定狀態」：別台先接手、結案或取消時回 409（`code` 是 `HELP_REQUEST_STATE_CHANGED`、帶目前狀態；以前「已由某人接手」與對已結案、已取消再操作是 400），重複登記到達仍是 400 |
 | `GET /api/overview?date=` | patient:monitor | 多病人即時總覽 |
 | `GET /api/realtime/stream` | patient:monitor | 即時串流（SSE，不是一般的 JSON 回應） |
 | `GET /api/audit-logs` | audit:read | 稽核軌跡（可篩 action／deviceSerialNo／日期／分頁） |
@@ -112,7 +112,8 @@
 | `POST /api/nursing-records/:id/post-vitals` | nursing-record:write | （迭代 17.8）把事件時間之後的院方量測補進反應那一段（只有草稿） |
 | `POST /api/nursing-records/:id/copied` | patient:monitor | （迭代 17.8）按了複製：只寫稽核（整份或哪一段），不送內容 |
 | `GET /api/sop/documents` | sop:query | （迭代 4）收錄的文件 |
-| `POST /api/sop/queries` | sop:query | （迭代 4）SOP／藥品劑量查詢 |
+| `POST /api/sop/queries` | sop:query | （迭代 4）SOP／藥品劑量查詢。迭代 45 起要問模型的查詢當下只回原文段落、結果標「正在產生回答」（`outcome` 是 `PENDING`），回答用下一支輪詢；同一位護理師同時只能一題在等（409） |
+| `GET /api/sop/queries/:id` | sop:query | （迭代 45）輪詢一題 SOP 查詢的結果，直到不是「正在產生回答」；只看得到自己問的，別人的回 404 |
 | `POST /api/help-requests/:id/arrive` | help-request:handle | （迭代 5）登記到達床邊時間，只能登記一次 |
 | `GET /api/help-requests/follow-ups/open` | patient:monitor | （迭代 5）待追蹤事項清單 |
 | `POST /api/help-requests/follow-ups/:followUpId/close` | help-request:handle | （迭代 5）結束追蹤事項（完成或取消）。迭代 26.3 起完成時可帶 `handlerNurseId` |
