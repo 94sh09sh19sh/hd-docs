@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三批修好
   
 
     
@@ -3641,6 +3641,34 @@
     
   
     4.42 迭代 42：院方數值明顯填錯時兩端標示、不拿來計算（含 42.1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation-spec/iterations/4-43-iteration-43/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.43 迭代 43：之後每一批都有回歸可靠（全專案稽核批次 C）
   
 
     
@@ -9869,6 +9897,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-43/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 43 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -14485,7 +14541,7 @@
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
 <li>實作規格書 1.1「既有驗收腳本的刻意改動」的永久收入（1015 起），第二次起都寫在這裡</li>
-<li>目前累計四十次：第二次是迭代 16（1005），最近三次是迭代 40（1202，稽核批次 A，迭代 9、21、27.1、33、39 共五支跟著改）、迭代 41（1202，稽核批次 B，迭代 32.3 一支）與迭代 42（1202，迭代 40 的假資料庫補一個相依）；第三十一～三十五次是 1201 對 git 紀錄補記</li>
+<li>目前累計四十一次（1204 迭代 43 稽核批次 C：防呆、台北日期、共用載入 shared 與巢狀回歸套到多支舊腳本，斷言不動）；1202 時累計四十次：第二次是迭代 16（1005），最近三次是迭代 40（1202，稽核批次 A，迭代 9、21、27.1、33、39 共五支跟著改）、迭代 41（1202，稽核批次 B，迭代 32.3 一支）與迭代 42（1202，迭代 40 的假資料庫補一個相依）；第三十一～三十五次是 1201 對 git 紀錄補記</li>
 <li>共同原則：還成立的行為照驗、換一條路驗，檢查內容不放寬</li>
 <li>每一次的格式：一句為什麼要改，再一張「腳本／改了什麼／為什麼不算放寬」的表</li>
 <li>新的一次接在最下面、次數連號；程式註解照舊寫「實作規格書 1.1 第 X 次」</li>
@@ -15529,6 +15585,53 @@
 <td><code>verify:iteration40:api</code>（<code>apps/api/scripts/verify-iteration40.ts</code>）</td>
 <td>假資料庫建服務時多傳一個空的 <code>latestCurrentByPatients</code></td>
 <td>回空陣列＝沒有明顯填錯的值，其餘斷言一條沒動；明顯填錯的標示另由 <code>verify:iteration42:api</code> 驗</td>
+</tr>
+</tbody>
+</table>
+<p><strong>迭代 43 是第四十一次</strong>（1204）：稽核批次 C 要一個指令跑完全部回歸、驗收腳本不能誤連正式環境、DTO 綁 shared 型別。共用的改法一次套到很多支舊腳本，每一類都只加防呆或換取得方式，斷言不動。</p>
+<table>
+<thead>
+<tr>
+<th>腳本</th>
+<th>改了什麼</th>
+<th>為什麼不算放寬</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>打外部後端的 29 支 API 驗收（acceptance、2～7、9、10、12、14、14-1、14-2、15～17、17-8、18、18-1、19～26、40、40-ai）</td>
+<td>加一行 import、登入前 <code>assertSafeTarget(BASE)</code>、登入後 <code>assertNotProduction</code></td>
+<td>只多兩個中止條件（非本機、正式環境），本機開發環境照跑同樣的步驟</td>
+</tr>
+<tr>
+<td>上面其中 11 支共 18 處 <code>finally</code> 的還原</td>
+<td><code>.catch(() =&gt; undefined)</code> 改成印「還原失敗」警告</td>
+<td>還原內容沒動；原本靜默的失敗變得看得見</td>
+</tr>
+<tr>
+<td><code>verify:acceptance</code>、<code>verify:iteration3</code>、<code>verify:iteration13:api</code></td>
+<td>UTC 日期 4 處改 <code>taipeiDate()</code></td>
+<td>台北白天兩者相同；凌晨原本排到前一天，是腳本的錯（TEST-16）</td>
+</tr>
+<tr>
+<td><code>verify:iteration39:api</code></td>
+<td>整支改用 <code>harness.ts</code>、<code>fixtures.ts</code>，開 AI 功能改走 <code>temporarily()</code></td>
+<td>同一個暫存資料庫改前改後通過與不通過項數完全相同</td>
+</tr>
+<tr>
+<td>根目錄 37 支靜態腳本與資產腳本</td>
+<td>讀 <code>packages/shared/dist</code> 改用 <code>loadShared()</code></td>
+<td>讀到的是同一份 dist；過期時改成中止，原本會拿舊的驗</td>
+</tr>
+<tr>
+<td>有巢狀回歸的靜態腳本（41 個迴圈、7 處單支呼叫）</td>
+<td>包一層，<code>VERIFY_NO_REGRESSION=1</code> 時略過</td>
+<td>單獨執行照舊重跑；由 <code>verify:all</code> 跑時那些腳本各自也會跑一次</td>
+</tr>
+<tr>
+<td><code>verify:iteration20</code> 第 6 步</td>
+<td>截 <code>SubmitPeerTipDto</code> 的正規表示式容許 <code>implements SubmitPeerTipRequest</code></td>
+<td>截出來的欄位與斷言相同（只有 <code>presetId</code>），類別多綁一個型別不改變白名單</td>
 </tr>
 </tbody>
 </table>

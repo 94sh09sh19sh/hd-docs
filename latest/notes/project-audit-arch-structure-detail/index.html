@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三批修好
   
 
     
@@ -3568,6 +3568,34 @@
     
   
     4.42 迭代 42：院方數值明顯填錯時兩端標示、不拿來計算（含 42.1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-43-iteration-43/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.43 迭代 43：之後每一批都有回歸可靠（全專案稽核批次 C）
   
 
     
@@ -10114,6 +10142,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-43/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 43 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15115,6 +15171,7 @@
 <li>影響：每次改請求欄位都要記得改兩處；驗收腳本又多半只驗靜態文字（TEST-02），漏掉的機率高。</li>
 <li>建議修法：77 對全部改成 <code>export class XxxDto implements XxxRequest</code>（可分批，從護理端系統管理與平板求助相關的先做）；其餘 57 個 DTO 補對應的 shared 介面或註明「只給腳本用」。工作量：中（機械性，但每一對要對一次 optional／nullable 寫法）。風險：<code>implements</code> 只檢查 DTO 是否「至少有」介面的欄位，DTO 多出的欄位不會被抓，可再加一支檢查腳本比對兩邊的鍵集合。</li>
 <li>驗證方式：改完 <code>npm run build</code> 應該直接在 <code>UpsertHelpResolutionOptionDto</code> 報缺 <code>hint</code>；之後在 <code>check:all</code> 加鍵集合比對。</li>
+<li><strong>修正（1204，迭代 43）</strong>：135 個 DTO 中 123 個 <code>implements</code> shared 型別、9 個以註解指定聯集契約、3 個註明沒有契約；新增 <code>scripts/check-dto-contract.mjs</code> 掛進 <code>check:all</code>。「改完 build 就報缺 hint」實測不成立（選填欄位 <code>implements</code> 不檢查），由鍵集合比對抓到並補上。細節在實作規格書 4.43</li>
 </ul>
 <h3 id="arch-03-沒有全域例外過濾器與請求日誌唯一鍵衝突多數變-500">ARCH-03 沒有全域例外過濾器與請求日誌，唯一鍵衝突多數變 500<a class="headerlink" href="#arch-03-沒有全域例外過濾器與請求日誌唯一鍵衝突多數變-500" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15127,6 +15184,7 @@
 <li>影響：使用者看到難懂的錯誤、重試造成重複；現場排錯只能靠稽核表推測。</li>
 <li>建議修法：加一個 <code>APP_FILTER</code>：<code>P2002</code>→409、<code>P2025</code>→404、其他未知錯誤→500 並統一中文訊息；加一個 <code>APP_INTERCEPTOR</code> 產生請求識別碼（放回應標頭 <code>X-Request-Id</code>）、記一行結構化存取日誌（方法、路由樣板、狀態碼、耗時、護理師 ID 或裝置序號；<strong>不記查詢參數與本文</strong>，避免病歷號進日誌）。工作量：小～中。風險：13 個已經自己接 P2002 的地方行為要維持（過濾器只接漏網的）。</li>
 <li>驗證方式：擴充 API 驗收腳本：同一病歷號建兩次應回 409；檢查回應有 <code>X-Request-Id</code>，日誌同一行可找到。</li>
+<li><strong>修正（1204，迭代 43）</strong>：全域例外過濾器（409／404／500 中文訊息帶識別碼）、請求識別碼中介層與一行一個請求的結構化日誌；壞掉的 JSON 本文仍回英文 400（在過濾器之前），留待之後。細節在實作規格書 4.43</li>
 </ul>
 <h3 id="arch-04-平板佔-94-請求既有推送串流沒涵蓋求助與問卷狀態護理端串流連著也照樣補拉">ARCH-04 平板佔 94% 請求；既有推送串流沒涵蓋求助與問卷狀態，護理端串流連著也照樣補拉<a class="headerlink" href="#arch-04-平板佔-94-請求既有推送串流沒涵蓋求助與問卷狀態護理端串流連著也照樣補拉" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15216,6 +15274,7 @@
 <li>影響：迭代收尾時才集中發現，或到院內執行取出指令時才發現。</li>
 <li>建議修法：加 <code>typecheck</code> 指令：<code>tsc --noEmit -p apps/api/tsconfig.json</code>（含 scripts）＋兩個前端 <code>tsc -b --noEmit</code>；把它與 <code>check:all</code> 串成一個入口，寫進 hd-docs 收尾流程；與 TEST-O2 的 <code>verify:all</code> 合併。工作量：小。風險：第一次跑可能冒出一批腳本型別錯，要先清。</li>
 <li>驗證方式：故意在 shared 刪一個驗收腳本用到的欄位，<code>npm run typecheck</code> 應失敗。</li>
+<li><strong>修正（1204，迭代 43）</strong>：<code>npm run typecheck</code> 含後端驗收腳本與兩個前端，串進 <code>npm run gate</code>；根目錄 <code>.mjs</code> 仍沒有型別檢查。細節在實作規格書 4.43</li>
 </ul>
 <h2 id="最佳化機會">最佳化機會<a class="headerlink" href="#最佳化機會" title="Permanent link">&para;</a></h2>
 <p>只能做五件時的建議順序（O1～O5），O6 為順手項。</p>

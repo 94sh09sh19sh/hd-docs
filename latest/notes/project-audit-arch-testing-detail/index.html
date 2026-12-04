@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三批修好
   
 
     
@@ -3568,6 +3568,34 @@
     
   
     4.42 迭代 42：院方數值明顯填錯時兩端標示、不拿來計算（含 42.1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-43-iteration-43/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.43 迭代 43：之後每一批都有回歸可靠（全專案稽核批次 C）
   
 
     
@@ -10169,6 +10197,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-43/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 43 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15281,6 +15337,7 @@
 <li>影響：每次迭代的驗收成本隨腳本數線性成長；各腳本的斷言寫法分歧，是 TEST-03 那類假通過的溫床。</li>
 <li>建議修法：抽 <code>apps/api/scripts/lib/harness.ts</code>（<code>createHarness({ base })</code> 回傳 <code>step/assert/call/ok/waitFor/finish</code>，<code>finish()</code> 統一印總結與設結束碼）與 <code>lib/fixtures.ts</code>（<code>approvedNurse()</code>、<code>syntheticPatient()</code>、<code>boundTablet()</code>）；<code>scripts/lib/harness.mjs</code> 同理。新腳本一律用，舊腳本不必一次改，碰到時順手換。工作量：中（2 天抽出，之後逐步）；風險是舊腳本行為不能因換輔助函式而放寬，換完用原腳本對照通過項數。</li>
 <li>驗證方式：抽出後，迭代 40 的新腳本以新函式庫寫，並確認 <code>verify:iteration39:api</code> 通過項數不變。</li>
+<li><strong>修正（1204，迭代 43）</strong>：抽出 <code>apps/api/scripts/lib/harness.ts</code>、<code>fixtures.ts</code> 與 <code>scripts/lib/harness.mjs</code>，<code>verify-iteration39.ts</code> 改用後通過項數不變；其餘舊腳本碰到才換。細節在實作規格書 4.43</li>
 </ul>
 <h3 id="test-02-靜態驗收比對原始碼文字不是行為">TEST-02 靜態驗收比對原始碼文字，不是行為<a class="headerlink" href="#test-02-靜態驗收比對原始碼文字不是行為" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15321,6 +15378,7 @@
 <li>影響：重構或升級相依（NestJS、Prisma、React）時沒有安全網，迭代收尾時的完整回歸要靠人力。</li>
 <li>建議修法：新增 <code>scripts/verify-all.mjs</code>，分三層：靜態層（不需外部，約 55 支加 <code>check:all</code>）、API 層（需後端與模擬院方，腳本自己起臨時 API 與臨時資料庫，做法參考 <code>demo-patient.ts</code> 與 <code>verify-iteration3.ts</code> 已有的起後端邏輯）、Docker 層（<code>--docker</code> 才跑）。每支只跑一次、最後印總表與結束碼；移除腳本內的巢狀回歸（或讓它們讀 <code>--no-regression</code> 旗標）。再加最小的 GitHub Actions：<code>build:shared</code>、<code>check:all</code>、靜態層、<code>docs:check</code>。工作量：中（1～2 天）；風險是舊腳本互相依賴的暗含順序，先以現行的人工順序為準。</li>
 <li>驗證方式：<code>npm run verify:all</code> 在乾淨 clone 上完整跑完，總表列出每支腳本的通過／略過／失敗。</li>
+<li><strong>修正（1204，迭代 43）</strong>：<code>npm run verify:all</code>（清單分三層、每支只跑一次、API 層自己起臨時後端）與 <code>npm run gate</code>；巢狀回歸在 <code>VERIFY_NO_REGRESSION=1</code> 時略過；CI 沒做。細節在實作規格書 4.43</li>
 </ul>
 <h3 id="test-05-靜態驗收讀已建好的-shared-dist沒檢查是否過期">TEST-05 靜態驗收讀已建好的 shared dist，沒檢查是否過期<a class="headerlink" href="#test-05-靜態驗收讀已建好的-shared-dist沒檢查是否過期" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15333,6 +15391,7 @@
 <li>影響：開發者每次要靠記憶；回報的通過結果可能是舊程式的。</li>
 <li>建議修法：在共用 harness 或 <code>verify-all</code> 開頭比對 <code>packages/shared/src</code> 最新修改時間與 <code>dist/cjs/index.js</code>，過期就自動 <code>build:shared</code> 或直接中止並說明。工作量：小。</li>
 <li>驗證方式：改 shared 一個常數不重建，執行腳本應被擋下。</li>
+<li><strong>修正（1204，迭代 43）</strong>：<code>scripts/lib/shared-dist.mjs</code> 的 <code>loadShared()</code>，shared 原始碼比 dist 新就中止；37 支腳本改用。細節在實作規格書 4.43</li>
 </ul>
 <h3 id="test-06-api-驗收腳本直接改動連到的資料庫沒有環境防呆且與管理者密碼耦合">TEST-06 API 驗收腳本直接改動連到的資料庫，沒有環境防呆，且與管理者密碼耦合<a class="headerlink" href="#test-06-api-驗收腳本直接改動連到的資料庫沒有環境防呆且與管理者密碼耦合" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15345,6 +15404,7 @@
 <li>影響：誤指環境時是資料污染風險，不會洩漏資料；日常是開發資料庫雜訊與旗標殘留。</li>
 <li>建議修法：harness 開頭呼叫 <code>GET /health</code> 或 <code>/ops/runtime</code>，若回報 production 或 BASE 非 localhost／127.0.0.1 就中止（要跑得加 <code>--i-know</code>）；<code>finally</code> 內的還原失敗要印出而非吞掉；改為每次自己起臨時資料庫與臨時後端（<code>demo-patient.ts:150-197</code> 已有可複製的做法），管理者帳號用腳本自己 seed 的固定帳密，與 <code>.env</code> 脫鉤。工作量：中；風險是臨時後端啟動慢，可與 TEST-04 的分層一起做。</li>
 <li>驗證方式：把 BASE 指到假的 production 後端應被擋；在一次執行中途殺掉行程，下次啟動時應偵測並復原殘留旗標。</li>
+<li><strong>修正（1204，迭代 43）</strong>：打外部後端的 30 支 API 驗收送帳密前擋非本機、登入後擋正式環境；暫改設定記在 <code>.verify-journal</code>、下次自動復原；吞掉的還原失敗改成印出；<code>verify:all</code> 的臨時後端用固定帳密，與 <code>.env</code> 脫鉤。細節在實作規格書 4.43</li>
 </ul>
 <h3 id="test-07-涵蓋缺口高風險模組多只有快樂路徑前端無自動化測試">TEST-07 涵蓋缺口：高風險模組多只有快樂路徑，前端無自動化測試<a class="headerlink" href="#test-07-涵蓋缺口高風險模組多只有快樂路徑前端無自動化測試" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15452,6 +15512,7 @@
 <li>問題與觸發情境：台北時間 00:00～08:00 之間 UTC 日期是前一天，排班日期落在前一天；若後端驗證排班日期（過去日期拒絕、或平板綁定以台北日期判斷「今日療程」），腳本在凌晨執行會失敗或驗到錯的目標。</li>
 <li>建議修法：統一用台北日期的共用函式（併入 TEST-01 的 harness）。工作量：小。</li>
 <li>驗證方式：把系統時間假設為台北凌晨 02:00 執行（或單元測試該函式）。</li>
+<li><strong>修正（1204，迭代 43）</strong>：acceptance、3、13 共 4 處改用台北日期。細節在實作規格書 4.43</li>
 </ul>
 <h3 id="test-17-demopatient-沒有正式環境防呆">TEST-17 demo:patient 沒有正式環境防呆<a class="headerlink" href="#test-17-demopatient-沒有正式環境防呆" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15463,6 +15524,7 @@
 <li>問題與觸發情境：<code>DATABASE_URL</code> 若是相對路徑或指到非預期位置，刪除的資料夾位置不如預期；在正式主機上誤執行會在資料資料夾旁開出一個帶展示密碼流程的後端。範圍受限於 <code>demo</code> 子資料夾與埠 3100／8091／5183／5184，影響低。</li>
 <li>建議修法：照 <code>showcase.ts</code> 加正式環境拒跑；刪除前確認 <code>dataDir</code> 的最後一段是 <code>demo</code> 且位於 <code>DATABASE_URL</code> 的資料夾之下。工作量：小。</li>
 <li>驗證方式：設 <code>DEPLOYMENT_ENV=production</code> 執行應被拒絕。</li>
+<li><strong>修正（1204，迭代 43）</strong>：正式環境設定拒跑，刪資料夾前確認路徑。細節在實作規格書 4.43</li>
 </ul>
 <h2 id="最佳化機會">最佳化機會<a class="headerlink" href="#最佳化機會" title="Permanent link">&para;</a></h2>
 <h3 id="test-o1-抽出共用驗收函式庫harness">TEST-O1 抽出共用驗收函式庫（harness）<a class="headerlink" href="#test-o1-抽出共用驗收函式庫harness" title="Permanent link">&para;</a></h3>
