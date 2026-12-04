@@ -1,6 +1,6 @@
 # 血液透析平板照護輔助系統 — 資料字典
 
-**範圍**：目前資料庫實際蒐集的全部資料 — 111 張表、1180 個欄位、38 個 migration（`init`、`iteration3_closed_network`、`iteration4_ai_content`、`iteration5_help_resolution_shifts_baseline`、`iteration6_carousel_file_import`、`iteration7_update_runs`、`iteration9_navigation_content`、`iteration9_help_category_label`、`iteration10_kiosk_foreground`、`iteration12_kiosk_shell_version`、`iteration14_beds`、`iteration15_hospital_api`、`iteration17_marquee_approval`、`iteration17_7_device_targets`、`iteration17_8_nursing_record_format`、`iteration18_rule_engine`、`iteration18_1_rule_gate`、`iteration19_performance_rewards_external`、`iteration20_gamification_existing`、`iteration21_garden_gifts_shared`、`iteration22_mahjong_trends`、`iteration23_memory_album`、`iteration24_seed_bag_visitors`、`iteration25_emergency_quick_view`、`iteration26_1_dashboard_data`、`iteration26_3_handler_declarations`、`iteration27_1_patient_task_timing`、`iteration28_export_runs`、`iteration29_connect_dots`、`iteration30_4_connect_dots_part_b`、`iteration31_connect_dots_norm`、`iteration32_hospital_files`、`iteration32_1_stale_alert_hours`、`iteration33_help_countdown`、`iteration34_push_to_talk`、`iteration35_bedside_transcript`、`iteration36_feedback_form_url`、`iteration38_export_hb_compatible`）
+**範圍**：目前資料庫實際蒐集的全部資料 — 111 張表、1181 個欄位、39 個 migration（`init`、`iteration3_closed_network`、`iteration4_ai_content`、`iteration5_help_resolution_shifts_baseline`、`iteration6_carousel_file_import`、`iteration7_update_runs`、`iteration9_navigation_content`、`iteration9_help_category_label`、`iteration10_kiosk_foreground`、`iteration12_kiosk_shell_version`、`iteration14_beds`、`iteration15_hospital_api`、`iteration17_marquee_approval`、`iteration17_7_device_targets`、`iteration17_8_nursing_record_format`、`iteration18_rule_engine`、`iteration18_1_rule_gate`、`iteration19_performance_rewards_external`、`iteration20_gamification_existing`、`iteration21_garden_gifts_shared`、`iteration22_mahjong_trends`、`iteration23_memory_album`、`iteration24_seed_bag_visitors`、`iteration25_emergency_quick_view`、`iteration26_1_dashboard_data`、`iteration26_3_handler_declarations`、`iteration27_1_patient_task_timing`、`iteration28_export_runs`、`iteration29_connect_dots`、`iteration30_4_connect_dots_part_b`、`iteration31_connect_dots_norm`、`iteration32_hospital_files`、`iteration32_1_stale_alert_hours`、`iteration33_help_countdown`、`iteration34_push_to_talk`、`iteration35_bedside_transcript`、`iteration36_feedback_form_url`、`iteration38_export_hb_compatible`、`iteration44_nurse_session_activity`）
 
 **來源**：`apps/api/prisma/schema.prisma`、`apps/api/prisma/migrations/`、`packages/shared/src/constants.ts`、`packages/shared/src/platform.ts`、`packages/shared/src/education.ts`、`packages/shared/src/nursing.ts`、`packages/shared/src/operations.ts`、`packages/shared/src/carousel.ts`、`packages/shared/src/rules.ts`、`packages/shared/src/gamification.ts`、`packages/shared/src/mahjong.ts`、`packages/shared/src/patient-detail.ts`、`packages/shared/src/album.ts`、`packages/shared/src/connect-dots.ts`、`packages/shared/src/performance.ts`、`packages/shared/src/bedside.ts`、`packages/shared/src/data-export.ts`（匯出分類）
 
@@ -8,7 +8,7 @@
 
 ## 摘要
 
-- 目前資料庫實際蒐集的全部資料：111 張表、1180 個欄位、38 個遷移（迭代 27.1 與 32.1 的兩個只改兩個營運參數的值，不動欄位；迭代 36 只在 `operational_settings` 加一欄；迭代 38 只在 `export_runs` 加兩欄）；寫的是現況，與 `schema.prisma` 不一致時以後者為準
+- 目前資料庫實際蒐集的全部資料：111 張表、1181 個欄位、39 個遷移（迭代 27.1 與 32.1 的兩個只改兩個營運參數的值，不動欄位；迭代 36 只在 `operational_settings` 加一欄；迭代 38 只在 `export_runs` 加兩欄；迭代 44 只在 `nurse_sessions` 加一欄）；寫的是現況，與 `schema.prisma` 不一致時以後者為準
 - 每個欄位兩欄說明：給人看的（在真實世界是什麼、為什麼蒐集）、給 Agent 的（合法值、誰填、動了會踩到什麼）；1027 起每欄多一格「匯出分類」（研究用資料取出時怎麼處理，第三十一章）
 - 第一～五章是核心：帳號與憑證、主檔、排班與綁定、病人自述內容、稽核軌跡
 - 第六章起依迭代分章，從迭代 3 的系統治理一路到第三十四章迭代 35 的床邊對話記錄與護理人員錄音同意；迭代 31 的常模對照寫在第二十一章（規則引擎）與第二章（病人的教育年數）
@@ -140,25 +140,26 @@ ______________________________________________________________________
 
 ______________________________________________________________________
 
-### `nurse_sessions` — 已核發的登入憑證（9 欄）
+### `nurse_sessions` — 已核發的登入憑證（10 欄）
 
 **蒐集的意義**：JWT 本身是無狀態的，簽出去就收不回來。但本系統需要在「改密碼」「降權」「停權」時**立刻讓已核發的 token 失效**。這張表存的就是每一張已核發 token 的留底，讓後端能主動作廢。同時它也記錄登入來源的 IP 與裝置，作為非預期存取的追查依據。
 
-| 欄位             | 型別          | 給人看的說明                                                | 給 Agent 的說明                                                                           | 匯出分類 |
-| ---------------- | ------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------- |
-| `id`             | `TEXT`        | 這筆憑證紀錄的內部識別碼                                    | 主鍵                                                                                      | 一般     |
-| `nurse_id`       | `TEXT`        | 這張憑證是發給哪一位護理人員的                              | 外鍵 → `nurses.id`，**`ON DELETE CASCADE`**（本表唯一的級聯來源）。有索引                 | 一般     |
-| `token_id`       | `TEXT` UNIQUE | 憑證的序號。系統靠比對這個序號來判斷一張 token 是否仍然有效 | JWT 的 `jti` claim。`NurseAuthGuard` 每次驗證都查這張表。⛔ **不存 token 本身**，只存 jti | 刻意不取 |
-| `issued_at`      | `TS`          | 核發時間                                                    | `DEFAULT CURRENT_TIMESTAMP`                                                               | 一般     |
-| `expires_at`     | `TS`          | 到期時間。過了就要重新登入                                  | 有索引，供批次清理過期紀錄。判定失效時 `expires_at` 與 `revoked_at` **兩者都要檢查**      | 一般     |
-| `revoked_at`     | `TS?`         | 被提前作廢的時間。NULL 代表未被作廢                         | 作廢是寫入這欄，**不是刪除該列** — 刪除會讓作廢這件事本身失去紀錄                         | 一般     |
-| `revoked_reason` | `TEXT?`       | 作廢的原因（登出、改密碼、權限異動等）                      | 自由文字。與 `revoked_at` 同時寫入                                                        | 一般     |
-| `ip_address`     | `TEXT?`       | 登入來源的 IP。用於事後追查非預期的存取                     | 選填，取自請求標頭。院內網路環境下為內網位址                                              | 準識別   |
-| `user_agent`     | `TEXT?`       | 登入所用的瀏覽器／裝置資訊。同樣用於追查                    | 選填，原樣記錄不解析                                                                      | 準識別   |
+| 欄位               | 型別          | 給人看的說明                                                | 給 Agent 的說明                                                                                                                                                                                                                                                                                                  | 匯出分類 |
+| ------------------ | ------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `id`               | `TEXT`        | 這筆憑證紀錄的內部識別碼                                    | 主鍵                                                                                                                                                                                                                                                                                                             | 一般     |
+| `nurse_id`         | `TEXT`        | 這張憑證是發給哪一位護理人員的                              | 外鍵 → `nurses.id`，**`ON DELETE CASCADE`**（本表唯一的級聯來源）。有索引                                                                                                                                                                                                                                        | 一般     |
+| `token_id`         | `TEXT` UNIQUE | 憑證的序號。系統靠比對這個序號來判斷一張 token 是否仍然有效 | JWT 的 `jti` claim。`NurseAuthGuard` 每次驗證都查這張表。⛔ **不存 token 本身**，只存 jti                                                                                                                                                                                                                        | 刻意不取 |
+| `issued_at`        | `TS`          | 核發時間                                                    | `DEFAULT CURRENT_TIMESTAMP`                                                                                                                                                                                                                                                                                      | 一般     |
+| `expires_at`       | `TS`          | 到期時間。過了就要重新登入                                  | 有索引，供批次清理過期紀錄。判定失效時 `expires_at` 與 `revoked_at` **兩者都要檢查**。1204 迭代 44 起每天 3 點刪掉到期超過 7 天的列（`NURSE_SESSION_RETENTION_DAYS`），這是本表唯一會刪列的地方                                                                                                                  | 一般     |
+| `revoked_at`       | `TS?`         | 被提前作廢的時間。NULL 代表未被作廢                         | 作廢是寫入這欄，**不是刪除該列** — 刪除會讓作廢這件事本身失去紀錄（到期超過 7 天後才由上一列說的清理刪掉）                                                                                                                                                                                                       | 一般     |
+| `revoked_reason`   | `TEXT?`       | 作廢的原因（登出、改密碼、權限異動、閒置逾時等）            | 自由文字。與 `revoked_at` 同時寫入                                                                                                                                                                                                                                                                               | 一般     |
+| `ip_address`       | `TEXT?`       | 登入來源的 IP。用於事後追查非預期的存取                     | 選填，取自請求標頭。院內網路環境下為內網位址                                                                                                                                                                                                                                                                     | 準識別   |
+| `user_agent`       | `TEXT?`       | 登入所用的瀏覽器／裝置資訊。同樣用於追查                    | 選填，原樣記錄不解析                                                                                                                                                                                                                                                                                             | 準識別   |
+| `last_activity_at` | `TS?`         | 這張憑證最後一次被用來發請求的時間                          | **1204 迭代 44**（遷移 `iteration44_nurse_session_activity`，只加這一欄）：`NurseAuthGuard` 節流寫入（最多每 60 秒一次，輪詢也算）；距今超過 `NURSE_SESSION_IDLE_TIMEOUT`（預設 30 分鐘）就作廢、理由寫閒置逾時、回 401。NULL 代表核發後還沒寫過，以 `issued_at` 計；升級前已核發的列也是 NULL，照樣受閒置上限管 | 一般     |
 
 **索引**：`token_id`（唯一）、`nurse_id`、`expires_at`
 
-**注意**：本表沒有 `updated_at` — 憑證紀錄只會被「作廢」一次，狀態變化由 `revoked_at` 表達。
+**注意**：本表沒有 `updated_at` — 憑證紀錄只會被「作廢」一次，狀態變化由 `revoked_at` 表達；迭代 44 起另外節流更新 `last_activity_at`，那不是狀態變化。
 
 ______________________________________________________________________
 

@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三、四批修好
   
 
     
@@ -3669,6 +3669,34 @@
     
   
     4.43 迭代 43：之後每一批都有回歸可靠（全專案稽核批次 C）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation-spec/iterations/4-44-iteration-44/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.44 迭代 44：帳號與傳輸（全專案稽核批次 D）
   
 
     
@@ -9925,6 +9953,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-44/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 44 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -14541,7 +14597,7 @@
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
 <li>實作規格書 1.1「既有驗收腳本的刻意改動」的永久收入（1015 起），第二次起都寫在這裡</li>
-<li>目前累計四十一次（1204 迭代 43 稽核批次 C：防呆、台北日期、共用載入 shared 與巢狀回歸套到多支舊腳本，斷言不動）；1202 時累計四十次：第二次是迭代 16（1005），最近三次是迭代 40（1202，稽核批次 A，迭代 9、21、27.1、33、39 共五支跟著改）、迭代 41（1202，稽核批次 B，迭代 32.3 一支）與迭代 42（1202，迭代 40 的假資料庫補一個相依）；第三十一～三十五次是 1201 對 git 紀錄補記</li>
+<li>目前累計四十二次（1204 迭代 44 稽核批次 D：登入暫停與佈建 QR 共用，三支舊腳本跟著改；1204 迭代 43 稽核批次 C：防呆、台北日期、共用載入 shared 與巢狀回歸套到多支舊腳本，斷言不動）；1202 時累計四十次：第二次是迭代 16（1005），最近三次是迭代 40（1202，稽核批次 A，迭代 9、21、27.1、33、39 共五支跟著改）、迭代 41（1202，稽核批次 B，迭代 32.3 一支）與迭代 42（1202，迭代 40 的假資料庫補一個相依）；第三十一～三十五次是 1201 對 git 紀錄補記</li>
 <li>共同原則：還成立的行為照驗、換一條路驗，檢查內容不放寬</li>
 <li>每一次的格式：一句為什麼要改，再一張「腳本／改了什麼／為什麼不算放寬」的表</li>
 <li>新的一次接在最下面、次數連號；程式註解照舊寫「實作規格書 1.1 第 X 次」</li>
@@ -15632,6 +15688,38 @@
 <td><code>verify:iteration20</code> 第 6 步</td>
 <td>截 <code>SubmitPeerTipDto</code> 的正規表示式容許 <code>implements SubmitPeerTipRequest</code></td>
 <td>截出來的欄位與斷言相同（只有 <code>presetId</code>），類別多綁一個型別不改變白名單</td>
+</tr>
+</tbody>
+</table>
+<p><strong>迭代 44 是第四十二次</strong>（1204）：稽核批次 D 加了登入連錯暫停（SEC-02），新增裝置頁的佈建 QR 改成註冊與重發金鑰共用、會自動隱藏（NADMIN-05）。</p>
+<table>
+<thead>
+<tr>
+<th>腳本</th>
+<th>改了什麼</th>
+<th>為什麼不算放寬</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verify:iteration15:api</code>（<code>apps/api/scripts/verify-iteration15.ts</code>）</td>
+<td>系統帳號用錯密碼登入的預期從 401／403 加上 429</td>
+<td>檢查的是「系統帳號登入不了」；對同一個後端 5 分鐘內重跑 5 次會被暫停（429），一樣登入不了</td>
+</tr>
+<tr>
+<td><code>verify:iteration14-1</code></td>
+<td>佈建 QR 與文字網址的兩條正規式從 <code>registered.kioskUrl</code> 改成 <code>provisioning.kioskUrl</code></td>
+<td>畫的仍是同一個載入網址，只是變數名稱換成註冊與重發共用的那一份</td>
+</tr>
+<tr>
+<td><code>verify:iteration17-6</code></td>
+<td>多一條斷言：重發金鑰要確認、不再出現「本機測試可以直接用這個網址」</td>
+<td>只加不減；「新增裝置只有註冊與清單」那條沒動</td>
+</tr>
+<tr>
+<td><code>verify:iteration32</code>、<code>32-2</code>、<code>32-3</code>、<code>33</code>、<code>34</code>、<code>35</code>、<code>36</code>、<code>42</code>、<code>43-errors</code> 的 <code>:api</code></td>
+<td>隨機挑的埠抽到 fetch 封鎖的保留埠（3659、4045、4190）就重抽；全量回歸時 32.3 抽到過，回「bad port」</td>
+<td>只換埠，步驟與斷言一條沒動</td>
 </tr>
 </tbody>
 </table>

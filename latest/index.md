@@ -8,12 +8,13 @@ ______________________________________________________________________
 
 ## 最近三週
 
-### [1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三批修好](https://94sh09sh19sh.github.io/hd-docs/latest/weekly/2026-12-09/index.md) · 修訂中
+### [1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三、四批修好](https://94sh09sh19sh.github.io/hd-docs/latest/weekly/2026-12-09/index.md) · 修訂中
 
 進度：
 
 - **脫水量的界線照醫師定的改成 15 公升（1204 改好，等院內換版）**：院方或護理師填的脫水量 15 公升以內照常顯示、照常計算，超過才標待確認、人工輸入才擋
 - **全專案檢查的第三批修好（1204，迭代 43）**：開發端一個指令跑完全部自動檢查；護理站看得到的只有出錯訊息改中文並附識別碼、求助處理選項的停用與啟用可以用了
+- **全專案檢查的第四批修好（1204，迭代 44）**：護理站電腦沒人操作會倒數後登出、另一個分頁換人不會用錯身分、密碼連錯要等、第一次登入先改密碼、平板金鑰可以重發；**護理站改加密連線、帳號停用與重設由誰操作還沒定**
 
 ### [1202 — 全專案檢查後最要緊的先修好、院方數值填錯會標示；院內的 AI 寫得出草稿（都等院內換版）](https://94sh09sh19sh.github.io/hd-docs/latest/weekly/2026-12-02/index.md)
 
@@ -44,10 +45,10 @@ ______________________________________________________________________
 | 醫師、護理部、法規承辦人           | [臨床端進度報告](https://94sh09sh19sh.github.io/hd-docs/latest/reports/progress-clinical/index.md)                                                                                                                                                                                                                                                                                                                 | 1202 · 修訂中 |
 | 接手或協作的工程師                 | [技術端進度報告](https://94sh09sh19sh.github.io/hd-docs/latest/reports/progress-technical/index.md)                                                                                                                                                                                                                                                                                                                | 1202 · 修訂中 |
 | 要看系統實體與邏輯長什麼樣         | [架構圖](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/architecture-diagrams/index.md)                                                                                                                                                                                                                                                                                                                | 1125          |
-| 要查資料庫蒐集了哪些資料           | [資料字典](https://94sh09sh19sh.github.io/hd-docs/latest/reference/data-dictionary/index.md) — 102 張表 1065 個欄位逐欄說明                                                                                                                                                                                                                                                                                        | 1202          |
+| 要查資料庫蒐集了哪些資料           | [資料字典](https://94sh09sh19sh.github.io/hd-docs/latest/reference/data-dictionary/index.md) — 102 張表 1065 個欄位逐欄說明                                                                                                                                                                                                                                                                                        | 1202 · 修訂中 |
 | 沒有技術背景，想聽懂會議上那些詞   | [這套系統是用什麼蓋的](https://94sh09sh19sh.github.io/hd-docs/latest/reference/tech-stack-explained/index.md)                                                                                                                                                                                                                                                                                                      | 1202 · 修訂中 |
 | 要改外殼 App，或查它與系統怎麼對接 | [病人端外殼 App 契約](https://94sh09sh19sh.github.io/hd-docs/latest/reference/kiosk-shell-contract/index.md) — 外殼在另一個私人 repo，兩邊只靠這一份帶版本號的契約對齊                                                                                                                                                                                                                                             | 1125          |
-| 要動手驗收                         | [完整手動測試手冊](https://94sh09sh19sh.github.io/hd-docs/latest/testing/manual-test-guide/index.md) — 主手冊加迭代 3～43 五十七本分冊，1804 項逐條驗證                                                                                                                                                                                                                                                            | 1202 · 修訂中 |
+| 要動手驗收                         | [完整手動測試手冊](https://94sh09sh19sh.github.io/hd-docs/latest/testing/manual-test-guide/index.md) — 主手冊加迭代 3～44 五十八本分冊，1821 項逐條驗證                                                                                                                                                                                                                                                            | 1202 · 修訂中 |
 | 要進醫院部署                       | [部署手冊](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/index.md) — 目錄分三類：**演練並進院**（一次進院一個任務一冊，主文件簡易版只寫做什麼與怎樣算成功、子文件詳細版；開發機演練與院內正式主機的差異逐步標出）、**離院紀錄**（一次進院一冊，0922 失敗到 1116 讀檔上線五次）、**常備參考**（按未來參考價值排；院內主機現況與未完成事項排第一，安裝包路線排最後）；1117 整套重寫，舊冊號對照在目錄最後 | 1202 · 修訂中 |
 
 ## 需求文件
