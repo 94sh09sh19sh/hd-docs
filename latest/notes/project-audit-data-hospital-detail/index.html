@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三、四批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
   
 
     
@@ -3624,6 +3624,34 @@
     
   
     4.44 迭代 44：帳號與傳輸（全專案稽核批次 D）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-45-iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.45 迭代 45：資料正確性（全專案稽核批次 E）
   
 
     
@@ -10253,6 +10281,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 45 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15358,6 +15414,7 @@
 <li>工作量：中</li>
 <li>查證（1201）：成立；相關選項預設關閉；實作規格書 4.38 已部分寫明</li>
 <li>內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 <code>deploy/records/1201-project-audit/HOSP.md</code>「HOSP-01」</li>
+<li><strong>修正（1204，迭代 45）</strong>：Hb 相容模式不能與保留自由文字合用；稽核內文在假名化級一律不出；保留自由文字時把文字裡的識別值換成同一個代號。認不出的寫法仍要有人看過才能交出，讀我與說明已寫明。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-02-同步記成功但一筆都沒寫時護理端沒有過期提示">HOSP-02 同步記成功但一筆都沒寫時，護理端沒有過期提示<a class="headerlink" href="#hosp-02-同步記成功但一筆都沒寫時護理端沒有過期提示" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15370,6 +15427,7 @@
 <li>影響：護理站。院方改格式那一天起，上機、下機、換床、生命徵象全部不再更新，護理師以為資料是新的；只有專業版系統管理的抓取紀錄表看得到「格式不符」的次數。</li>
 <li>建議修法：<code>status()</code> 多算一個「這一輪有沒有真的可用」：最近一輪 <code>outcome</code> 不是 SUCCESS、或 <code>dialysisCount &gt; 0</code> 且 <code>rejectedCount = dialysisCount</code>、或 <code>skippedSegmentCount &gt; 0</code> 且 <code>rowCount = 0</code>，就讓 <code>stale</code> 為真並帶原因（「院方資料格式不符，全部沒有寫入」）；讀檔模式的新鮮度改成「腳本成功時間」與「本系統最後一次讀成功且有寫入或內容沒變的時間」取較舊者。動 <code>hospital-sync.service.ts</code>、<code>packages/shared/src/hospital-api.ts</code>（多一個原因欄）、護理端兩處文案；工作量小到中。風險：凌晨清單本來就是空的，條件要排除 0 列的正常情形。</li>
 <li>驗證方式：擴充 <code>verify:iteration32:api</code>：模擬院方 API 切 <code>scripted</code>、回每列 52 欄 → <code>status.stale</code> 要是 true；把當月檔權限拿掉、狀態檔照寫 ok → 也要 true。</li>
+<li><strong>修正（1204，迭代 45）</strong>：抓取紀錄加「沒有任何資料套用」：記成功但透析全被退回或全部寫入出錯、或有略過段落且 0 列時成立（空清單不算，內容沒變的那一輪照抄上一輪）。資料多舊只看有套用的輪次；讀檔模式取「腳本最後成功」與「本系統最後讀到能用的清單」較舊者；狀態多帶 <code>lastRunNothingApplied</code>，<code>lastError</code> 帶原因。過期仍照門檻，不因一輪就示警。護理端簡易版「院方資料已 N 分鐘未更新」句尾加「（格式不符）」，專業版橫幅照舊帶原因。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-03-四種數值的資料時間不固定同一次透析重複寫入">HOSP-03 四種數值的資料時間不固定，同一次透析重複寫入<a class="headerlink" href="#hosp-03-四種數值的資料時間不固定同一次透析重複寫入" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15382,6 +15440,7 @@
 <li>影響：臨床數值清單出現重複列；研究資料取出的 <code>clinical_values</code> 多出重複觀察值；第三種情形下，規則引擎的透析間體重增加（<code>rules/evaluators.ts:263</code> 取上一次結束體重）會用到舊值。</li>
 <li>建議修法：資料時間改成每次透析固定的值：透析前兩種固定用療程的排班日期加班別（或第一次寫入時的開始時間，之後沿用），結束兩種固定用「開始後四小時」（<code>plannedDialysisEndMs</code>）或第一次寫入時的時間；或寫入前先找這位病人當天同一種數值、來源是院方的現行版本，直接覆蓋那一筆。動 <code>hospital-sync.service.ts</code>，可能要在 <code>ClinicalValueRepository</code> 加一支依療程日期找現行值的查詢；工作量中。風險：既有重複資料要不要清，建議只修往後、取出時說明。</li>
 <li>驗證方式：擴充 <code>verify:iteration15:api</code> 或 <code>verify:iteration32:api</code>：三輪回應（預排 08:00 無紀錄、實際 08:20 有紀錄、結束體重出現而預計結束在未來，再一輪預計結束已過），每一種數值的現行版本各只有一筆。</li>
+<li><strong>修正（1204，迭代 45）</strong>：四種數值一次透析一個資料時間：寫入前找這位病人當天（院內日期）來源是院方透析清單的現行值，沿用它的資料時間（值相同跳過、不同就覆蓋並留前一版）；當天清單裡同一位病人有兩次透析時不沿用（分不出是哪一次）。既有重複資料不清，只修往後。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-04-取出欄位的敏感度分類">HOSP-04 取出欄位的敏感度分類<a class="headerlink" href="#hosp-04-取出欄位的敏感度分類" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15390,6 +15449,7 @@
 <li>信心：已確認</li>
 <li>工作量：小</li>
 <li>內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 <code>deploy/records/1201-project-audit/HOSP.md</code>「HOSP-04」</li>
+<li><strong>修正（1204，迭代 45）</strong>：重新檢查欄位分類：床號、檔名、院方與護理師寫的文字欄改成直接識別或自由文字；稽核的目標欄不是內部識別碼時比照自由文字。之後誤分類由 HOSP-20 的名稱規則擋。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-05-假名化級把原音整段記進對照表記憶體隨原音量成長">HOSP-05 假名化級把原音整段記進對照表，記憶體隨原音量成長<a class="headerlink" href="#hosp-05-假名化級把原音整段記進對照表記憶體隨原音量成長" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15402,6 +15462,7 @@
 <li>影響：說明寫「假名化級等於不出原音」，實際上主機的對照表多了一份可還原的原音；<code>help_voice_chunks</code> 沒有看到任何刪除路徑，量只會增加。</li>
 <li>建議修法：<code>columnPlan</code> 多一種處理「不出內容」：欄位型態是 BLOB 的直接識別欄在假名化級輸出空字串或位元組長度，不呼叫 <code>whole</code>、不記對照表；<code>whole</code> 的 <code>remember</code> 對超過例如 256 字的值一律不記。動 <code>data-export.mjs</code>；工作量小。</li>
 <li>驗證方式：擴充 <code>verify:iteration34</code>／<code>35</code> 的取出步驟：合成 500 段原音後取假名化級，對照表檔案大小不隨原音量成長、內容搜尋不到 <code>help_voice_chunks.audio</code>；用 <code>process.memoryUsage()</code> 比對前後堆積。</li>
+<li><strong>修正（1204，迭代 45）</strong>：原音欄（BLOB）在假名化級改成「不出內容」：輸出空字串、不算代號、不記對照表；對照表不記超過 256 字的值。實測 500 段 4 KB 原音時對照表 636 位元組。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-06-取出中斷時暫存檔的清理">HOSP-06 取出中斷時暫存檔的清理<a class="headerlink" href="#hosp-06-取出中斷時暫存檔的清理" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15410,6 +15471,7 @@
 <li>信心：已確認</li>
 <li>工作量：小～中</li>
 <li>內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 <code>deploy/records/1201-project-audit/HOSP.md</code>「HOSP-06」</li>
+<li><strong>修正（1204，迭代 45）</strong>：快照改放暫存空間；取出中斷時收尾刪掉輸出、快照與對照資料夾並記一筆失敗；下一次執行先清前一次的殘留。另修「輸出資料夾已存在」時會刪掉既有資料夾的錯誤。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-07-結束體重一出現就解除平板沒有合理性檢查也不能自動復原">HOSP-07 結束體重一出現就解除平板，沒有合理性檢查也不能自動復原<a class="headerlink" href="#hosp-07-結束體重一出現就解除平板沒有合理性檢查也不能自動復原" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15434,6 +15496,7 @@
 <li>影響：病人端「本次透析」的血壓曲線與護理端速覽出現重複點；病人任務的時點以療程開始時間起算，會跟著跳。</li>
 <li>建議修法：生命徵象的去重改以療程識別加紀錄時間為鍵（唯一鍵一起改，遷移只加索引）；合段落時同一位病人同一天同一班別出現兩個開始時間，只留較新段落的那一組。動 <code>dialysis-vital-record.repository.ts</code>、<code>schema.prisma</code>、<code>hospital-files.ts</code>；工作量中。風險：唯一鍵改動前要先清既有重複列。</li>
 <li>驗證方式：<code>verify:iteration32:api</code> 加一輪「已有兩筆紀錄後開始時間改動」：兩條路的生命徵象筆數都等於紀錄數、療程開始時間等於新值而且下一輪不再變。</li>
+<li><strong>修正（1204，迭代 45）</strong>：生命徵象改以（療程、紀錄時間）比對並加唯一鍵（遷移先清重複副本，每組留最後寫入的），開始時間被更正時既有列改到新的開始時間；讀檔合段落時同一位病人同日同班出現兩個開始時間，只留最新一段的那個。已知限制：院方把開始時間改回一模一樣的舊值、抓取腳本又因去重沒重寫舊列時，會留新的那個（極少見）。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-09-同一紀錄時間的生命徵象不更新院方更正的血壓不會覆蓋">HOSP-09 同一紀錄時間的生命徵象不更新，院方更正的血壓不會覆蓋<a class="headerlink" href="#hosp-09-同一紀錄時間的生命徵象不更新院方更正的血壓不會覆蓋" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15446,6 +15509,7 @@
 <li>影響：病人端與護理端的血壓曲線、事件記錄「透析中低血壓處置」自動帶入的最近一筆血壓（<code>latestVital</code>）、規則引擎的低血壓判斷、研究資料取出，用的都是更正前的值。</li>
 <li>建議修法：比對既有列的數值欄，不同就更新（或比照臨床數值保留前一版）。動 <code>dialysis-vital-record.repository.ts</code> 加一支依鍵更新、<code>hospital-sync.service.ts</code> 分出「新增」與「更正」兩包並各自計數；工作量小到中。風險：每輪要多讀既有列的數值，建議一次查回整次透析再在記憶體比對。</li>
 <li>驗證方式：<code>verify:iteration15:api</code> 加一輪同一紀錄時間改了收縮壓的回應，資料庫的值要跟著變、<code>latest-vital</code> 回新值。</li>
+<li><strong>修正（1204，迭代 45）</strong>：同一紀錄時間數值不同就覆蓋；蓋掉非空值時前一版整組存進新表 <code>dialysis_vital_revisions</code>（記哪一輪抓取），只補空白不留版本。抓取紀錄加更正筆數（專業版抓取紀錄表顯示「（更正 N）」），稽核補「依院方更正覆蓋 N 筆（前一版保留）」（不寫值），平板收到更新通知。護理師已帶進事件記錄的值不受影響。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-10-適足性的-12-小時限制與院方檢驗值的資料時間衝突午班晚班算不了">HOSP-10 適足性的 12 小時限制與院方檢驗值的資料時間衝突，午班晚班算不了<a class="headerlink" href="#hosp-10-適足性的-12-小時限制與院方檢驗值的資料時間衝突午班晚班算不了" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15482,6 +15546,7 @@
 <li>影響：白天清單幾分鐘就變一次，影響小；每一班的頭尾與晚班收尾時可能延遲數十分鐘到隔天。</li>
 <li>建議修法：<code>failed &gt; 0</code> 的那一輪不存雜湊（或存成 null）；雜湊相同時仍對「目前有綁定、但這次透析一筆生命徵象都沒有」的療程補做 <code>storeVitals</code>，或直接把目前綁定的識別碼清單納入雜湊。動 <code>hospital-sync.service.ts</code>；工作量小。</li>
 <li>驗證方式：<code>verify:iteration32:api</code>：內容不變的兩輪之間配一台平板 → 第二輪要寫入生命徵象；模擬一次寫入失敗 → 下一輪重試。</li>
+<li><strong>修正（1204，迭代 45）</strong>：讀檔模式跳過比的雜湊改成「清單＋目前有效綁定的療程識別碼」（配平板後下一輪一定套用，「重新整理」也是）；有透析寫入出錯（含病人主檔寫不進去，新算進失敗數）的那一輪不存雜湊，下一輪重試。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-13-檔案匯入的資料時間解析太寬">HOSP-13 檔案匯入的資料時間解析太寬<a class="headerlink" href="#hosp-13-檔案匯入的資料時間解析太寬" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15538,6 +15603,7 @@
 <li>信心：已確認</li>
 <li>工作量：小</li>
 <li>內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 <code>deploy/records/1201-project-audit/HOSP.md</code>「HOSP-17」</li>
+<li><strong>修正（1204，迭代 45）</strong>：CSV 的文字值以公式字元開頭時加單引號，純數字字串與數字型態不加；讀我與說明寫明。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-18-假名化金鑰對照表與輸出包的存放位置">HOSP-18 假名化金鑰、對照表與輸出包的存放位置<a class="headerlink" href="#hosp-18-假名化金鑰對照表與輸出包的存放位置" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15546,6 +15612,7 @@
 <li>信心：已確認</li>
 <li>工作量：小</li>
 <li>內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 <code>deploy/records/1201-project-audit/HOSP.md</code>「HOSP-18」</li>
+<li><strong>修正（1204，迭代 45）</strong>：金鑰與對照表改放不在匯出目錄底下的位置，位置不安全或與匯出、備份目錄重疊就擋；完成訊息寫明只搬輸出資料夾，Hb 相容模式提醒輸出包盡快移走。Hb 相容模式的根本問題要實驗室改做法，這次只做提示；預設位置能留多久待院方決定。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-19-探測工具的輸出過濾">HOSP-19 探測工具的輸出過濾<a class="headerlink" href="#hosp-19-探測工具的輸出過濾" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15554,6 +15621,7 @@
 <li>信心：已確認</li>
 <li>工作量：小</li>
 <li>內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 <code>deploy/records/1201-project-audit/HOSP.md</code>「HOSP-19」</li>
+<li><strong>修正（1204，迭代 45）</strong>：探測工具只在後綴像單位時照印，其他一律印「（其他文字）」。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="hosp-20-匯出分類盤點只認純量型別也不檢查分類是否合理">HOSP-20 匯出分類盤點只認純量型別，也不檢查分類是否合理<a class="headerlink" href="#hosp-20-匯出分類盤點只認純量型別也不檢查分類是否合理" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15566,12 +15634,13 @@
 <li>影響：之後加欄位的人。</li>
 <li>建議修法：型別不是關聯（另一個 model 名稱）就一律算欄位；加一張名稱規則表：<code>bed_no</code> 必須是直接識別，<code>note</code>、<code>reason</code>、<code>*_text</code> 必須是自由文字，例外要寫在白名單裡並附理由。工作量小。</li>
 <li>驗證方式：<code>npm run check:export -- --schema &lt;加了 enum 欄位的 schema&gt;</code> 要擋下來；把 <code>bedside_recordings.bed_no</code> 改回一般時也要擋下來。</li>
+<li><strong>修正（1204，迭代 45）</strong>：型態不是 model 名稱就算欄位（enum、<code>Unsupported</code> 都算；欄位數仍是 1202，現況沒有漏算）；加名稱規則：<code>bed_no</code>、<code>display_name</code> 必須是直接識別，<code>note</code>、<code>reason</code>、<code>*_text</code> 必須是自由文字，例外 11 則各附理由；另檢查例外清單與兩份假名化清單指到的欄都存在。細節在實作規格書 4.45</li>
 </ul>
 <h2 id="最佳化機會">最佳化機會<a class="headerlink" href="#最佳化機會" title="Permanent link">&para;</a></h2>
 <ul>
 <li>HOSP-O1 檢驗月份檔整檔讀進記憶體：<code>hospital-files.ts:480</code> 用 <code>readFile</code> 讀整個月份檔，重新啟動後第一輪把全部月份的每一行解析成物件同時留在 <code>result.records</code>（<code>:520</code>），再交給 <code>latestLabRecords</code>。依據：月份檔只增不減、每 6 小時附加一輪，一年後是 12 個檔同時在記憶體，逐行 <code>JSON.parse</code> 的迴圈中間不讓出事件迴圈。做法：改用 <code>readline</code> 串流逐檔處理，每個檔讀完就先做「同一位病人同一天取最後一筆」再丟掉原始行。工作量中；預期效益：啟動後 20 秒那一次的記憶體峰值與事件迴圈停頓與檔案大小脫鉤。實際檔案大小待查證。</li>
 <li>HOSP-O2 同步沒有整體逾時：<code>hospital-sync.service.ts:244</code>～<code>:254</code> 與 <code>hospital-lab-sync.service.ts:228</code> 的 <code>running</code> 只在 <code>runOnce</code> 結束時清掉。繫結掛載的磁碟卡住時 <code>handle.read</code> 不回來 → <code>running</code> 永不結束 → 排程不再排下一輪，「立即同步」的請求全部掛著。做法：<code>runOnce</code> 外包一層 <code>Promise.race</code> 加 60～120 秒上限，逾時就記 FAILED 並照排下一輪。工作量小。</li>
-<li>HOSP-O3 取出的分頁大小固定 2000 列：<code>data-export.mjs:623</code>。完整級匯出原音表時一頁是 2000 段原音加上十六進位字串與 <code>lines.join</code>，單頁峰值數百 MB。做法：表裡有 BLOB 欄時頁大小降到 50，或逐列 <code>writeSync</code>。工作量小。</li>
+<li>HOSP-O3 取出的分頁大小固定 2000 列：<code>data-export.mjs:623</code>。完整級匯出原音表時一頁是 2000 段原音加上十六進位字串與 <code>lines.join</code>，單頁峰值數百 MB。做法：表裡有 BLOB 欄時頁大小降到 50，或逐列 <code>writeSync</code>。工作量小。 <strong>修正（1204，迭代 45）</strong>：與 HOSP-05 一起做：有 BLOB 欄的表一頁 50 列。細節在實作規格書 4.45</li>
 <li>HOSP-O4 系統帳號每次啟動都算一次密碼雜湊：<code>hospital-sync-actor.ts:51</code> 在確認帳號是否存在之前就先 <code>bcrypt.hash</code>（純 JavaScript 實作，同步佔用事件迴圈）。做法：先查帳號，不存在才算。工作量小；效益是啟動快數百毫秒。</li>
 <li>HOSP-O5 <code>status()</code> 每次呼叫 7 個查詢加讀一次狀態檔（<code>hospital-sync.service.ts:930</code>、<code>hospital-lab-sync.service.ts:453</code>），護理端輪詢與每輪同步結束都會呼叫。做法：結果快取到下一輪同步結束或 10 秒。工作量小；資料量小時效益有限，列為順手做。</li>
 </ul>

@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三、四批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
   
 
     
@@ -3624,6 +3624,34 @@
     
   
     4.44 迭代 44：帳號與傳輸（全專案稽核批次 D）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-45-iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.45 迭代 45：資料正確性（全專案稽核批次 E）
   
 
     
@@ -10281,6 +10309,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 45 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15429,6 +15485,7 @@
 <li>影響：兩台裝置同時操作同一則才會發生（護理站與床邊各一人是實際的操作方式），視窗是幾毫秒到結案組草稿的幾十毫秒。發生後那一則的統計與計分錯誤，臨床組那一則無法正常結案。</li>
 <li>建議修法：<code>HelpRequestRepository</code> 加 <code>transitionIfOpen(id, fromStatuses, data)</code>：<code>updateMany({ where: { id, status: { in: fromStatuses } }, data })</code>，<code>count === 0</code> 時服務層回 409 並帶目前狀態；<code>acknowledge</code> 用 <code>from = [PENDING]</code>，<code>registerArrival</code>、<code>cancel</code> 用 <code>from = [PENDING, ACKNOWLEDGED]</code>，<code>resolveWithFollowUps</code> 把同樣的條件式更新放在交易的第一步、沒改到就整個交易作廢。要動 <code>help-request.repository.ts</code>、<code>help-requests.service.ts</code>。工作量：小。風險：前端要處理 409（重新載入那一則）；目前「已被接手」回的是 400，改狀態碼時兩個護理端畫面的錯誤處理要一起看。</li>
 <li>驗證方式：<code>apps/api/scripts</code> 的求助驗收腳本加同時送出的案例：<code>Promise.all</code> 同時送兩個 acknowledge，斷言一個 200、一個 409；同時送 resolve 與 cancel，斷言最後狀態與回 200 的那一個一致、追蹤事項只有一份。</li>
+<li><strong>修正（1204，迭代 45）</strong>：接手、到達、結案、取消與解除綁定時的取消都改成帶狀態條件的更新，結案交易第一步就是條件式更新，沒改到回 409（<code>HELP_REQUEST_STATE_CHANGED</code>，附目前狀態）；對已接手或已結案、已取消的求助再操作由 400 改成 409（重複登記到達的事前檢查照舊 400）；補改結果也只改已結案的。護理端求助頁遇到 409 先重新整理清單再顯示原因。順手修「此通報已已處理完成」的贅字。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="care-04-綁定逾時或下機時沒人接手過的求助也被系統直接取消">CARE-04 綁定逾時或下機時，沒人接手過的求助也被系統直接取消<a class="headerlink" href="#care-04-綁定逾時或下機時沒人接手過的求助也被系統直接取消" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15561,6 +15618,7 @@
 <li>影響：焦慮或等很久的病人是常態；後果是護理端被同一位病人的重複求助占滿、統計失真。</li>
 <li>建議修法：<code>raise</code> 在建立前查這次綁定是否有同類別的 PENDING 求助：有就不新增，在那一則上記「病人又按了一次」（次數與最後時間兩欄），並重發一次 <code>HELP_REQUEST</code> 讓護理端再響（這本身就是合理的升級訊號，與 CARE-10 的提醒共用）；不同類別照舊新增。另外對同一個綁定加每分鐘上限。清單查詢改成 PENDING 一律全取、以 <code>raisedAt</code> 由舊到新。要動 <code>help-requests.service.ts</code>、<code>help-request.repository.ts</code>、schema（兩個欄位）。工作量：中。風險：倒數模式「還沒選」與之後點類別本來就是同一則，不受影響；合併規則要讓護理部確認。</li>
 <li>驗證方式：求助驗收腳本加：同一綁定以不同 <code>clientRequestId</code> 連送三次同類別，斷言資料庫只有一則、串流收到三次事件、<code>pendingHelpRequestCount</code> 為 1。</li>
+<li><strong>修正（1204，迭代 45）</strong>：同一次綁定還沒人接手、類別與急迫度相同、這次沒帶附註或附註相同的求助，併進原本那一則：記次數與最後時間（<code>repeat_count</code>、<code>last_repeated_at</code>）、寫稽核、推播讓護理端再響一次，回應帶 <code>merged</code>；其餘照舊另建一則。未接手清單一律全取，不受 100 筆上限。合併規則待護理部確認；同一綁定每分鐘上限沒做（會擋掉求助，屬臨床決定）；被併入那次的識別碼沒存，平板重送同一個識別碼時會多算一次「又按了一次」（多響一次，不會多一則）。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="care-15-幾個端點對壞輸入回-500-而不是-400-或-404">CARE-15 幾個端點對壞輸入回 500 而不是 400 或 404<a class="headerlink" href="#care-15-幾個端點對壞輸入回-500-而不是-400-或-404" title="Permanent link">&para;</a></h3>
 <ul>

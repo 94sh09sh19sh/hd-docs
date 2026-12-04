@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三、四批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
   
 
     
@@ -3624,6 +3624,34 @@
     
   
     4.44 迭代 44：帳號與傳輸（全專案稽核批次 D）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-45-iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.45 迭代 45：資料正確性（全專案稽核批次 E）
   
 
     
@@ -10034,6 +10062,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 45 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -14781,13 +14837,13 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>av3</code> <strong>［開發機］</strong> 🛠 <code>npm run data:export -- --help</code>。 → 有一段「要和實驗室既有的 Hb 假名化資料對上時（--hb-compatible，只給假名化級用）」，寫明金鑰由保管人當場輸入、範圍要有病人表、病歷號 1～8 位純數字、對照表不記這一欄。</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>av4</code> <strong>［開發機］</strong> 🛠 <code>npm run data:export -- --tables patients --level pseudonymized --hb-compatible --purpose 測試 --approval 測試-038 --operator 測試者</code>，照提示打合成 Key，第二次打 Key 時故意打錯一位。 → 打字時畫面上<strong>一個字都不出現</strong>；停在「兩次打的 Key 不一樣。沒有取出。」，匯出目錄沒有新的資料夾。</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>av5</code> <strong>［開發機］</strong> 🛠 同一條指令，Key 兩次都打 <code>12345678901234568</code>（偶數）。 → 停在「Key 須為……的正奇數（純數字）。沒有取出。」，訊息裡沒有打的那串數字。</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>av6</code> <strong>［開發機］</strong> 🛠 同一條指令，合成 Key、Salt 各正確打兩次。 → 停在「有 N 位病人的病歷號不是 1～8 位純數字，換不成 Hb 代號，整次不取（程式不猜）」，畫面上<strong>沒有</strong>任何病歷號；匯出目錄 <code>假名化對照\病歷號不合Hb規則-&lt;日期時間&gt;.csv</code> 列出那些病人。看完刪掉那個檔。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>av6</code> <strong>［開發機］</strong> 🛠 同一條指令，合成 Key、Salt 各正確打兩次。 → 停在「有 N 位病人的病歷號不是 1～8 位純數字，換不成 Hb 代號，整次不取（程式不猜）」，畫面上<strong>沒有</strong>任何病歷號；匯出目錄 <code>假名化對照\病歷號不合Hb規則-&lt;日期時間&gt;.csv</code> 列出那些病人。看完刪掉那個檔。（迭代 45 起金鑰與對照表改放 <code>HD_EXPORT_KEY_DIR</code> 指的對照目錄，不在匯出目錄底下；開發機沒設時假名化級不跑，見 <a href="../iteration-45/">iteration-45.md</a>）</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>av7</code> <strong>［開發機］</strong> 🛠 <code>--tables treatment_sessions</code>（沒有病人表）跑一次、<code>--level full --hb-compatible</code> 跑一次。 → 第一次「範圍一定要有病人表」（還沒問金鑰就停）；第二次「只給假名化級用」。都沒有輸出資料夾。</li>
 </ul>
 <h2 id="383-輸出包">§38.3 輸出包<a class="headerlink" href="#383-輸出包" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>av8</code> <strong>［驗收留下的資料］</strong> 📦 開工作目錄 <code>export</code> 底下名稱結尾 <code>-pseudonymized-hb</code> 的第一個資料夾。 → <code>tables\patients.csv</code> 的 <code>medical_record_no</code> 是 16 位十六進位（其中一位是 <code>4367cbfe3a50c6f7</code>），<code>id</code>、<code>display_name</code> 照舊是 <code>ps-</code> 開頭；<code>讀我.txt</code> 有「和實驗室既有的 Hb 假名化資料合併」一段與金鑰指紋 <code>dcc5c524</code>；<code>manifest.json</code> 的 <code>hbCompatible.keyFingerprint</code> 是 <code>dcc5c524</code>、<code>medical_record_no</code> 那一欄的 <code>treatment</code> 是「Hb 相容代號」。</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>av9</code> <strong>［驗收留下的資料］</strong> 📦 開 <code>export\假名化對照\&lt;那個資料夾名&gt;</code> 的 <code>金鑰.txt</code> 與 <code>對照表.csv</code>，再開第二個 <code>-hb</code> 資料夾的 <code>patients.csv</code>。 → <code>金鑰.txt</code> 寫明病歷號欄用的是實驗室 Hb 的代號、Hb 金鑰沒有存在這台主機；兩個檔裡<strong>找不到</strong> 16 位十六進位的 Hb 代號與合成 Key、Salt。第二次的 <code>medical_record_no</code> 與第一次相同，<code>id</code> 不同。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>av9</code> <strong>［驗收留下的資料］</strong> 📦 開 <code>export\假名化對照\&lt;那個資料夾名&gt;</code> 的 <code>金鑰.txt</code> 與 <code>對照表.csv</code>，再開第二個 <code>-hb</code> 資料夾的 <code>patients.csv</code>。 → <code>金鑰.txt</code> 寫明病歷號欄用的是實驗室 Hb 的代號、Hb 金鑰沒有存在這台主機；兩個檔裡<strong>找不到</strong> 16 位十六進位的 Hb 代號與合成 Key、Salt。第二次的 <code>medical_record_no</code> 與第一次相同，<code>id</code> 不同。（迭代 45 起金鑰與對照表改放 <code>HD_EXPORT_KEY_DIR</code> 指的對照目錄，不在匯出目錄底下；開發機沒設時假名化級不跑，見 <a href="../iteration-45/">iteration-45.md</a>）</li>
 </ul>
 <h2 id="384-取出紀錄">§38.4 取出紀錄<a class="headerlink" href="#384-取出紀錄" title="Permanent link">&para;</a></h2>
 <ul class="task-list">

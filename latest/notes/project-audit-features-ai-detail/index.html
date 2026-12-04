@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三、四批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
   
 
     
@@ -3624,6 +3624,34 @@
     
   
     4.44 迭代 44：帳號與傳輸（全專案稽核批次 D）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-45-iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.45 迭代 45：資料正確性（全專案稽核批次 E）
   
 
     
@@ -10259,6 +10287,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 45 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15363,6 +15419,7 @@
 <li>影響：所有護理師；忙碌時段一定會發生。迭代 39 已把公告與衛教移出 AI 就是同一個原因，但剩下的「你知道嗎」與個人化衛教仍可塞住佇列。</li>
 <li>建議修法：(1) 佇列依類型分優先順序（護理紀錄初稿優先於跑馬燈與衛教），<code>nextQueued</code> 先排 <code>priority</code> 再排 <code>queuedAt</code>；(2) 每件工作設總時限（例如護理紀錄初稿 2 次、10 分鐘），超過就標失敗；(3) 「你知道嗎」把外層重試與內層用語重試合併計數，總次數上限 3。動 <code>ai-job.repository.ts</code>、<code>ai-job-queue.service.ts</code>、<code>ai-gateway.service.ts</code>、<code>marquee-draft.ts</code>。工作量：中。風險：<code>countAhead</code> 的排隊位置計算方式要跟著改，前端顯示的「第幾位」才不會錯。</li>
 <li>驗證方式：驗收腳本以模擬供應者、<code>LLM_MOCK_LATENCY_MS</code> 拉長，先排一件你知道嗎、再建一筆護理紀錄，斷言護理紀錄的工作先完成。</li>
+<li><strong>修正（1204，迭代 45）</strong>：工作加優先順序（護理紀錄草擬 10、其餘 100），先排順位再排時間；每件工作設總時限（<code>AI_JOB_TIME_LIMIT</code>，預設 10 分鐘）與送模型次數上限（<code>AI_JOB_MAX_MODEL_CALLS</code>，預設 3，用語重寫與「你知道嗎」字數重寫合併計算），每次呼叫的逾時取設定值與剩餘時間較短者，另有總時限加 60 秒的保險。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="ai-04-處理迴圈出錯就停工作可能卡在執行中">AI-04 處理迴圈出錯就停、工作可能卡在執行中<a class="headerlink" href="#ai-04-處理迴圈出錯就停工作可能卡在執行中" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15375,6 +15432,7 @@
 <li>影響：邊界條件，但一發生就沒有自動恢復；護理師看不出原因。</li>
 <li>建議修法：<code>drain</code> 迴圈內每件工作各自 try/catch，<code>fail()</code> 失敗時記錄並保留重試；加一個低頻定時器（例如每 30 秒）在沒在處理時 <code>kick()</code>；<code>hasOpenForTarget</code> 對 <code>RUNNING</code> 超過總時限的視為已失效（或用巡檢把超時的 <code>RUNNING</code> 標失敗）。動 <code>ai-job-queue.service.ts</code>、<code>ai-job.repository.ts</code>。工作量：小。風險：定時器要在 <code>onModuleDestroy</code> 清掉，避免驗收腳本關不掉行程。</li>
 <li>驗證方式：驗收腳本暫時把 <code>AuditService.recordBySystem</code> 換成會丟錯的版本，讓一件工作失敗，斷言下一件仍會被處理、該紀錄之後能再按「AI 草擬」。</li>
+<li><strong>修正（1204，迭代 45）</strong>：每件工作的處理不再往外丟例外；稽核寫不進去只記日誌，標失敗出錯交給巡檢重試（上限 5 次）；加巡檢（<code>AI_JOB_SWEEP_INTERVAL</code>，預設 30 秒），把資料庫裡處理中、卻不是迴圈手上那件的工作標失敗並喚醒迴圈；開始超過總時限加 60 秒加兩輪巡檢的處理中工作不再擋同一筆重排；標成功、標失敗改成條件式更新。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="ai-05-ai-產出的數值比對與提示詞輸入處理">AI-05 AI 產出的數值比對與提示詞輸入處理<a class="headerlink" href="#ai-05-ai-產出的數值比對與提示詞輸入處理" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15415,6 +15473,7 @@
 <li>影響：使用 SOP 查詢的護理師；院內換成思考型模型就會發生。反向代理逾時設定不在本範圍，待查證。</li>
 <li>建議修法：SOP 呼叫帶自己的短逾時（例如 <code>AiInvokeInput</code> 加 <code>timeoutSeconds</code>，SOP 用 30 秒）並把 <code>reasoningEffort</code> 設 <code>low</code>；用語不合時不重送，直接交出（SOP 是給護理師看的，不是給病人看的）。動 <code>ai-gateway.service.ts</code>、<code>llm-provider.port.ts</code>、<code>http-llm.provider.ts</code>、<code>sop.service.ts</code>。工作量：小。風險：閘道那一頭的生成不會因後端放棄而停，要同時調低閘道對應的設定或接受浪費。</li>
 <li>驗證方式：<code>LLM_MOCK_LATENCY_MS</code> 設 40 秒，SOP 查詢在 30 秒左右回「回答失敗，以下列出原文」。</li>
+<li><strong>修正（1204，迭代 45）</strong>：SOP 查詢改非同步：不需模型的照舊當下回結果；要問模型的先回原文段落，背景產生回答（不進佇列），護理端每 2 秒輪詢；同一位護理師同時只能一題在等（409）；逾時 <code>SOP_ANSWER_TIMEOUT</code> 預設 60 秒、思考設低、用語不合不重送；啟動與巡檢時把沒有結果的查詢標失敗。待決定：規格的「SOP 10 秒內」要改寫成「先回原文、回答非同步」；院內 AI 閘道的逾時要不要一起調低由部署端決定。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="ai-09-床邊原音以每秒一列-blob-存在-sqlite沒有刪除時程">AI-09 床邊原音以每秒一列 BLOB 存在 SQLite，沒有刪除時程<a class="headerlink" href="#ai-09-床邊原音以每秒一列-blob-存在-sqlite沒有刪除時程" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15534,6 +15593,7 @@
 <li>依據：護理紀錄清單、衛教總覽、跑馬燈清單都會呼叫；「建立就排」之後一次療程清單常有多件排隊中，每件一次 <code>count</code>。</li>
 <li>做法：一次查出所有排隊中工作的順序，記憶體內算位置。</li>
 <li>工作量：小。預期效益：清單查詢次數從 N+1 降到 2。</li>
+<li><strong>修正（1204，迭代 45）</strong>：一次查出處理中件數與全部排隊序位，在記憶體算位置。細節在實作規格書 4.45</li>
 </ul>
 <h3 id="ai-o4-床邊巡檢每-5-秒掃一次所有未加入的建議">AI-O4 床邊巡檢每 5 秒掃一次所有未加入的建議<a class="headerlink" href="#ai-o4-床邊巡檢每-5-秒掃一次所有未加入的建議" title="Permanent link">&para;</a></h3>
 <ul>

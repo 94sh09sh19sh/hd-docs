@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三、四批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
   
 
     
@@ -3624,6 +3624,34 @@
     
   
     4.44 迭代 44：帳號與傳輸（全專案稽核批次 D）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-45-iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.45 迭代 45：資料正確性（全專案稽核批次 E）
   
 
     
@@ -9908,6 +9936,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 45 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -14657,10 +14713,11 @@
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
 <li>要有：院方核准（同 U-01）、<strong>實驗室的金鑰保管人到主機前</strong>、含迭代 38 的 tag（<code>v0.5.0</code> 沒有這個開關）</li>
-<li>只給假名化級；範圍一定要有病人表（<code>--tables patients</code>，或其他表加 <code>--with-parents</code>）</li>
+<li>只給假名化級，不能加 <code>--keep-free-text</code>；範圍一定要有病人表（<code>--tables patients</code>，或其他表加 <code>--with-parents</code>）</li>
 <li>Key、Salt 由保管人當場打（各兩次、畫面不顯示）；不存主機、不寫進任何檔案，<strong>不要用環境變數給</strong></li>
 <li>摘要印出 8 碼「金鑰指紋」，保管人核對和上次相同；指紋記進取出紀錄</li>
-<li>病歷號有一位不是 1～8 位純數字就整次不取，名單在匯出目錄的「假名化對照」，交院方決定</li>
+<li>病歷號有一位不是 1～8 位純數字就整次不取，名單在假名化對照目錄（上層文件 0.3），交院方決定</li>
+<li>輸出包留在主機上的期間等同金鑰存在：取完盡快移到核准的地方或刪掉</li>
 <li>研究端合併：<code>patients.csv</code> 的 <code>medical_record_no</code> 就是實驗室資料的 <code>de-id ChartNo</code>／<code>ID</code>；先看對上的比例，幾乎都對不上就是金鑰打錯</li>
 <li>這個代號可還原：不得與病歷號原值放在一起，不得貼進聊天或 AI 工具</li>
 </ul>
@@ -14720,6 +14777,11 @@
 <td>改 <code>--level pseudonymized</code></td>
 </tr>
 <tr>
+<td><code>--hb-compatible 不能與 --keep-free-text 合用</code></td>
+<td>自由文字裡的病歷號原值對上 Hb 代號就能反推金鑰（1204 迭代 45 起擋）</td>
+<td>拿掉 <code>--keep-free-text</code>；要自由文字就另外取一次，不加 <code>--hb-compatible</code></td>
+</tr>
+<tr>
 <td><code>--hb-compatible 的範圍一定要有病人表</code></td>
 <td>範圍沒有 <code>patients</code></td>
 <td><code>--tables</code> 加 <code>patients</code>，或其他表加 <code>--with-parents</code></td>
@@ -14742,7 +14804,7 @@
 <tr>
 <td><code>有 N 位病人的病歷號不是 1～8 位純數字，換不成 Hb 代號，整次不取</code></td>
 <td>本系統收英數 4～32 位，實驗室只收 1～8 位純數字</td>
-<td>名單在 匯出目錄\<code>假名化對照</code>\<code>病歷號不合Hb規則-&lt;日期時間&gt;.csv</code>（只在主機）；交院方決定怎麼處理（一人兩號要併哪一個、要不要排除），<strong>不要自己改病歷號</strong>；處理完重跑。名單用完刪掉</td>
+<td>名單在假名化對照目錄的 <code>病歷號不合Hb規則-&lt;日期時間&gt;.csv</code>（只在主機；訊息會寫是 <code>HD_EXPORT_KEY_DIR</code> 還是資料卷 <code>hd-tablet-care-export-keys</code>，資料卷的看法與刪法見上層文件 0.3、U-08；迭代 45 以前的版本在匯出目錄\<code>假名化對照</code>）；交院方決定怎麼處理（一人兩號要併哪一個、要不要排除），<strong>不要自己改病歷號</strong>；處理完重跑。名單用完刪掉</td>
 </tr>
 <tr>
 <td><code>兩個不同的病歷號換出同一個 Hb 代號</code></td>
@@ -14779,12 +14841,16 @@
 <td>沒有病歷號：先用 <code>patient_id</code> 接到 <code>patients.csv</code> 的 <code>id</code>，再用 <code>medical_record_no</code> 接實驗室資料。<code>id</code> 與其他識別碼仍是這一次專用的 <code>ps-</code> 代號</td>
 </tr>
 <tr>
-<td>匯出目錄\<code>假名化對照</code>\&lt;輸出資料夾名&gt;</td>
+<td>假名化對照目錄\&lt;輸出資料夾名&gt;（上層文件 0.3）</td>
 <td>照舊有金鑰與對照表，但<strong>病歷號那一欄不在對照表</strong>（兩組對應就能反推金鑰）；要換回病歷號由保管人用 Hb 金鑰換</td>
 </tr>
 <tr>
 <td>護理端「資料取出紀錄」</td>
 <td>等級那一格多「病歷號用實驗室 Hb 代號（金鑰指紋 …）」</td>
+</tr>
+<tr>
+<td>輸出資料夾本身</td>
+<td>留在主機上的期間，能登入主機的人拿資料庫的病歷號對它就反推得出 Hb 金鑰（完成訊息最後兩行）：取完盡快移到核准的地方或刪掉，不要放著</td>
 </tr>
 </tbody>
 </table>

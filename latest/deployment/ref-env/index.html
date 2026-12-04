@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三、四批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
   
 
     
@@ -3624,6 +3624,34 @@
     
   
     4.44 迭代 44：帳號與傳輸（全專案稽核批次 D）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-45-iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.45 迭代 45：資料正確性（全專案稽核批次 E）
   
 
     
@@ -9908,6 +9936,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 45 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15213,6 +15269,11 @@
 <td>研究與後續計畫的資料取出寫在這裡（1027 迭代 28 起，DEP-47）</td>
 <td><code>C:\hd\hd-tablet-care\export</code></td>
 </tr>
+<tr>
+<td><code>HD_EXPORT_KEY_DIR</code></td>
+<td>選填（1204 迭代 45 起）：假名化取出的金鑰與對照表放這裡；空著時放 Docker 資料卷 <code>hd-tablet-care-export-keys</code></td>
+<td>（空白），要長留時 <code>C:\hd\hd-tablet-care\export-keys</code></td>
+</tr>
 </tbody>
 </table>
 <ul>
@@ -15220,6 +15281,7 @@
 <li>不准放在雲端同步資料夾、網路磁碟機、RAM 磁碟（院內主機的 E 槽就是）、<code>C:\Users\&lt;帳號&gt;\</code> 底下的桌面／文件／下載（DEP-21、DEP-37）。</li>
 <li><code>HD_CONFIG_DIR</code> <strong>不能是 <code>repo</code> 底下</strong>：某一次「整個刪掉重新 clone」會把設定一起刪掉（DEP-08）。AI 閘道的 <code>config.yaml</code> 放在它底下的 <code>ai-gateway\</code>。</li>
 <li><code>HD_EXPORT_DIR</code> <strong>與備份資料夾分開</strong>：不能是同一個、也不能一個在另一個裡面（備份會送往院內另一台機器，取出檔不該跟著走）；不准放的地方與上面相同，也不在 clone 目錄裡。只掛給一次性的 <code>data-export</code>，<code>api</code> 碰不到。資料夾不必先建，第一次取出時自動建立；<strong>沒有填的話，每一個 <code>docker compose</code> 指令都會停在「請設定 HD_EXPORT_DIR」</strong>。怎麼取資料見《<a href="../ref-data-export/">取出資料</a>》。</li>
+<li><code>HD_EXPORT_KEY_DIR</code> 空著不會擋任何指令，換版也不必補；但資料卷會被 <code>docker compose down -v</code> 一起刪掉，對照表要長留就填一個主機目錄（院方決定，與 Q-39 一起問）。要填的話不能在匯出目錄裡、不能包著它、不能在備份目錄裡，不准放的地方與上面相同。</li>
 </ul>
 <h3 id="13-連接埠">1.3 連接埠<a class="headerlink" href="#13-連接埠" title="Permanent link">&para;</a></h3>
 <table>
@@ -15438,6 +15500,7 @@
 <ul>
 <li><strong>絕對不要填 <code>lab</code></strong>。實驗室在院外，後端看到 <code>lab</code> 會直接拒絕啟動（DEP-40）——那是刻意擋的，不是壞掉。</li>
 <li>日後接上院內正式 GPU API 時才改成 <code>onprem</code>（<code>LLM_ENDPOINT</code> 填 <code>http://ai-gateway:8000/v1</code>、以 <code>--profile ai</code> 啟動閘道），做法在《<a href="../ref-ai-gateway-3/">AI 閘道</a>》Z-23。推論端點、模型與參數不寫在這裡，寫在設定目錄底下的 <code>ai-gateway\config.yaml</code>；<code>LLM_MODEL_ID</code> 接閘道時<strong>留空</strong>（模型只由 <code>config.yaml</code> 決定，FR-S13）；<code>LLM_TIMEOUT_SECONDS</code> 要比 <code>config.yaml</code> 的 <code>timeout_seconds</code> 大，否則後端會比閘道先放棄（迭代 37 起思考開到最高，範本是閘道 300、這裡 330）。</li>
+<li>1204 迭代 45 起後端另有四個設定值：<code>AI_JOB_TIME_LIMIT</code>（每件 AI 背景工作的總時限，預設 <code>10m</code>）、<code>AI_JOB_MAX_MODEL_CALLS</code>（每件最多送模型幾次，預設 <code>3</code>）、<code>AI_JOB_SWEEP_INTERVAL</code>（佇列巡檢間隔，預設 <code>30s</code>）、<code>SOP_ANSWER_TIMEOUT</code>（SOP 查詢單次逾時，預設 <code>60s</code>）。<strong>院內一律用預設，<code>.env</code> 不必寫、換版不必改</strong>；compose 沒有把它們傳進容器，寫了也不生效。接閘道後思考開到最高時，單次呼叫可能要好幾分鐘，用語重寫的第二、三次可能來不及而標失敗，要調先問開發端（要改 compose）。</li>
 </ul>
 <h3 id="19-其他營運參數">1.9 其他營運參數<a class="headerlink" href="#19-其他營運參數" title="Permanent link">&para;</a></h3>
 <p><code>BINDING_MAX_HOURS</code>、<code>BINDING_EXPIRY_SWEEP_SECONDS</code>、<code>SYMPTOM_TREND_WINDOW_DAYS</code>、<code>SYMPTOM_TREND_REPORT_LIMIT</code>、 <code>DEVICE_ONLINE_THRESHOLD_SECONDS</code>、<code>REALTIME_HEARTBEAT_SECONDS</code>：<strong>全部維持範本的值</strong>（<code>6</code>、<code>60</code>、<code>30</code>、<code>10</code>、<code>90</code>、<code>20</code>）。沒有護理長或需求文件的明確理由，不要改。範本裡這一段在最後面。</p>

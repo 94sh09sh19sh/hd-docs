@@ -112,6 +112,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 影響：兩台裝置同時操作同一則才會發生（護理站與床邊各一人是實際的操作方式），視窗是幾毫秒到結案組草稿的幾十毫秒。發生後那一則的統計與計分錯誤，臨床組那一則無法正常結案。
 - 建議修法：`HelpRequestRepository` 加 `transitionIfOpen(id, fromStatuses, data)`：`updateMany({ where: { id, status: { in: fromStatuses } }, data })`，`count === 0` 時服務層回 409 並帶目前狀態；`acknowledge` 用 `from = [PENDING]`，`registerArrival`、`cancel` 用 `from = [PENDING, ACKNOWLEDGED]`，`resolveWithFollowUps` 把同樣的條件式更新放在交易的第一步、沒改到就整個交易作廢。要動 `help-request.repository.ts`、`help-requests.service.ts`。工作量：小。風險：前端要處理 409（重新載入那一則）；目前「已被接手」回的是 400，改狀態碼時兩個護理端畫面的錯誤處理要一起看。
 - 驗證方式：`apps/api/scripts` 的求助驗收腳本加同時送出的案例：`Promise.all` 同時送兩個 acknowledge，斷言一個 200、一個 409；同時送 resolve 與 cancel，斷言最後狀態與回 200 的那一個一致、追蹤事項只有一份。
+- **修正（1204，迭代 45）**：接手、到達、結案、取消與解除綁定時的取消都改成帶狀態條件的更新，結案交易第一步就是條件式更新，沒改到回 409（`HELP_REQUEST_STATE_CHANGED`，附目前狀態）；對已接手或已結案、已取消的求助再操作由 400 改成 409（重複登記到達的事前檢查照舊 400）；補改結果也只改已結案的。護理端求助頁遇到 409 先重新整理清單再顯示原因。順手修「此通報已已處理完成」的贅字。細節在實作規格書 4.45
 
 ### CARE-04 綁定逾時或下機時，沒人接手過的求助也被系統直接取消
 
@@ -244,6 +245,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 影響：焦慮或等很久的病人是常態；後果是護理端被同一位病人的重複求助占滿、統計失真。
 - 建議修法：`raise` 在建立前查這次綁定是否有同類別的 PENDING 求助：有就不新增，在那一則上記「病人又按了一次」（次數與最後時間兩欄），並重發一次 `HELP_REQUEST` 讓護理端再響（這本身就是合理的升級訊號，與 CARE-10 的提醒共用）；不同類別照舊新增。另外對同一個綁定加每分鐘上限。清單查詢改成 PENDING 一律全取、以 `raisedAt` 由舊到新。要動 `help-requests.service.ts`、`help-request.repository.ts`、schema（兩個欄位）。工作量：中。風險：倒數模式「還沒選」與之後點類別本來就是同一則，不受影響；合併規則要讓護理部確認。
 - 驗證方式：求助驗收腳本加：同一綁定以不同 `clientRequestId` 連送三次同類別，斷言資料庫只有一則、串流收到三次事件、`pendingHelpRequestCount` 為 1。
+- **修正（1204，迭代 45）**：同一次綁定還沒人接手、類別與急迫度相同、這次沒帶附註或附註相同的求助，併進原本那一則：記次數與最後時間（`repeat_count`、`last_repeated_at`）、寫稽核、推播讓護理端再響一次，回應帶 `merged`；其餘照舊另建一則。未接手清單一律全取，不受 100 筆上限。合併規則待護理部確認；同一綁定每分鐘上限沒做（會擋掉求助，屬臨床決定）；被併入那次的識別碼沒存，平板重送同一個識別碼時會多算一次「又按了一次」（多響一次，不會多一則）。細節在實作規格書 4.45
 
 ### CARE-15 幾個端點對壞輸入回 500 而不是 400 或 404
 

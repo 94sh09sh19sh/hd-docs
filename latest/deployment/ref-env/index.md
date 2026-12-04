@@ -100,16 +100,18 @@ ______________________________________________________________________
 
 ### 1.2 主機目錄
 
-| 變數            | 填什麼                                                      | 範例                           |
-| --------------- | ----------------------------------------------------------- | ------------------------------ |
-| `HD_BACKUP_DIR` | 備份資料夾的**完整路徑**                                    | `C:\hd\hd-tablet-care\backups` |
-| `HD_CONFIG_DIR` | 這份 `.env` 所在的資料夾                                    | `C:\hd\hd-tablet-care\config`  |
-| `HD_EXPORT_DIR` | 研究與後續計畫的資料取出寫在這裡（1027 迭代 28 起，DEP-47） | `C:\hd\hd-tablet-care\export`  |
+| 變數                | 填什麼                                                                                                       | 範例                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `HD_BACKUP_DIR`     | 備份資料夾的**完整路徑**                                                                                     | `C:\hd\hd-tablet-care\backups`                        |
+| `HD_CONFIG_DIR`     | 這份 `.env` 所在的資料夾                                                                                     | `C:\hd\hd-tablet-care\config`                         |
+| `HD_EXPORT_DIR`     | 研究與後續計畫的資料取出寫在這裡（1027 迭代 28 起，DEP-47）                                                  | `C:\hd\hd-tablet-care\export`                         |
+| `HD_EXPORT_KEY_DIR` | 選填（1204 迭代 45 起）：假名化取出的金鑰與對照表放這裡；空著時放 Docker 資料卷 `hd-tablet-care-export-keys` | （空白），要長留時 `C:\hd\hd-tablet-care\export-keys` |
 
 - 前兩個資料夾都要先存在（V-09 建的）。**填錯**：`bind source path does not exist`。
 - 不准放在雲端同步資料夾、網路磁碟機、RAM 磁碟（院內主機的 E 槽就是）、`C:\Users\<帳號>\` 底下的桌面／文件／下載（DEP-21、DEP-37）。
 - `HD_CONFIG_DIR` **不能是 `repo` 底下**：某一次「整個刪掉重新 clone」會把設定一起刪掉（DEP-08）。AI 閘道的 `config.yaml` 放在它底下的 `ai-gateway\`。
 - `HD_EXPORT_DIR` **與備份資料夾分開**：不能是同一個、也不能一個在另一個裡面（備份會送往院內另一台機器，取出檔不該跟著走）；不准放的地方與上面相同，也不在 clone 目錄裡。只掛給一次性的 `data-export`，`api` 碰不到。資料夾不必先建，第一次取出時自動建立；**沒有填的話，每一個 `docker compose` 指令都會停在「請設定 HD_EXPORT_DIR」**。怎麼取資料見《[取出資料](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-data-export/index.md)》。
+- `HD_EXPORT_KEY_DIR` 空著不會擋任何指令，換版也不必補；但資料卷會被 `docker compose down -v` 一起刪掉，對照表要長留就填一個主機目錄（院方決定，與 Q-39 一起問）。要填的話不能在匯出目錄裡、不能包著它、不能在備份目錄裡，不准放的地方與上面相同。
 
 ### 1.3 連接埠
 
@@ -204,6 +206,7 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 
 - **絕對不要填 `lab`**。實驗室在院外，後端看到 `lab` 會直接拒絕啟動（DEP-40）——那是刻意擋的，不是壞掉。
 - 日後接上院內正式 GPU API 時才改成 `onprem`（`LLM_ENDPOINT` 填 `http://ai-gateway:8000/v1`、以 `--profile ai` 啟動閘道），做法在《[AI 閘道](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-ai-gateway-3/index.md)》Z-23。推論端點、模型與參數不寫在這裡，寫在設定目錄底下的 `ai-gateway\config.yaml`；`LLM_MODEL_ID` 接閘道時**留空**（模型只由 `config.yaml` 決定，FR-S13）；`LLM_TIMEOUT_SECONDS` 要比 `config.yaml` 的 `timeout_seconds` 大，否則後端會比閘道先放棄（迭代 37 起思考開到最高，範本是閘道 300、這裡 330）。
+- 1204 迭代 45 起後端另有四個設定值：`AI_JOB_TIME_LIMIT`（每件 AI 背景工作的總時限，預設 `10m`）、`AI_JOB_MAX_MODEL_CALLS`（每件最多送模型幾次，預設 `3`）、`AI_JOB_SWEEP_INTERVAL`（佇列巡檢間隔，預設 `30s`）、`SOP_ANSWER_TIMEOUT`（SOP 查詢單次逾時，預設 `60s`）。**院內一律用預設，`.env` 不必寫、換版不必改**；compose 沒有把它們傳進容器，寫了也不生效。接閘道後思考開到最高時，單次呼叫可能要好幾分鐘，用語重寫的第二、三次可能來不及而標失敗，要調先問開發端（要改 compose）。
 
 ### 1.9 其他營運參數
 

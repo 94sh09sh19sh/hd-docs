@@ -44,13 +44,13 @@ ______________________________________________________________________
 - `av3` **［開發機］** 🛠 `npm run data:export -- --help`。 → 有一段「要和實驗室既有的 Hb 假名化資料對上時（--hb-compatible，只給假名化級用）」，寫明金鑰由保管人當場輸入、範圍要有病人表、病歷號 1～8 位純數字、對照表不記這一欄。
 - `av4` **［開發機］** 🛠 `npm run data:export -- --tables patients --level pseudonymized --hb-compatible --purpose 測試 --approval 測試-038 --operator 測試者`，照提示打合成 Key，第二次打 Key 時故意打錯一位。 → 打字時畫面上**一個字都不出現**；停在「兩次打的 Key 不一樣。沒有取出。」，匯出目錄沒有新的資料夾。
 - `av5` **［開發機］** 🛠 同一條指令，Key 兩次都打 `12345678901234568`（偶數）。 → 停在「Key 須為……的正奇數（純數字）。沒有取出。」，訊息裡沒有打的那串數字。
-- `av6` **［開發機］** 🛠 同一條指令，合成 Key、Salt 各正確打兩次。 → 停在「有 N 位病人的病歷號不是 1～8 位純數字，換不成 Hb 代號，整次不取（程式不猜）」，畫面上**沒有**任何病歷號；匯出目錄 `假名化對照\病歷號不合Hb規則-<日期時間>.csv` 列出那些病人。看完刪掉那個檔。
+- `av6` **［開發機］** 🛠 同一條指令，合成 Key、Salt 各正確打兩次。 → 停在「有 N 位病人的病歷號不是 1～8 位純數字，換不成 Hb 代號，整次不取（程式不猜）」，畫面上**沒有**任何病歷號；匯出目錄 `假名化對照\病歷號不合Hb規則-<日期時間>.csv` 列出那些病人。看完刪掉那個檔。（迭代 45 起金鑰與對照表改放 `HD_EXPORT_KEY_DIR` 指的對照目錄，不在匯出目錄底下；開發機沒設時假名化級不跑，見 [iteration-45.md](https://94sh09sh19sh.github.io/hd-docs/latest/testing/iteration-45/index.md)）
 - `av7` **［開發機］** 🛠 `--tables treatment_sessions`（沒有病人表）跑一次、`--level full --hb-compatible` 跑一次。 → 第一次「範圍一定要有病人表」（還沒問金鑰就停）；第二次「只給假名化級用」。都沒有輸出資料夾。
 
 ## §38.3 輸出包
 
 - `av8` **［驗收留下的資料］** 📦 開工作目錄 `export` 底下名稱結尾 `-pseudonymized-hb` 的第一個資料夾。 → `tables\patients.csv` 的 `medical_record_no` 是 16 位十六進位（其中一位是 `4367cbfe3a50c6f7`），`id`、`display_name` 照舊是 `ps-` 開頭；`讀我.txt` 有「和實驗室既有的 Hb 假名化資料合併」一段與金鑰指紋 `dcc5c524`；`manifest.json` 的 `hbCompatible.keyFingerprint` 是 `dcc5c524`、`medical_record_no` 那一欄的 `treatment` 是「Hb 相容代號」。
-- `av9` **［驗收留下的資料］** 📦 開 `export\假名化對照\<那個資料夾名>` 的 `金鑰.txt` 與 `對照表.csv`，再開第二個 `-hb` 資料夾的 `patients.csv`。 → `金鑰.txt` 寫明病歷號欄用的是實驗室 Hb 的代號、Hb 金鑰沒有存在這台主機；兩個檔裡**找不到** 16 位十六進位的 Hb 代號與合成 Key、Salt。第二次的 `medical_record_no` 與第一次相同，`id` 不同。
+- `av9` **［驗收留下的資料］** 📦 開 `export\假名化對照\<那個資料夾名>` 的 `金鑰.txt` 與 `對照表.csv`，再開第二個 `-hb` 資料夾的 `patients.csv`。 → `金鑰.txt` 寫明病歷號欄用的是實驗室 Hb 的代號、Hb 金鑰沒有存在這台主機；兩個檔裡**找不到** 16 位十六進位的 Hb 代號與合成 Key、Salt。第二次的 `medical_record_no` 與第一次相同，`id` 不同。（迭代 45 起金鑰與對照表改放 `HD_EXPORT_KEY_DIR` 指的對照目錄，不在匯出目錄底下；開發機沒設時假名化級不跑，見 [iteration-45.md](https://94sh09sh19sh.github.io/hd-docs/latest/testing/iteration-45/index.md)）
 
 ## §38.4 取出紀錄
 

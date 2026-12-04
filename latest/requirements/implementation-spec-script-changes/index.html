@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三、四批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
   
 
     
@@ -3697,6 +3697,34 @@
     
   
     4.44 迭代 44：帳號與傳輸（全專案稽核批次 D）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation-spec/iterations/4-45-iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.45 迭代 45：資料正確性（全專案稽核批次 E）
   
 
     
@@ -9981,6 +10009,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 45 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15720,6 +15776,48 @@
 <td><code>verify:iteration32</code>、<code>32-2</code>、<code>32-3</code>、<code>33</code>、<code>34</code>、<code>35</code>、<code>36</code>、<code>42</code>、<code>43-errors</code> 的 <code>:api</code></td>
 <td>隨機挑的埠抽到 fetch 封鎖的保留埠（3659、4045、4190）就重抽；全量回歸時 32.3 抽到過，回「bad port」</td>
 <td>只換埠，步驟與斷言一條沒動</td>
+</tr>
+</tbody>
+</table>
+<p><strong>迭代 45 是第四十三次</strong>（1204）：稽核批次 E 讓 SOP 查詢改非同步（AI-08）、同類求助合併（CARE-14）、取出的對照目錄改位置（HOSP-18）。</p>
+<table>
+<thead>
+<tr>
+<th>腳本</th>
+<th>改了什麼</th>
+<th>為什麼不算放寬</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verify:iteration4:api</code>、<code>verify:iteration13:api</code></td>
+<td>SOP 查詢改成送出後輪詢 <code>GET /sop/queries/:id</code> 到不是「正在產生回答」為止，再照原本的斷言比對</td>
+<td>斷言的回答內容、引用段落、拒答條件一條沒動，只是取得結果的方式從同步改成輪詢</td>
+</tr>
+<tr>
+<td><code>verify:iteration17-3:api</code></td>
+<td>SOP 用語重寫次數的預期從 2 改 1</td>
+<td>SOP 改成用語不合不重送（直接回原文段落），其他功能的重寫上限照舊驗</td>
+</tr>
+<tr>
+<td><code>verify:iteration34:api</code>、<code>verify:iteration35:api</code></td>
+<td>同一次綁定連送的第二則求助改用不同急迫度（34）或帶不同附註（35）</td>
+<td>兩支要驗的是「各自一則」的後續行為；同類別、同急迫度、同附註會被合併是本迭代刻意的新規則，另由 <code>verify:iteration45-H</code> 驗</td>
+</tr>
+<tr>
+<td><code>verify:iteration28:api</code>、<code>verify:iteration38:api</code></td>
+<td>對照表、金鑰、Hb 不合規則名單的讀取位置改到對照目錄；28 第 7 步觸發失敗的方式從「先佔掉輸出資料夾名稱」改成驗收開關 <code>HD_EXPORT_VERIFY_AT=patients:fail</code></td>
+<td>原本的觸發方式靠的是一個 bug（資料夾已存在時會把既有資料夾刪掉），已修成事前擋下；「取出失敗要記一筆 FAILED、不留輸出」的斷言照舊</td>
+</tr>
+<tr>
+<td><code>verify:iteration32</code>（靜態）</td>
+<td>一行原始碼比對的函式名稱從 <code>latestFileContentHash</code> 改成 <code>latestFileApplied</code></td>
+<td>函式改名（改成取最近一輪成功的那筆），比對的行為不變</td>
+</tr>
+<tr>
+<td><code>verify:iteration32-3</code>（靜態）</td>
+<td>「同一次透析用療程識別」那條比對 <code>importValues(dialysis, patient, session.id, actor, now</code> 之後允許再接參數</td>
+<td>HOSP-03 多傳一個「當天清單裡這位病人只有一次透析」的旗標；前五個參數（含療程識別）照舊逐字比對</td>
 </tr>
 </tbody>
 </table>
