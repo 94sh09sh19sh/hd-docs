@@ -58,6 +58,7 @@
 - 工作量：小
 - 查證（1201）：成立；與 SEC-12、DEPLOY-06 是同一個根因，三則合成一件事、以高處理
 - 內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 `deploy/records/1201-project-audit/AI.md`「AI-01」
+- **修正（1204，迭代 44）**：後端（正式環境 onprem）與 AI 閘道（`AI_GATEWAY_REQUIRE_INTERNAL`，compose 寫死 1）都只准院內位址，院外專屬端點走 `allowed_external_hosts`；呼叫模型的 HTTP 客戶端不讀代理伺服器環境變數。compose 的網路隔離沒做。細節在實作規格書 4.44
 
 ### AI-02 生成期間改過預填，舊的 AI 初稿照樣寫入並可被簽核
 

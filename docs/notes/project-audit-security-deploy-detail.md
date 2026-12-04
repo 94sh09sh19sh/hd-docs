@@ -108,6 +108,7 @@
 - 信心：已確認
 - 工作量：小
 - 內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 `deploy/records/1201-project-audit/DEPLOY.md`「DEPLOY-06」
+- **修正（1204，迭代 44）**：與 SEC-12、AI-01 一起修：後端與 AI 閘道都檢查院內位址，compose 的 AI 閘道寫死開啟。細節在實作規格書 4.44
 
 ### DEPLOY-07 版本標記永遠是 0.1.0
 
@@ -164,6 +165,7 @@
 - 影響：部署前置檢查清單第 15 條以「`check:egress` 全綠」當通過條件，綠燈的意義比讀者以為的小。
 - 建議修法：第 3 節改讀 `package-lock.json` 的全部套件名稱比對黑名單；第 7 節改用 `glob('docker-compose*.yml')`；第 8 節改成解析 Dockerfile 指令（含 ADD、多來源、JSON），任何無法解析的 COPY／ADD 一律列為發現；第 2 節未建置時回 1 或至少在 `check:all` 前先建置；另寫一支在主機上跑的 `check:egress -- --config-dir <設定目錄>`，掃 `.env` 與 `config.yaml`（不印值，只印主機名稱）。工作量：中。風險：全相依比對可能出現誤報，需要允許清單。
 - 驗證方式：在暫存分支故意加一行 `ADD https://example.com/x /app/x`、在疊加檔加院外網址、加一個傳遞相依，確認各自變紅。
+- **修正（1204，迭代 44）**：`check:egress` 改讀 `package-lock.json` 全部套件、掃全部 `docker-compose*.yml`、Dockerfile 逐條指令解析（解析不了的列為發現）、十進位與十六進位 IP 先換算；沒建置時只警告（`--require-build` 才算發現）；新增 `--config-dir` 掃主機設定目錄，不印值。細節在實作規格書 4.44
 
 ### DEPLOY-12 `check:container` 只讀主 compose 檔，`.dockerignore` 只排除根目錄
 
