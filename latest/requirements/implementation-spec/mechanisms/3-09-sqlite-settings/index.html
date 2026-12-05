@@ -14633,6 +14633,50 @@ BACKUP_DIR=                # 備份輸出目錄，須與資料庫檔案同機
 <li>統計與報表查詢走唯讀連線，不與臨床寫入競爭</li>
 <li>備份用 SQLite 線上備份機制（<code>VACUUM INTO</code>），不用檔案複製；WAL 模式的 <code>-wal</code>／<code>-shm</code> 與主檔是一組</li>
 </ul>
+<p><strong>1205 現況（迭代 41、45、46）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>範圍</th>
+<th>現況</th>
+<th>設定值（預設）</th>
+<th>見</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>唯讀連線</td>
+<td>由 1 條改 N 條，每條各一個單一連線的 PrismaClient，挑執行中查詢最少的那條；平板驗證、綁定與 Session、求助與問卷清單、稽核、成效與內容清單、遊戲與床邊錄音的純讀取走唯讀；寫完立刻讀的留在寫入連線；唯讀連線上不能用 <code>$transaction([...])</code>；每多一條約多 5 MB</td>
+<td><code>SQLITE_READER_CONNECTIONS</code>（3，範圍 1～4）</td>
+<td>4.46</td>
+</tr>
+<tr>
+<td>寫入交易等候</td>
+<td>全域 <code>maxWait</code> 2 → 10 秒、<code>timeout</code> 15 秒；臨床數值匯入拿掉自己的 5 秒上限</td>
+<td><code>SQLITE_TRANSACTION_MAX_WAIT_MS</code>（10000）、<code>SQLITE_TRANSACTION_TIMEOUT_MS</code>（15000）</td>
+<td>4.46</td>
+</tr>
+<tr>
+<td>條件式寫入</td>
+<td>求助接手、到達、結案、取消，綁定解除、床位分配、調班核示改條件式寫入或同一交易，同時操作只有一台成功、另一台 409</td>
+<td>—</td>
+<td>4.45</td>
+</tr>
+<tr>
+<td>索引與唯一</td>
+<td>迭代 46 加 11 個索引；迭代 45 錄音同意、臨床數值現行版本改部分唯一索引（遷移先去重）</td>
+<td>—</td>
+<td>4.45、4.46</td>
+</tr>
+<tr>
+<td>更新與還原</td>
+<td>雜湊改串流；遷移中途失敗指向還原備份、重跑一開始就擋；排程備份錯過或失敗會補做；正式環境 Prisma 外套只放行白名單、seed 拒跑</td>
+<td>—</td>
+<td>4.41</td>
+</tr>
+</tbody>
+</table>
+<p><strong>還沒做</strong>：上面三個 SQLite 設定值（與迭代 45 的四個 AI／SOP 設定值）還沒列進 <code>docker-compose.yml</code>，院內只能用預設值；要調得先改 compose（程式工作，另排）。</p>
 <hr />
 <p><a href="../../">← 回實作規格書</a>　<a href="../../../../">← 回進度首頁</a></p>
 

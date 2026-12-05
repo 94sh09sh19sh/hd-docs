@@ -14620,6 +14620,38 @@
 <li><strong>FR-N12 常駐總覽螢幕模式</strong>：護理端的一個獨立路由，特徵為不進入休眠、字級放大、可從數公尺外辨讀、新通報有聲音提示、斷線時明顯示警並自動重連。這是 P0——推播沒了以後，這台螢幕是唯一保證通報被看見的地方。</li>
 <li><strong>FR-S07 零院外連線盤點</strong>：迭代 3 要跑一次全專案盤點，確認沒有任何程式、套件設定、Service Worker 或前端資源指向院外網域（含字型、CDN、分析工具）。這一項要寫成可重複執行的檢查腳本，而不是一次性人工檢視。</li>
 </ol>
+<p><strong>1205 現況</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>端</th>
+<th>現況</th>
+<th>見</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平板</td>
+<td>不再只靠輪詢：推送串流有 <code>HELP_UPDATED</code>（接手、到達、結案、補改結果、取消）、<code>SYMPTOM_ACCEPTED</code>（問卷新寫入），事件只帶種類與伺服器時間，平板收到再重取；<code>HELLO</code> 帶心跳秒數與時區。輪詢間隔由 shared <code>devicePollDelayMs</code> 決定：串流連著或畫面看不見 30 秒、斷線 3 秒；斷線、回到可見、換療程立刻補問一次。串流看門狗：心跳 ×2.5（預設 50 秒）沒收到就重連。推送漏掉時最慢 30 秒補上</td>
+<td>4.46</td>
+</tr>
+<tr>
+<td>護理端</td>
+<td>SSE 連著時不補拉；簡易版照 <code>refresh-plan.ts</code>（平板 15 秒、其他 60 秒或 5 分鐘保底，動作後只重取相關那幾份）；串流只用本分頁的權杖</td>
+<td>4.44、4.46</td>
+</tr>
+<tr>
+<td>後端</td>
+<td>推播失敗重試；每 30 秒總覽快取定時核對、補發並翻轉平板連線狀態</td>
+<td>4.40</td>
+</tr>
+<tr>
+<td>零院外連線</td>
+<td><code>check:egress</code> 涵蓋全部相依（讀 lockfile）、全部 compose 疊加檔、Dockerfile 逐條指令，另有 <code>--config-dir</code> 掃主機設定目錄</td>
+<td>4.44</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <p><a href="../../">← 回實作規格書</a>　<a href="../../../../">← 回進度首頁</a></p>
 
