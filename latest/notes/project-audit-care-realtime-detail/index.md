@@ -137,6 +137,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 影響：書面確認閘門開了、規則對真實病人執行之後才有影響；護理師看到的是「沒有提示」，無從知道是門檻設壞了。
 - 建議修法：(1) `validateRuleParameters` 加交叉檢查：`invalidBelowMmhg < nadirLowMmhg`、`invalidBelowMmhg < nadirHighMmhg`、`nadirLowMmhg <= nadirHighMmhg`；(2) `evaluatePatient` 在 `evaluateRule` 之前對這一版再跑一次 `validateRuleParameters`，不通過就把規則代號放進 `skippedNoActiveVersion`（或新增一類「門檻不完整」）並寫一筆稽核，不要算。要動 `packages/shared/src/rules.ts`、`rules.service.ts`，護理端系統管理的表單共用同一支驗證。工作量：小。風險：已經存在的草稿若違反新檢查，`upgradeDefaults` 與合成資料模式要能看到明確的訊息。
 - 驗證方式：`apps/api/scripts/verify-iteration18.ts` 加兩段：建立 `invalidBelowMmhg = 100、nadirLowMmhg = 90` 的版本應回 400；直接在資料庫刪掉生效版本的一列參數後按「立即比對」，斷言沒有新增「未符合」紀錄且稽核有一筆略過。
+- **修正（1205，迭代 47）**：規則參數驗證加「不採計值要低於兩個門檻」兩條；比對前再驗一次門檻，不通過的列入跳過清單並寫稽核（定時比對同一版同一天記一次），標生效前也再驗（400）。建議修法另一條「低門檻不高於高門檻」照樣算得出來、屬臨床門檻取捨，待決定、沒做。驗收：`verify-iteration47-S`。細節在實作規格書 4.47
 
 ### CARE-06 題庫版本不符一律拒收：伺服器手上有舊版題庫，卻不拿來驗離線暫存的問卷
 
@@ -173,6 +174,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 影響：需要內容管理權限的人改錯；後果是紀錄與提示不完整，不是求助漏接。
 - 建議修法：既有類別的 `groupCode` 不可改（要換組就停用舊的、新增一個代號），或至少把組別與預設急迫度的前後值寫進稽核並在畫面二次確認。要動 `content.service.ts`。工作量：小。
 - 驗證方式：內容管理的驗收腳本加一段：對既有臨床類別送 `group: NON_CLINICAL` 應回 409（或稽核內文含「組別：臨床 → 非臨床」）。
+- **修正（1205，迭代 47）**：既有類別從臨床組改到非臨床組要帶確認旗標，沒帶回 409 說明後果；稽核內文加組別與預設急迫度的前後值（有改才寫），新增時也寫；反方向不擋。剩下：護理端內容管理頁還沒加確認框，畫面上改這個方向會看到 409 的說明；要不要完全禁止改組屬護理部決定。驗收：`verify-iteration47-S`。細節在實作規格書 4.47
 
 ### CARE-09 在系統管理改任何一個結案選項，它的小字提示就被清空
 
@@ -185,6 +187,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 影響：結案畫面的小字說明逐漸消失；資料與統計不受影響。
 - 建議修法：`update` 分支不要帶 `hint`（只在 `create` 時寫），或在 DTO 加上選填的 `hint` 並讓前端原樣帶回。要動 `help-resolution-options.service.ts`、`help-resolution-option.repository.ts`。工作量：小。
 - 驗證方式：`verify-iteration9` 加斷言：改 `M_POSITION` 的 label 之後 `GET /help-resolution-options` 的 `hint` 仍在。
+- **修正（1205，迭代 47）**：同 NADMIN-01 剩下：改字、停用沒帶小字時沿用原本的（明確送 null 才清）；新增選項時代號已存在就按不下去並提示改用該列的按鈕。驗收：`verify-iteration47-A`。細節在實作規格書 4.47
 
 ### CARE-10 沒有任何護理端在線、或一直沒人接手時，伺服器不偵測、不升級，平板照樣顯示「已經通知護理站」
 
@@ -206,6 +209,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 信心：已確認
 - 工作量：小～中
 - 內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 `deploy/records/1201-project-audit/CARE.md`「CARE-11」
+- **修正（1205，迭代 47）**：護理端串流在登出、改密碼、作廢、登入階段到期時結束，另每 3 次心跳重查一次（作廢、到期、帳號不在職、失去病人監看權限）。驗收（`verify-iteration47-S`）：登出 16 毫秒內串流結束、舊權杖重連 401、別人照收；停用帳號 3 秒內結束；到期準時結束。細節在實作規格書 4.47
 
 ### CARE-12 倒數自動送出只試一次，失敗就永久停掉，不重試
 
@@ -233,6 +237,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 影響：有營運參數權限的人改錯一格；後果是提示不再出現，而且畫面上看起來像「沒有符合的病人」。
 - 建議修法：在 `packages/shared/src/operations.ts` 加一張跨參數規則表（成對的鍵與關係，例如 `consecutive * 2 <= window`、`minBaseline <= baseline`、`from < to`），`OperationalSettingsService.update` 以「改完之後的整組值」檢查，前端設定頁共用同一張表顯示原因。工作量：小。風險：現場資料庫裡已經存在的矛盾值要在啟動時列警告，不要擋啟動。
 - 驗證方式：營運參數的驗收腳本加：視窗 6 時把連續次數設 4 應回 400；`psychosocial-rule` 以 `[1,1,1,1,5,5]`、連續 4、視窗 6 斷言目前恆為未符合（修法前的行為）作為回歸案例。
+- **修正（1205，迭代 47）**：shared 加營運參數交叉規則四條（連續次數 ×2 不超過中位數次數、麻將與連點成畫的基準下限不超過基準、標準版起不晚於止）；改一項時以改完之後的整組值、只看牽涉這一項的規則檢查，矛盾回 400 帶說明；啟動時列警告不擋。驗收：`verify-iteration47-S`。細節在實作規格書 4.47
 
 ### CARE-14 還有未接手的求助時再開一次求助畫面，會再建一則；沒有合併、沒有頻率限制
 
@@ -261,6 +266,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 影響：都要登入後才打得到，結果只是錯誤碼不對與多一筆 5xx 紀錄。
 - 建議修法：`windowDays` 加 `@IsInt() @Min(1) @Max(365)`；`patientId` 用 DTO 加 `@IsString()`；定義表查找改 `Object.hasOwn(OPERATIONAL_SETTING_BY_KEY, key)`（文字版同）；`declare` 先以 `subjectType` 查那一筆存在。工作量：小。
 - 驗證方式：各自的驗收腳本加一個壞輸入案例，斷言 400 或 404。
+- **修正（1205，迭代 47）**：症狀趨勢天數加整數與 1～365 範圍、規則產出查詢的參數給成陣列回 400、營運參數與文字營運參數的定義查找改 `Object.hasOwn`（`constructor`、`__proto__` 回 404）、宣告處理者與「我不在名單上」先查被指名的那一筆存在（不存在回 404、不建名冊身分）；接手、結案等內部指名路徑不加查詢。「存在但還沒到那一步也記得進去」屬 FR-M13 流程決定，沒擋。驗收：`verify-iteration47-S`。細節在實作規格書 4.47
 
 ### CARE-16 病人把同一則求助改成緊急（或從非臨床改成臨床）時，護理端不重新示警
 
@@ -305,6 +311,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 依據：`valueOf` 每呼叫一次就是一個 `findUnique`（還帶 `updatedBy` 的關聯）。`GET /device/home` 一次請求讀 11 個營運參數、5 個功能開關，再加面板、跑馬燈、問卷、遊戲化，合計二十幾個查詢；每台平板每 60 秒一次。`refreshTreatmentSession` 每次也讀一個。全系統只有一條資料庫連線，這些小查詢與求助的寫入排同一條隊。
 - 做法：`OperationalSettingsService` 在記憶體放一份全表（後端是唯一寫入者，`update`／`updateText` 之後更新；比照 `NavigationService` 的做法），`valueOf` 改成同步查表；或至少提供 `valuesOf(keys[])` 以一個查詢取齊。
 - 工作量：小。預期效益：首頁端點的查詢數少一半以上，求助路徑少一個查詢。
+- **修正（1205，迭代 47）**：營運參數數值在記憶體放一份全表，改值後作廢重讀（讀到一半被作廢的不存），勞動條件也用它；平板首頁讀營運參數的查詢 9 次 → 0 次、回應改前改後相同。文字營運參數不快取（迭代 36 驗收直接改資料庫要立刻生效）。功能開關那一半不成立：早就放在記憶體。驗收：`verify-iteration47-S`。細節在實作規格書 4.47
 
 ### CARE-O3 `GET /help-requests` 每一則各查一次趨勢與題庫
 
@@ -312,6 +319,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 依據：`withBackgroundAll` 對每一列平行做 `trendFor`（病人、近期問卷含作答、標籤、生效題庫含全部題目與選項，4 個查詢）、本次療程問卷、再發查詢（帶完整關聯）。10 則未結案就是約 60 個查詢，其中生效題庫每一則都重讀一次、同一位病人的趨勢也重算。接手、結案等每一個動作的回應也走這一支（單列）。
 - 做法：題庫在迴圈外讀一次傳進去；以病人為鍵去重趨勢；`listPriorSameCategory` 改成只取需要的欄位。
 - 工作量：小。預期效益：求助清單頁在求助多的時候（正是最忙的時候）回應時間按比例下降。
+- **修正（1205，迭代 47）**：求助清單的趨勢以病人去重、題庫與標籤只讀一次，本次療程問卷以療程去重，同類前次求助只取用得到的 6 欄。五則求助的清單回應改前改後逐字相同，生效題庫查詢 5 → 1 次。驗收：`verify-iteration47-S`。細節在實作規格書 4.47
 
 ### CARE-O4 規則定時比對：先查「比過了沒有」再讀歷史，單一病人失敗不要中斷整輪
 
@@ -319,6 +327,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 依據：每 180 秒，對今天每一個療程與近 180 天有血紅素的每一位病人，都先 `loadContext`（6 個查詢，含 90 天內最多 30 次療程的全部生命徵象與求助）才算出 `subjectKey`、才發現已經比過。穩定狀態下每一輪都把全中心的歷史讀一遍卻不產生任何新紀錄。另外整輪只有最外層一個 try/catch，任何一位病人丟例外，排在後面的病人這一輪都不比對；例外若是資料造成的，每一輪都卡在同一位。`blockedNoted`（`:113`）每天每位真實病人加一個鍵，只在改閘門時清空。
 - 做法：先用便宜的查詢取得各規則的 `subjectKey`（療程 id、最新血紅素 id、最新適足性計算 id、最新標準版 id），`evaluationExists` 為真就跳過，全部都比過就不讀歷史；`sweep` 迴圈內逐位病人 try/catch 並記下病人與規則代號；`blockedNoted` 換日時清空。
 - 工作量：小～中。預期效益：定時比對的讀取量降到只剩有新資料的病人；一位病人的壞資料不影響其他人。
+- **修正（1205，迭代 47）**：一輪共用閘門、規則定義與不採計來源；每位病人先用只取識別碼的查詢算比對主體鍵並一次查齊「比過沒有」，全部比過就不讀歷史；單一病人失敗記下病人與規則、不中斷整輪；「一天只記一次」的鍵換日清空；歷史查詢排序加 id（同時間兩筆時順序固定）。第一輪 12 筆比對結果逐筆相同，第二輪讀歷史 8 → 0 次。驗收：`verify-iteration47-S`。細節在實作規格書 4.47
 
 ### CARE-O5 串流的每一條連線設寫入上限
 
@@ -326,6 +335,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 依據：Nest 對每一條 SSE 連線用 `concatMap` 排隊寫出，沒有上限；對端不收（電腦睡眠、網路半開）時事件與心跳一直在記憶體裡排，直到 TCP 層發現斷線。廣播本身是同步的，一條慢連線不會拖住其他連線。與 SEC-08（轉送層不關上游連線）疊在一起時，死連線會越積越多。
 - 做法：串流管線加 `bufferCount`／自訂運算子，排隊超過 N 則就結束這一條連線（前端有 45 秒看門狗會重連並取得 `HELLO`）。
 - 工作量：小。預期效益：死連線占用的記憶體有上限。
+- **修正（1205，迭代 47）**：每條串流連線的回應緩衝滿了之後再排 500 則就斷線並結束串流，收到 drain 歸零。驗收（`verify-iteration47-S`）以假的回應物件驗（一直滿：第 501 則切斷；定時 drain：不切斷）；Windows 開發機的送出緩衝很大，驗不出真的 socket 塞住，院內 Linux 主機才會輪到這個上限。細節在實作規格書 4.47
 
 ## 版本歷程
 

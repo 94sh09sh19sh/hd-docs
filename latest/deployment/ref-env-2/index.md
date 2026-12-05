@@ -69,6 +69,8 @@ DEVICE_ONLINE_THRESHOLD_SECONDS=90
 REALTIME_HEARTBEAT_SECONDS=20
 ```
 
+迭代 48 起的範本還多了幾格選填（`HD_GIT_COMMIT`、語音閘道、容器記憶體上限、登入與閒置、資料層、AI 上限），從零部署時照範本留空就好（1.1、1.7～1.9、1.13、1.14）。
+
 **啟用讀檔之後**只改這兩行（院內主機 1116 起就是這樣），其他不動：
 
 ```
@@ -154,8 +156,10 @@ ______________________________________________________________________
 > **1027 起（迭代 28）**：1001 那一份原本沒有 `HD_EXPORT_DIR`。換到迭代 28 以後的 tag，第一行 `config --quiet` 會停在「請設定 HD_EXPORT_DIR」——照 1.2 節在 `HD_CONFIG_DIR` 下面補一行 `HD_EXPORT_DIR=C:\hd\hd-tablet-care\export` 再往下。
 >
 > **1111 起（迭代 32）**：換到 `v0.5.0` 以後的 tag，照範本補讀檔的四行（1.12），**都先留空、`COMPOSE_FILE` 維持註解；只貼這四行，不要整段複製範本**（0.1 節那一行斷掉的註解）。貼在 `# --- 院方透析清單 API` 那一段的上面；找不到那一段（`.env` 是更早的範本建的，1116 現場遇到），就貼在 `# --- 其他營運參數` 那一行的上面，`HOSPITAL_API_BASE_URL`、`HD_SIMULATION_DEPLOYMENT` 也不用補（1.10）。院內主機 1116 已補過並啟用讀檔。
+>
+> **1205 起（迭代 48）**：換到含迭代 48 的 tag **不必補行**：新的格（`HD_GIT_COMMIT`、語音閘道、記憶體上限、登入與閒置、資料層、AI 上限）都是空白＝程式預設，沒寫等於空白。要確認的只有 `JWT_SECRET` 至少 32 位元組（1.6；只印長度的指令在《[本系統換版與退回之一](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-upgrade-next/index.md)》1.5），換版時 `HD_GIT_COMMIT` 建議補一行（W-19 ②）。
 
-要補的四行：
+迭代 32 要補的四行：
 
 ```
 HD_DIALYSIS_LIST_DIR=

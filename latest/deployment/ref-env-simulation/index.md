@@ -135,13 +135,13 @@ ______________________________________________________________________
 
 ### 1.5 身分驗證
 
-| 變數                           | 填什麼           | 與院內不同 |
-| ------------------------------ | ---------------- | ---------- |
-| `JWT_SECRET`                   | 用下面的指令產生 |            |
-| `JWT_EXPIRES_IN`               | `8h`             |            |
-| `SUPER_ADMIN_WORK_ID`          | `sim-admin`      | ✓ 虛構即可 |
-| `SUPER_ADMIN_INITIAL_PASSWORD` | `Sim-Init-2026`  | ✓ 虛構即可 |
-| `SUPER_ADMIN_DISPLAY_NAME`     | `模擬部署管理員` | ✓ 虛構即可 |
+| 變數                           | 填什麼                 | 與院內不同 |
+| ------------------------------ | ---------------------- | ---------- |
+| `JWT_SECRET`                   | 用下面的指令產生       |            |
+| `JWT_EXPIRES_IN`               | `8h`                   |            |
+| `SUPER_ADMIN_WORK_ID`          | `sim-admin`            | ✓ 虛構即可 |
+| `SUPER_ADMIN_INITIAL_PASSWORD` | `<自己產生的初始密碼>` | ✓ 虛構即可 |
+| `SUPER_ADMIN_DISPLAY_NAME`     | `模擬部署管理員`       | ✓ 虛構即可 |
 
 產生 `JWT_SECRET`——**跟院內用同一行 PowerShell，不要用開發機上的 Node.js**，這一輪要驗的就是「只靠 Git 與 Docker」：
 
@@ -152,7 +152,7 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 印出一行 64 個字元的字串，貼在 `JWT_SECRET=` 後面。
 
 - 每一輪模擬部署都重新產生，**不要把這一串帶到院內**。
-- V-17 用 `sim-admin` / `Sim-Init-2026` 登入，會被要求改密碼，改成什麼都可以，撤除時一起消失。
+- V-17 用 `sim-admin` / `<自己產生的初始密碼>` 登入，會被要求改密碼，改成什麼都可以，撤除時一起消失。
 
 ### 1.6 備份與磁碟
 

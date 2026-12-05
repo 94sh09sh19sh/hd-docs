@@ -46,7 +46,7 @@ ______________________________________________________________________
 | 護理站的電腦       | 護理站的電腦（要 Windows 密碼、螢幕會休眠）                                                                      | 連同一個 Wi-Fi 的手機瀏覽器（必要時另一台筆電）                                    |
 | 平板用的 Wi-Fi     | 院內給平板用的 Wi-Fi                                                                                             | 開發機連的同一個 Wi-Fi                                                             |
 | 資訊室、護理長     | 要約好、全程在場（J-02）                                                                                         | 自己；要問他們的事跳過，紀錄裡寫「院內要問」                                       |
-| 管理者帳號         | `.env` 的 `SUPER_ADMIN_WORK_ID`、`SUPER_ADMIN_INITIAL_PASSWORD`                                                  | `sim-admin` / `Sim-Init-2026`                                                      |
+| 管理者帳號         | `.env` 的 `SUPER_ADMIN_WORK_ID`、`SUPER_ADMIN_INITIAL_PASSWORD`                                                  | `sim-admin` / `<自己產生的初始密碼>`                                               |
 | `HD_SHELL_SIGNING` | `hospital`                                                                                                       | `dev`                                                                              |
 | `HD_EXPORT_DIR`    | `C:\hd\hd-tablet-care\export`                                                                                    | `C:\hd-sim\export`                                                                 |
 | 值寫在哪           | 《[部署演練紀錄](https://94sh09sh19sh.github.io/hd-docs/latest/notes/deployment-drills/index.md)》第 12 節的紙本 | 《部署演練紀錄》第 11 節，只寫對不對、花多久、錯誤原文                             |
@@ -178,7 +178,7 @@ ______________________________________________________________________
 
 **成功**：被要求改密碼；新密碼由護理長決定、自己保管。
 
-🧪 用 `sim-admin` / `Sim-Init-2026`，改成什麼都可以（記在紀錄紙上）。之後多做一件：故意用 `http://localhost:18080` 與 `http://<名稱>:18080` 各開一次、按登入，兩次都是 `Failed to fetch`。
+🧪 用 `sim-admin` / `<自己產生的初始密碼>`，改成什麼都可以（記在紀錄紙上）。之後多做一件：故意用 `http://localhost:18080` 與 `http://<名稱>:18080` 各開一次、按登入，兩次都是 `Failed to fetch`。
 
 ### J-14 在護理站的電腦登入
 

@@ -86,15 +86,17 @@ ______________________________________________________________________
 
 ## 1. 逐項填
 
-照範本由上往下的順序（範本順序：1.1～1.8、1.12、1.10、1.9；1.11 範本裡已經沒有）。每一項都寫：**填什麼、範例、填錯會怎樣**。
+照範本由上往下的順序（範本順序：1.1～1.8、1.13、1.12、1.10、1.14、1.9；1.11 範本裡已經沒有；1.13、1.14 是 1205 迭代 48 補進範本的）。每一項都寫：**填什麼、範例、填錯會怎樣**。
 
 ### 1.1 版本
 
-| 變數           | 填什麼                                             | 範例     |
-| -------------- | -------------------------------------------------- | -------- |
-| `HD_IMAGE_TAG` | 與 V-11 `git describe --tags` 印出來的**完全相同** | `v0.5.0` |
+| 變數            | 填什麼                                                          | 範例      |
+| --------------- | --------------------------------------------------------------- | --------- |
+| `HD_IMAGE_TAG`  | 與 V-11 `git describe --tags` 印出來的**完全相同**              | `v0.5.0`  |
+| `HD_GIT_COMMIT` | 選填（1205 迭代 48 起）：`git rev-parse --short HEAD` 印的 7 碼 | `1a2b3c4` |
 
-- 映像檔的名字會帶這個值（`hd-tablet-care:v0.5.0`；`ai-gateway`、`shell-builder` 的映像檔也帶它）。舊版映像檔不刪，回退時才找得到。
+- 映像檔的名字會帶這個值（`hd-tablet-care:v0.5.0`；`ai-gateway`、`shell-builder` 的映像檔也帶它）。舊版映像檔不刪，回退時才找得到。迭代 48 起後端的版本、`/api/health` 與更新紀錄也用它（以前一律是 `0.1.0`）。
+- `HD_GIT_COMMIT` 寫進映像的標籤與後端啟動日誌、更新指令的輸出，事後對得上是哪一份程式碼；空著照樣建置。換版時跟 `HD_IMAGE_TAG` 一起改（《[本系統換版與退回](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-upgrade/index.md)》W-19 ②）。
 - **填錯**：與 checkout 的 tag 不同 → 建出來的映像檔名字和內容對不上，日後沒人說得清它是哪一版。
 - 之後只在**更新或回退**時改它（《[本系統換版與退回](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-upgrade/index.md)》W-19、W-20）。
 
@@ -179,6 +181,7 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 > 舊版手冊與範本的註解（到 `v0.5.0` 都還是）用 `docker run --rm node:20-bookworm-slim …` 產生。1001 在院內主機上用那條，**兩次都因為 Docker 查不到 Docker Hub 的網域而失敗** （《[第二次進院紀錄](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/record-2-1001/index.md)》M-06、M-07）。上面這一行不必連網，沒有這個問題。
 
 - `JWT_SECRET` 是**登入憑證的簽章金鑰**。每次部署產生新的，**不要沿用模擬部署那一串，也不要寫在任何別的地方**。事後換掉它，所有人會被登出，要重新登入。
+- 1205 迭代 48 起正式環境的 `JWT_SECRET` **至少 32 位元組**，太短後端拒絕啟動（日誌寫「正式環境的 JWT_SECRET 至少要 32 位元組，目前只有 N」，不印金鑰）。上面那一行產生的是 64 個字元，沒問題；只印長度的檢查指令在《[本系統換版與退回之一](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-upgrade-next/index.md)》1.5。
 - `SUPER_ADMIN_*` **只在資料庫裡一個使用者都沒有時**才用得到：第一次啟動時建立這個帳號，第一次登入強制改密碼。改完密碼之後，這兩行可以清空（清空後 `docker compose --env-file $cfg up -d`）。
 - **填錯**：沒填 `SUPER_ADMIN_WORK_ID` 或密碼 → 沒有任何帳號能登入。補上再 `up -d`，資料庫不必重建。帳號已經建立之後才改這幾行，**不會改到已建立的帳號**。
 
@@ -189,30 +192,34 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 | `BACKUP_DAILY_AT`     | 每日自動備份的時間（24 小時制 `HH:MM`），挑沒有透析的時段                | `03:00` |
 | `DB_DISK_MIN_FREE_MB` | Docker 資料所在磁碟的保留空間下限（MB），資訊室議定前維持 `1024`（Q-27） | `1024`  |
 
-- 低於保留空間時，護理端的資料庫狀態會亮紅、更新指令會直接停下。主機是共用的，磁碟不是本系統一個人在寫。另外要跟資訊室議定「剩多少就通知、誰監看」（開發端建議剩 50 GB），那不是這一項，寫進交接紙。
+- 低於保留空間時，護理端的資料庫狀態會亮紅、更新指令會直接停下。1205 迭代 48 起護理端量資料庫與備份目錄兩處、取可用空間較小者（以前量到的是 WSL2 虛擬磁碟的上限，數字大得不像真的；DEP-37 第 5 項）。主機是共用的，磁碟不是本系統一個人在寫。另外要跟資訊室議定「剩多少就通知、誰監看」（開發端建議剩 50 GB），那不是這一項，寫進交接紙。
 - **填錯**：時間寫成 `3:00` 或 `3點` → 後端拒絕啟動，日誌會說「格式須為 HH:MM」。
-- 1205 迭代 46 起後端另有三個資料庫連線的設定值：`SQLITE_READER_CONNECTIONS`（唯讀連線條數，預設 `3`、只接受 `1`～`4`；統計、報表與平板清單走唯讀連線，一支長報表只佔住其中一條，每多一條後端約多 5 MB 記憶體）、`SQLITE_TRANSACTION_MAX_WAIT_MS`（交易等寫入連線的上限，預設 `10000` 毫秒）、`SQLITE_TRANSACTION_TIMEOUT_MS`（交易本體的執行上限，預設 `15000` 毫秒）。**院內一律用預設，`.env` 不必寫、換版不必改**；compose 沒有把它們傳進容器，寫了也不生效。要調先問開發端（要改 compose）。
+- 1205 迭代 46 起後端另有三個資料庫連線的設定值：`SQLITE_READER_CONNECTIONS`（唯讀連線條數，預設 `3`、只接受 `1`～`4`；統計、報表與平板清單走唯讀連線，一支長報表只佔住其中一條，每多一條後端約多 5 MB 記憶體）、`SQLITE_TRANSACTION_MAX_WAIT_MS`（交易等寫入連線的上限，預設 `10000` 毫秒）、`SQLITE_TRANSACTION_TIMEOUT_MS`（交易本體的執行上限，預設 `15000` 毫秒）。**院內一律用預設，`.env` 不必寫、換版不必改**。迭代 48 以前的 tag，compose 沒有把它們傳進容器，寫了也不生效；迭代 48 起範本有這三格（空白＝預設），要調先問開發端。
 
 ### 1.8 AI
 
 **首波 AI 關閉**，這一段照下表填，不必多想：
 
-| 變數                         | 填什麼                                                                           |
-| ---------------------------- | -------------------------------------------------------------------------------- |
-| `LLM_PROVIDER`               | `mock`                                                                           |
-| `LLM_ENDPOINT`               | （空白）                                                                         |
-| `LLM_API_KEY`                | （空白）                                                                         |
-| `LLM_MODEL_ID`               | （空白）                                                                         |
-| `LLM_TIMEOUT_SECONDS`        | `330`（含迭代 37 的 tag 起；`v0.5.0` 的範本是 `150`，照用的是哪一個 tag 的範本） |
-| `LLM_HEALTH_TIMEOUT_SECONDS` | `5`                                                                              |
+| 變數                         | 填什麼                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| `LLM_PROVIDER`               | `mock`                                                                                           |
+| `LLM_ENDPOINT`               | （空白）                                                                                         |
+| `LLM_API_KEY`                | （空白）；AI 閘道起過的，迭代 49 起填閘道 `config.yaml` 的 `caller_token` 那一組（下面最後一條） |
+| `LLM_MODEL_ID`               | （空白）                                                                                         |
+| `LLM_TIMEOUT_SECONDS`        | `330`（含迭代 37 的 tag 起；`v0.5.0` 的範本是 `150`，照用的是哪一個 tag 的範本）                 |
+| `LLM_HEALTH_TIMEOUT_SECONDS` | `5`                                                                                              |
 
 - **絕對不要填 `lab`**。實驗室在院外，後端看到 `lab` 會直接拒絕啟動（DEP-40）——那是刻意擋的，不是壞掉。
 - 日後接上院內正式 GPU API 時才改成 `onprem`（`LLM_ENDPOINT` 填 `http://ai-gateway:8000/v1`、以 `--profile ai` 啟動閘道），做法在《[AI 閘道](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-ai-gateway-3/index.md)》Z-23。推論端點、模型與參數不寫在這裡，寫在設定目錄底下的 `ai-gateway\config.yaml`；`LLM_MODEL_ID` 接閘道時**留空**（模型只由 `config.yaml` 決定，FR-S13）；`LLM_TIMEOUT_SECONDS` 要比 `config.yaml` 的 `timeout_seconds` 大，否則後端會比閘道先放棄（迭代 37 起思考開到最高，範本是閘道 300、這裡 330）。
-- 1204 迭代 45 起後端另有四個設定值：`AI_JOB_TIME_LIMIT`（每件 AI 背景工作的總時限，預設 `10m`）、`AI_JOB_MAX_MODEL_CALLS`（每件最多送模型幾次，預設 `3`）、`AI_JOB_SWEEP_INTERVAL`（佇列巡檢間隔，預設 `30s`）、`SOP_ANSWER_TIMEOUT`（SOP 查詢單次逾時，預設 `60s`）。**院內一律用預設，`.env` 不必寫、換版不必改**；compose 沒有把它們傳進容器，寫了也不生效。接閘道後思考開到最高時，單次呼叫可能要好幾分鐘，用語重寫的第二、三次可能來不及而標失敗，要調先問開發端（要改 compose）。
+- 1204 迭代 45 起後端另有四個設定值：`AI_JOB_TIME_LIMIT`（每件 AI 背景工作的總時限，預設 `10m`）、`AI_JOB_MAX_MODEL_CALLS`（每件最多送模型幾次，預設 `3`）、`AI_JOB_SWEEP_INTERVAL`（佇列巡檢間隔，預設 `30s`）、`SOP_ANSWER_TIMEOUT`（SOP 查詢單次逾時，預設 `60s`）。**院內一律用預設，`.env` 不必寫、換版不必改**。迭代 48 以前的 tag，compose 沒有把它們傳進容器，寫了也不生效；迭代 48 起範本有這四格（空白＝預設）。接閘道後思考開到最高時，單次呼叫可能要好幾分鐘，用語重寫的第二、三次可能來不及而標失敗，要調先問開發端。
+- 1205 迭代 48 起另有 `LLM_MOCK_LATENCY_MS`（`mock` 的模擬延遲，空白＝`1200` 毫秒）：院內 AI 關著時照空白。
+- 1205 迭代 49 起 AI 閘道要驗呼叫端：`config.yaml` 的 `caller_token` 與這裡的 `LLM_API_KEY` 填同一組隨機字串，院內閘道沒填 `caller_token` 就判定設定有誤、AI 總開關開不起來；閘道另有 `max_request_bytes`、`max_tokens_limit` 兩個上限（用預設）。產生與核對的指令在《[本系統換版與退回之一](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-upgrade-next/index.md)》1.6；兩邊要一起換。
 
 ### 1.9 其他營運參數
 
 `BINDING_MAX_HOURS`、`BINDING_EXPIRY_SWEEP_SECONDS`、`SYMPTOM_TREND_WINDOW_DAYS`、`SYMPTOM_TREND_REPORT_LIMIT`、 `DEVICE_ONLINE_THRESHOLD_SECONDS`、`REALTIME_HEARTBEAT_SECONDS`：**全部維持範本的值**（`6`、`60`、`30`、`10`、`90`、`20`）。沒有護理長或需求文件的明確理由，不要改。範本裡這一段在最後面。
+
+同一段後面（1205 迭代 48 起範本有這幾格，**空白＝程式預設**，院內照空白）：登入與閒置五格 `LOGIN_MAX_FAILURES`（`5` 次）、`LOGIN_LOCKOUT_DURATION`（`5m`）、`AUTH_SOURCE_LIMIT_PER_MINUTE`（`30`）、`NURSE_SESSION_IDLE_TIMEOUT`（`30m`）、`NURSE_IDLE_LOGOUT_MINUTES`（`15` 分鐘），迭代 44 起就有、迭代 48 以前的 tag 寫了不生效；資料層三格見 1.7。
 
 ### 1.10 院方透析清單 API（1005 新增；1110 起院內不用）
 
@@ -251,6 +258,25 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 - `HOSPITAL_API_BASE_URL` 維持**空白**——與 `HD_DIALYSIS_LIST_DIR` 兩個都填，後端拒絕啟動（1.10）。
 - 讀檔頻率、檢驗資料讀檔頻率、「未更新」提示時段（迭代 32.1 起預設 8～23 時）在護理端「系統管理 → 營運參數與選項清單」調，不在 `.env`。
 - 範本的註解寫「路徑不進 repo、不寫進公開文件，現場值記在私人紀錄」。`C:\API_Fetch\IDH_interface` 是 1116 起抓取腳本的固定位置，已寫在進院冊與維運文件裡；其他院內路徑（例如舊的 D 槽路徑）照舊只記在私人 repo 的 `deploy/records/`。
+
+### 1.13 語音閘道（迭代 34、35；1205 迭代 48 補進範本）
+
+| 變數                                                                                                                | 填什麼                                                                             |
+| ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `SPEECH_GATEWAY_URL`                                                                                                | **（空白）**：沒有語音閘道，「按住說話」與床邊對話記錄開不起來（兩個開關也預設關） |
+| `SPEECH_GATEWAY_TIMEOUT_SECONDS`、`SPEECH_GATEWAY_HEALTH_TIMEOUT_SECONDS`、`SPEECH_GATEWAY_BEDSIDE_TIMEOUT_SECONDS` | 維持範本的 `45`、`5`、`420`                                                        |
+
+- 日後要用才填 `http://speech-gateway:8100` 並以 `--profile ai` 啟動閘道；只准院內位址（送過去的是可識別的原音）。辨識端點寫在設定目錄底下的 `speech-gateway\config.yaml`，做法另排，不在這一份。
+
+### 1.14 容器記憶體上限（1205 迭代 48 新增）
+
+| 變數                   | 填什麼                           | 空白時 |
+| ---------------------- | -------------------------------- | ------ |
+| `HD_API_MEM_LIMIT`     | 後端容器的記憶體上限             | `2g`   |
+| `HD_WEB_MEM_LIMIT`     | 護理端、病人端靜態服務各自的上限 | `512m` |
+| `HD_GATEWAY_MEM_LIMIT` | AI 與語音閘道各自的上限          | `1g`   |
+
+- 共用主機上彼此不拖垮：超過上限的容器會被 Docker 終止並重新啟動。實際值依主機記憶體與資訊室議定（待決定），議定前留空用預設。寫法 `512m`、`2g`；改了 `up -d` 才生效。
 
 ______________________________________________________________________
 

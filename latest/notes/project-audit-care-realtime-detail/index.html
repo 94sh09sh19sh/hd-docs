@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～六批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查六批與收尾各批修好，帳號可以停用與重設
   
 
     
@@ -3680,6 +3680,118 @@
     
   
     4.46 迭代 46：效能與可維護性（全專案稽核批次 F）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-47-iteration-47/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.47 迭代 47：平板與求助、護理端（全專案稽核 G3、G4）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-48-iteration-48/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.48 迭代 48：伺服器、容器與設定（全專案稽核 G7）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-49-iteration-49/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.49 迭代 49：AI 與指標、院方資料與資料層（全專案稽核 G5、G6）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-51-iteration-51/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.51 迭代 51：帳號停用與重設、登出清乾淨、總覽螢幕顯示用帳號（全專案稽核 G1 帳號那一半）
   
 
     
@@ -10393,6 +10505,118 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-47/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 47 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-48/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 48 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-49/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 49 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-51/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 51 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -12868,6 +13092,34 @@
     
   
     第 2 份（第 3～4 節，W-20）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/ref-upgrade-next/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    之一：下一個 tag 帶進來的變動（第 1.4～1.6 節）
   
 
     
@@ -15566,6 +15818,7 @@
 <li>影響：書面確認閘門開了、規則對真實病人執行之後才有影響；護理師看到的是「沒有提示」，無從知道是門檻設壞了。</li>
 <li>建議修法：(1) <code>validateRuleParameters</code> 加交叉檢查：<code>invalidBelowMmhg &lt; nadirLowMmhg</code>、<code>invalidBelowMmhg &lt; nadirHighMmhg</code>、<code>nadirLowMmhg &lt;= nadirHighMmhg</code>；(2) <code>evaluatePatient</code> 在 <code>evaluateRule</code> 之前對這一版再跑一次 <code>validateRuleParameters</code>，不通過就把規則代號放進 <code>skippedNoActiveVersion</code>（或新增一類「門檻不完整」）並寫一筆稽核，不要算。要動 <code>packages/shared/src/rules.ts</code>、<code>rules.service.ts</code>，護理端系統管理的表單共用同一支驗證。工作量：小。風險：已經存在的草稿若違反新檢查，<code>upgradeDefaults</code> 與合成資料模式要能看到明確的訊息。</li>
 <li>驗證方式：<code>apps/api/scripts/verify-iteration18.ts</code> 加兩段：建立 <code>invalidBelowMmhg = 100、nadirLowMmhg = 90</code> 的版本應回 400；直接在資料庫刪掉生效版本的一列參數後按「立即比對」，斷言沒有新增「未符合」紀錄且稽核有一筆略過。</li>
+<li><strong>修正（1205，迭代 47）</strong>：規則參數驗證加「不採計值要低於兩個門檻」兩條；比對前再驗一次門檻，不通過的列入跳過清單並寫稽核（定時比對同一版同一天記一次），標生效前也再驗（400）。建議修法另一條「低門檻不高於高門檻」照樣算得出來、屬臨床門檻取捨，待決定、沒做。驗收：<code>verify-iteration47-S</code>。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="care-06-題庫版本不符一律拒收伺服器手上有舊版題庫卻不拿來驗離線暫存的問卷">CARE-06 題庫版本不符一律拒收：伺服器手上有舊版題庫，卻不拿來驗離線暫存的問卷<a class="headerlink" href="#care-06-題庫版本不符一律拒收伺服器手上有舊版題庫卻不拿來驗離線暫存的問卷" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15602,6 +15855,7 @@
 <li>影響：需要內容管理權限的人改錯；後果是紀錄與提示不完整，不是求助漏接。</li>
 <li>建議修法：既有類別的 <code>groupCode</code> 不可改（要換組就停用舊的、新增一個代號），或至少把組別與預設急迫度的前後值寫進稽核並在畫面二次確認。要動 <code>content.service.ts</code>。工作量：小。</li>
 <li>驗證方式：內容管理的驗收腳本加一段：對既有臨床類別送 <code>group: NON_CLINICAL</code> 應回 409（或稽核內文含「組別：臨床 → 非臨床」）。</li>
+<li><strong>修正（1205，迭代 47）</strong>：既有類別從臨床組改到非臨床組要帶確認旗標，沒帶回 409 說明後果；稽核內文加組別與預設急迫度的前後值（有改才寫），新增時也寫；反方向不擋。剩下：護理端內容管理頁還沒加確認框，畫面上改這個方向會看到 409 的說明；要不要完全禁止改組屬護理部決定。驗收：<code>verify-iteration47-S</code>。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="care-09-在系統管理改任何一個結案選項它的小字提示就被清空">CARE-09 在系統管理改任何一個結案選項，它的小字提示就被清空<a class="headerlink" href="#care-09-在系統管理改任何一個結案選項它的小字提示就被清空" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15614,6 +15868,7 @@
 <li>影響：結案畫面的小字說明逐漸消失；資料與統計不受影響。</li>
 <li>建議修法：<code>update</code> 分支不要帶 <code>hint</code>（只在 <code>create</code> 時寫），或在 DTO 加上選填的 <code>hint</code> 並讓前端原樣帶回。要動 <code>help-resolution-options.service.ts</code>、<code>help-resolution-option.repository.ts</code>。工作量：小。</li>
 <li>驗證方式：<code>verify-iteration9</code> 加斷言：改 <code>M_POSITION</code> 的 label 之後 <code>GET /help-resolution-options</code> 的 <code>hint</code> 仍在。</li>
+<li><strong>修正（1205，迭代 47）</strong>：同 NADMIN-01 剩下：改字、停用沒帶小字時沿用原本的（明確送 null 才清）；新增選項時代號已存在就按不下去並提示改用該列的按鈕。驗收：<code>verify-iteration47-A</code>。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="care-10-沒有任何護理端在線或一直沒人接手時伺服器不偵測不升級平板照樣顯示已經通知護理站">CARE-10 沒有任何護理端在線、或一直沒人接手時，伺服器不偵測、不升級，平板照樣顯示「已經通知護理站」<a class="headerlink" href="#care-10-沒有任何護理端在線或一直沒人接手時伺服器不偵測不升級平板照樣顯示已經通知護理站" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15635,6 +15890,7 @@
 <li>信心：已確認</li>
 <li>工作量：小～中</li>
 <li>內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 <code>deploy/records/1201-project-audit/CARE.md</code>「CARE-11」</li>
+<li><strong>修正（1205，迭代 47）</strong>：護理端串流在登出、改密碼、作廢、登入階段到期時結束，另每 3 次心跳重查一次（作廢、到期、帳號不在職、失去病人監看權限）。驗收（<code>verify-iteration47-S</code>）：登出 16 毫秒內串流結束、舊權杖重連 401、別人照收；停用帳號 3 秒內結束；到期準時結束。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="care-12-倒數自動送出只試一次失敗就永久停掉不重試">CARE-12 倒數自動送出只試一次，失敗就永久停掉，不重試<a class="headerlink" href="#care-12-倒數自動送出只試一次失敗就永久停掉不重試" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15662,6 +15918,7 @@
 <li>影響：有營運參數權限的人改錯一格；後果是提示不再出現，而且畫面上看起來像「沒有符合的病人」。</li>
 <li>建議修法：在 <code>packages/shared/src/operations.ts</code> 加一張跨參數規則表（成對的鍵與關係，例如 <code>consecutive * 2 &lt;= window</code>、<code>minBaseline &lt;= baseline</code>、<code>from &lt; to</code>），<code>OperationalSettingsService.update</code> 以「改完之後的整組值」檢查，前端設定頁共用同一張表顯示原因。工作量：小。風險：現場資料庫裡已經存在的矛盾值要在啟動時列警告，不要擋啟動。</li>
 <li>驗證方式：營運參數的驗收腳本加：視窗 6 時把連續次數設 4 應回 400；<code>psychosocial-rule</code> 以 <code>[1,1,1,1,5,5]</code>、連續 4、視窗 6 斷言目前恆為未符合（修法前的行為）作為回歸案例。</li>
+<li><strong>修正（1205，迭代 47）</strong>：shared 加營運參數交叉規則四條（連續次數 ×2 不超過中位數次數、麻將與連點成畫的基準下限不超過基準、標準版起不晚於止）；改一項時以改完之後的整組值、只看牽涉這一項的規則檢查，矛盾回 400 帶說明；啟動時列警告不擋。驗收：<code>verify-iteration47-S</code>。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="care-14-還有未接手的求助時再開一次求助畫面會再建一則沒有合併沒有頻率限制">CARE-14 還有未接手的求助時再開一次求助畫面，會再建一則；沒有合併、沒有頻率限制<a class="headerlink" href="#care-14-還有未接手的求助時再開一次求助畫面會再建一則沒有合併沒有頻率限制" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15690,6 +15947,7 @@
 <li>影響：都要登入後才打得到，結果只是錯誤碼不對與多一筆 5xx 紀錄。</li>
 <li>建議修法：<code>windowDays</code> 加 <code>@IsInt() @Min(1) @Max(365)</code>；<code>patientId</code> 用 DTO 加 <code>@IsString()</code>；定義表查找改 <code>Object.hasOwn(OPERATIONAL_SETTING_BY_KEY, key)</code>（文字版同）；<code>declare</code> 先以 <code>subjectType</code> 查那一筆存在。工作量：小。</li>
 <li>驗證方式：各自的驗收腳本加一個壞輸入案例，斷言 400 或 404。</li>
+<li><strong>修正（1205，迭代 47）</strong>：症狀趨勢天數加整數與 1～365 範圍、規則產出查詢的參數給成陣列回 400、營運參數與文字營運參數的定義查找改 <code>Object.hasOwn</code>（<code>constructor</code>、<code>__proto__</code> 回 404）、宣告處理者與「我不在名單上」先查被指名的那一筆存在（不存在回 404、不建名冊身分）；接手、結案等內部指名路徑不加查詢。「存在但還沒到那一步也記得進去」屬 FR-M13 流程決定，沒擋。驗收：<code>verify-iteration47-S</code>。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="care-16-病人把同一則求助改成緊急或從非臨床改成臨床時護理端不重新示警">CARE-16 病人把同一則求助改成緊急（或從非臨床改成臨床）時，護理端不重新示警<a class="headerlink" href="#care-16-病人把同一則求助改成緊急或從非臨床改成臨床時護理端不重新示警" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15733,6 +15991,7 @@
 <li>依據：<code>valueOf</code> 每呼叫一次就是一個 <code>findUnique</code>（還帶 <code>updatedBy</code> 的關聯）。<code>GET /device/home</code> 一次請求讀 11 個營運參數、5 個功能開關，再加面板、跑馬燈、問卷、遊戲化，合計二十幾個查詢；每台平板每 60 秒一次。<code>refreshTreatmentSession</code> 每次也讀一個。全系統只有一條資料庫連線，這些小查詢與求助的寫入排同一條隊。</li>
 <li>做法：<code>OperationalSettingsService</code> 在記憶體放一份全表（後端是唯一寫入者，<code>update</code>／<code>updateText</code> 之後更新；比照 <code>NavigationService</code> 的做法），<code>valueOf</code> 改成同步查表；或至少提供 <code>valuesOf(keys[])</code> 以一個查詢取齊。</li>
 <li>工作量：小。預期效益：首頁端點的查詢數少一半以上，求助路徑少一個查詢。</li>
+<li><strong>修正（1205，迭代 47）</strong>：營運參數數值在記憶體放一份全表，改值後作廢重讀（讀到一半被作廢的不存），勞動條件也用它；平板首頁讀營運參數的查詢 9 次 → 0 次、回應改前改後相同。文字營運參數不快取（迭代 36 驗收直接改資料庫要立刻生效）。功能開關那一半不成立：早就放在記憶體。驗收：<code>verify-iteration47-S</code>。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="care-o3-get-help-requests-每一則各查一次趨勢與題庫">CARE-O3 <code>GET /help-requests</code> 每一則各查一次趨勢與題庫<a class="headerlink" href="#care-o3-get-help-requests-每一則各查一次趨勢與題庫" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15740,6 +15999,7 @@
 <li>依據：<code>withBackgroundAll</code> 對每一列平行做 <code>trendFor</code>（病人、近期問卷含作答、標籤、生效題庫含全部題目與選項，4 個查詢）、本次療程問卷、再發查詢（帶完整關聯）。10 則未結案就是約 60 個查詢，其中生效題庫每一則都重讀一次、同一位病人的趨勢也重算。接手、結案等每一個動作的回應也走這一支（單列）。</li>
 <li>做法：題庫在迴圈外讀一次傳進去；以病人為鍵去重趨勢；<code>listPriorSameCategory</code> 改成只取需要的欄位。</li>
 <li>工作量：小。預期效益：求助清單頁在求助多的時候（正是最忙的時候）回應時間按比例下降。</li>
+<li><strong>修正（1205，迭代 47）</strong>：求助清單的趨勢以病人去重、題庫與標籤只讀一次，本次療程問卷以療程去重，同類前次求助只取用得到的 6 欄。五則求助的清單回應改前改後逐字相同，生效題庫查詢 5 → 1 次。驗收：<code>verify-iteration47-S</code>。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="care-o4-規則定時比對先查比過了沒有再讀歷史單一病人失敗不要中斷整輪">CARE-O4 規則定時比對：先查「比過了沒有」再讀歷史，單一病人失敗不要中斷整輪<a class="headerlink" href="#care-o4-規則定時比對先查比過了沒有再讀歷史單一病人失敗不要中斷整輪" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15747,6 +16007,7 @@
 <li>依據：每 180 秒，對今天每一個療程與近 180 天有血紅素的每一位病人，都先 <code>loadContext</code>（6 個查詢，含 90 天內最多 30 次療程的全部生命徵象與求助）才算出 <code>subjectKey</code>、才發現已經比過。穩定狀態下每一輪都把全中心的歷史讀一遍卻不產生任何新紀錄。另外整輪只有最外層一個 try/catch，任何一位病人丟例外，排在後面的病人這一輪都不比對；例外若是資料造成的，每一輪都卡在同一位。<code>blockedNoted</code>（<code>:113</code>）每天每位真實病人加一個鍵，只在改閘門時清空。</li>
 <li>做法：先用便宜的查詢取得各規則的 <code>subjectKey</code>（療程 id、最新血紅素 id、最新適足性計算 id、最新標準版 id），<code>evaluationExists</code> 為真就跳過，全部都比過就不讀歷史；<code>sweep</code> 迴圈內逐位病人 try/catch 並記下病人與規則代號；<code>blockedNoted</code> 換日時清空。</li>
 <li>工作量：小～中。預期效益：定時比對的讀取量降到只剩有新資料的病人；一位病人的壞資料不影響其他人。</li>
+<li><strong>修正（1205，迭代 47）</strong>：一輪共用閘門、規則定義與不採計來源；每位病人先用只取識別碼的查詢算比對主體鍵並一次查齊「比過沒有」，全部比過就不讀歷史；單一病人失敗記下病人與規則、不中斷整輪；「一天只記一次」的鍵換日清空；歷史查詢排序加 id（同時間兩筆時順序固定）。第一輪 12 筆比對結果逐筆相同，第二輪讀歷史 8 → 0 次。驗收：<code>verify-iteration47-S</code>。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="care-o5-串流的每一條連線設寫入上限">CARE-O5 串流的每一條連線設寫入上限<a class="headerlink" href="#care-o5-串流的每一條連線設寫入上限" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15754,6 +16015,7 @@
 <li>依據：Nest 對每一條 SSE 連線用 <code>concatMap</code> 排隊寫出，沒有上限；對端不收（電腦睡眠、網路半開）時事件與心跳一直在記憶體裡排，直到 TCP 層發現斷線。廣播本身是同步的，一條慢連線不會拖住其他連線。與 SEC-08（轉送層不關上游連線）疊在一起時，死連線會越積越多。</li>
 <li>做法：串流管線加 <code>bufferCount</code>／自訂運算子，排隊超過 N 則就結束這一條連線（前端有 45 秒看門狗會重連並取得 <code>HELLO</code>）。</li>
 <li>工作量：小。預期效益：死連線占用的記憶體有上限。</li>
+<li><strong>修正（1205，迭代 47）</strong>：每條串流連線的回應緩衝滿了之後再排 500 則就斷線並結束串流，收到 drain 歸零。驗收（<code>verify-iteration47-S</code>）以假的回應物件驗（一直滿：第 501 則切斷；定時 drain：不切斷）；Windows 開發機的送出緩衝很大，驗不出真的 socket 塞住，院內 Linux 主機才會輪到這個上限。細節在實作規格書 4.47</li>
 </ul>
 <h2 id="版本歷程">版本歷程<a class="headerlink" href="#版本歷程" title="Permanent link">&para;</a></h2>
 <table>

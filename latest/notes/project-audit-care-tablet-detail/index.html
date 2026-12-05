@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～六批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查六批與收尾各批修好，帳號可以停用與重設
   
 
     
@@ -3680,6 +3680,118 @@
     
   
     4.46 迭代 46：效能與可維護性（全專案稽核批次 F）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-47-iteration-47/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.47 迭代 47：平板與求助、護理端（全專案稽核 G3、G4）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-48-iteration-48/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.48 迭代 48：伺服器、容器與設定（全專案稽核 G7）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-49-iteration-49/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.49 迭代 49：AI 與指標、院方資料與資料層（全專案稽核 G5、G6）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-51-iteration-51/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.51 迭代 51：帳號停用與重設、登出清乾淨、總覽螢幕顯示用帳號（全專案稽核 G1 帳號那一半）
   
 
     
@@ -10415,6 +10527,118 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-47/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 47 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-48/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 48 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-49/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 49 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-51/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 51 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -12890,6 +13114,34 @@
     
   
     第 2 份（第 3～4 節，W-20）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/ref-upgrade-next/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    之一：下一個 tag 帶進來的變動（第 1.4～1.6 節）
   
 
     
@@ -15653,6 +15905,7 @@
 <li>影響：違反 SRS 4.3 步驟 8（上一位病人的資料不得留給下一位）；乙少一次心情問卷。</li>
 <li>建議修法：輪詢時比對 <code>next.binding.id</code> 與上一次的綁定 id（記憶體或 localStorage 的 <code>hd.session.bindingId</code>），不同就先跑一次跟 WAITING 一樣的清除流程（補送、清佇列、清狀態、<code>bedsideRef.abort()</code>、<code>reportCleared</code>）再套用新綁定。把清除流程抽成一支函式兩處共用。工作量：小～中。風險：清除流程有 await，期間要擋住新綁定的寫入（見 PAT-19）。</li>
 <li>驗證方式：驗收腳本模擬「甲綁定 → 平板斷線 → 甲解除、乙綁定 → 平板恢復」，確認 IndexedDB 清空、<code>/device/session/cleared</code> 收到甲的 bindingId、乙的心情問卷會出現。</li>
+<li><strong>修正（1205，迭代 47）</strong>：輪詢看到綁定從甲直接換成乙時，先跑與「等待配對」相同的清除（補送問卷與四款遊戲、清佇列與本機狀態、回報已清除）再套用乙，清除期間畫等待畫面；清本機另清完成畫面、護理師回覆與求助識別碼，回報清除送不出去不當斷線。驗收：<code>verify-iteration47-P</code>（換人步驟）。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="pat-07-床邊錄音重送沒有上限塞滿同源-6-條連線擠掉求助請求">PAT-07 床邊錄音重送沒有上限，塞滿同源 6 條連線，擠掉求助請求<a class="headerlink" href="#pat-07-床邊錄音重送沒有上限塞滿同源-6-條連線擠掉求助請求" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15665,6 +15918,7 @@
 <li>影響：床邊錄音正好發生在剛求助完、病人最可能再按一次的時候；網路一不穩，平板求助就被自己的錄音擠掉。</li>
 <li>建議修法：同一時間最多 1～2 個錄音請求在路上；在路上的段落不重送（另用 <code>sending</code> 集合）；連續失敗時退避，並在求助請求進行中暫停錄音上傳。工作量：小。</li>
 <li>驗證方式：開發機用瀏覽器節流（高延遲＋掉封包）錄床邊對話 2 分鐘，同時按求助，確認求助請求在 8 秒內送出。</li>
+<li><strong>修正（1205，迭代 47）</strong>：床邊錄音上傳改成排程：同時只 1 段在路上、在路上的不重送、失敗退避 1～15 秒、求助請求進行中不開始新的、還沒送到的最多 120 段（丟最舊的）；結束記錄時照序號補送，送不出就停。模擬慢且一直失敗、30 段錄音：請求 465 個 → 5 個，同時最多 1 個。驗收：<code>verify-iteration47-P</code>（床邊上傳排程模擬）。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="pat-08-輪詢等在遊戲補送鏈後面伺服器斷線時在線狀態可維持數分鐘">PAT-08 輪詢等在遊戲補送鏈後面，伺服器斷線時「在線」狀態可維持數分鐘<a class="headerlink" href="#pat-08-輪詢等在遊戲補送鏈後面伺服器斷線時在線狀態可維持數分鐘" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15714,6 +15968,7 @@
 <li>影響：換版後一段時間內，部分平板的求助可能失敗，而且看不出是哪幾台。</li>
 <li>建議修法：<code>/api/device/session</code> 回應帶前端建置識別碼（或另一支輕量端點），頁面發現不同時，在首頁、沒有進行中的求助與錄音時 <code>location.reload()</code>；或監聽 <code>controllerchange</code> 後在閒置時重新載入。工作量：中。風險：重新載入前要確認佇列已寫進 IndexedDB、沒有正在錄音。</li>
 <li>驗證方式：部署演練加一步：換版後不碰平板，確認 1 分鐘內平板自己換成新版。</li>
+<li><strong>修正（1205，迭代 47）</strong>：平板每 30 秒檢查一次有沒有新版（有 Service Worker 時看換手，沒有時比主程式檔名），知道有新版後，在首頁、沒在送出、沒在錄床邊對話、病人 20 秒沒碰平板時自動重新載入，不碰平板的話一分鐘內換好。驗收：<code>verify-iteration47-P</code>（換版判斷）。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="pat-12-求助時間療程經過時間都用平板時鐘伺服器只擋未來">PAT-12 求助時間、療程經過時間都用平板時鐘，伺服器只擋未來<a class="headerlink" href="#pat-12-求助時間療程經過時間都用平板時鐘伺服器只擋未來" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15726,6 +15981,7 @@
 <li>影響：臨床紀錄的時間錯誤；排序與績效統計失真。</li>
 <li>建議修法：用輪詢回應的 <code>serverTime</code> 算出偏移量，所有送出的時間與畫面的「現在」都加上偏移；伺服器端對「早於收到時間 N 分鐘以上」的 <code>raisedAt</code> 也夾回（交接後端）。工作量：小。</li>
 <li>驗證方式：開發機把系統時間調慢 2 小時，送一則求助，確認護理端看到的時間是正確的。</li>
+<li><strong>修正（1205，迭代 47）</strong>：平板用回應帶的伺服器時間算時鐘偏移（來回超過 3 秒不採用、差不到 1 秒不換），送出的時間（求助、問卷、心情、四款遊戲每一步、送花、按住說話、床邊錄音）與跟後端時間比的「現在」（療程經過、進度條、時鐘、綁定過期）都換成伺服器時鐘，畫面內的倒數照舊用平板時鐘；後端對早於收到時間 2 分鐘以上的按下時間改用收到的時間（開啟畫面、點類別的時間平移同樣的差）並在稽核加註，晚於現在的照舊夾回。驗收：<code>verify-iteration47-P</code>（伺服器時鐘）、<code>verify-iteration47-S</code>（時鐘慢 3 小時改用收到時間、間隔不變）。2 分鐘是技術推得的界線，不是臨床門檻。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="pat-13-外殼建置來源的釘選與完整性">PAT-13 外殼建置來源的釘選與完整性<a class="headerlink" href="#pat-13-外殼建置來源的釘選與完整性" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15746,6 +16002,7 @@
 <li>影響：遊戲進度偶爾跳回，不涉及臨床資料。</li>
 <li>建議修法：比照 <code>connect-dots-sync.ts</code> 改成同步更新 <code>latest.current</code>、入列照順序串起來；或在 <code>act</code> 期間設 busy。工作量：小。</li>
 <li>驗證方式：在花園連點兩個不同動作，確認兩步都被伺服器接受。</li>
+<li><strong>修正（1205，迭代 47）</strong>：花園與麻將的下一步改同步取得序號並立刻更新畫面狀態，寫進本機在之後完成，快速連點兩步不再拿到同一個號；寫不進本機時畫面照樣往下（與連點成畫相同）。驗收：<code>verify-iteration47-P</code>（連點序號）。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="pat-15-小本子與病友小撇步開著時每-3-秒重取一次">PAT-15 小本子與病友小撇步開著時每 3 秒重取一次<a class="headerlink" href="#pat-15-小本子與病友小撇步開著時每-3-秒重取一次" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15758,6 +16015,7 @@
 <li>影響：多出的請求與後端負載；小撇步畫面每 3 秒重設選項。</li>
 <li>建議修法：相依改成 bindingId，token 從 ref 取。工作量：小。</li>
 <li>驗證方式：開著小本子 30 秒，網路面板只看到一次請求。</li>
+<li><strong>修正（1205，迭代 47）</strong>：小本子與病友小撇步的權杖改從 ref 取，重取只看憑證有沒有換，開著時不再每 3 秒重取（換人時先回首頁、頁面卸下）。驗收：<code>verify-iteration47-P</code>。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="pat-16-service-worker-版本號只看檔名public-檔案單獨改了不會更新">PAT-16 Service Worker 版本號只看檔名，public/ 檔案單獨改了不會更新<a class="headerlink" href="#pat-16-service-worker-版本號只看檔名public-檔案單獨改了不會更新" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15770,6 +16028,7 @@
 <li>影響：按住說話與床邊錄音的修正不會生效。</li>
 <li>建議修法：建置識別碼改成產物內容加上 <code>public/</code> 檔案內容的雜湊；或 worklet 也改成帶雜湊的檔名。工作量：小。</li>
 <li>驗證方式：只改 worklet 的一行重建，確認 <code>sw.js</code> 的快取名稱改變。</li>
+<li><strong>修正（1205，迭代 47）</strong>：建置識別碼改成雜湊 Service Worker 範本、每個產物與 <code>public/</code> 每個檔案的內容，只改 <code>public/</code> 一個檔也會換版。驗收：<code>verify-iteration47-P</code>（只改 <code>voice-worklet.js</code> 一行快取名稱就換）。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="pat-17-推送串流沒有心跳逾時靜默斷線後不會重連">PAT-17 推送串流沒有心跳逾時，靜默斷線後不會重連<a class="headerlink" href="#pat-17-推送串流沒有心跳逾時靜默斷線後不會重連" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15795,6 +16054,7 @@
 <li>影響：離線韌性比設計說的弱；病人困惑。</li>
 <li>建議修法：開機斷網時若 localStorage 有綁定 id 與 token，先以「離線、上一次的療程」顯示首頁與求助區（離線狀態），等連上再確認；或把註解改成實際行為。工作量：中。風險：要確保伺服器一說 WAITING 就立刻清除。</li>
 <li>驗證方式：療程中斷網後重新載入頁面，確認畫面與行為符合修正後的設計。</li>
+<li><strong>修正（1205，迭代 47）</strong>：綁定成立時存一份療程快照（不含權杖），開機後還沒問到綁定狀態就斷網時，綁定識別碼對得上、有權杖、有效期限沒過（伺服器時鐘）就用它畫首頁與求助區（離線樣子）；連上後照常確認，換人照換人步驟清。透析前問卷仍要連上取回首頁資料才自動出現（迭代 27.1 的過時旗標顧慮），註解改成實際行為。驗收：<code>verify-iteration47-P</code>（上一次療程記錄）。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="pat-19-推送觸發的輪詢與輪詢迴圈同時跑換人瞬間求助按了無聲無效">PAT-19 推送觸發的輪詢與輪詢迴圈同時跑，換人瞬間求助按了無聲無效<a class="headerlink" href="#pat-19-推送觸發的輪詢與輪詢迴圈同時跑換人瞬間求助按了無聲無效" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15807,6 +16067,7 @@
 <li>影響：視窗很短，但落在求助路徑上且是無聲的。</li>
 <li>建議修法：輪詢加單一執行鎖（進行中就只記「要再跑一次」）；<code>submitHelp</code> 在 <code>activeSession</code> 為 null 時顯示呼叫鈴提示，不要什麼都不做。工作量：小。</li>
 <li>驗證方式：驗收腳本連續送兩次 SESSION_CHANGED，確認 <code>/device/session/cleared</code> 只收到一次。</li>
+<li><strong>修正（1205，迭代 47）</strong>：前半（推送觸發的輪詢與輪詢迴圈同時跑、清除回報送兩次）迭代 46 已改成單一執行，這次重現不成立；後半做了：沒有綁定可用時按求助改顯示請按床邊呼叫鈴、送問卷顯示送不出去（以前按了沒反應）。驗收：<code>verify-iteration47-P</code>。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="pat-20-外殼安裝檔首次下載的傳輸保護">PAT-20 外殼安裝檔首次下載的傳輸保護<a class="headerlink" href="#pat-20-外殼安裝檔首次下載的傳輸保護" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15840,6 +16101,7 @@
 <li>依據：現有建置裡 <code>index-*.js</code> 656,683 位元組（未壓縮，四款遊戲與花園插畫資料都在主程式裡）、<code>NotoSansTC-subset</code> 1,684,524 位元組、116 個 SVG 共 1,143,544 位元組，全部在 Service Worker 的預先快取清單；<code>@hd/shared</code> 的 <code>zh-tw-data.ts</code> 經抽樣確認沒有被帶進來，<code>performance.ts</code>、<code>data-export.ts</code> 抽樣也沒有，<code>rules.ts</code>、<code>operations.ts</code> 有部分字串被帶進來。</li>
 <li>做法：四款遊戲改成 <code>React.lazy</code> 分包（低階平板冷啟動少解析一半以上的 JS）；字型子集檢查是否收了用不到的字。注意：分包之後 <code>static-server.ts</code> 對不存在的 <code>/assets/*</code> 要回 404 而不是 index.html（見交接線索），否則換版後舊頁面載入舊分包會拿到 HTML。</li>
 <li>工作量：中。預期效益：冷啟動時間縮短，換版時每台平板下載量下降。</li>
+<li><strong>修正（1205，迭代 47）</strong>：四款遊戲改分包延遲載入（載入失敗重新載入一次，10 秒內再失敗就在遊戲框寫「沒有網路，連上之後就能玩」並每 5 秒重試，回首頁照樣按得到），分包都在預先快取清單；Service Worker 不再把 <code>/assets</code> 底下拿到的 HTML 存進快取。主包 595.21 → 357.75 kB（gzip 121.96）。字型不做：子集收 Big5 常用字 5,401 字是刻意的（病人姓名、衛教、護理師回覆可能用到任何字），切兩檔首頁一定兩檔都載。驗收：<code>verify-iteration47-P</code>（建置：分包、主包 &lt; 400 kB）。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="pat-o3-遊戲佇列每一下都把整個-store-讀出來再過濾">PAT-O3 遊戲佇列每一下都把整個 store 讀出來再過濾<a class="headerlink" href="#pat-o3-遊戲佇列每一下都把整個-store-讀出來再過濾" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15847,6 +16109,7 @@
 <li>依據：<code>listPendingGameEvents</code> 用 <code>getAll()</code> 後在 JS 依 bindingId 與 gameCode 過濾；每點一下連點成畫就呼叫一次，每次輪詢四款各一次。長時間斷線時佇列成長到上千筆，每一下都是 O(n) 的讀取與複製；佇列也沒有上限。</li>
 <li>做法：建 <code>[bindingId, gameCode, seq]</code> 的索引，用 <code>IDBKeyRange</code> 只取需要的；佇列設上限並在超過時提示。</li>
 <li>工作量：小（要升資料庫版本 3）。預期效益：低階平板長時間離線時點擊不頓。</li>
+<li><strong>修正（1205，迭代 47）</strong>：平板本機資料庫（IndexedDB）升第 3 版：遊戲佇列補「綁定＋款式＋序號」索引，讀待送改走索引範圍；加入前先數，每位每款最多 2,000 步，滿了不存、畫面照樣往下。第 2 版的資料留著。超過上限時的病人畫面提示沒做（待介面決定，實際上到不了 2,000 步）。驗收：<code>verify-iteration47-P</code>（第 2→3 版升級、索引與上限）。細節在實作規格書 4.47</li>
 </ul>
 <h3 id="pat-o4-補送的錯誤分類集中成一處">PAT-O4 補送的錯誤分類集中成一處<a class="headerlink" href="#pat-o4-補送的錯誤分類集中成一處" title="Permanent link">&para;</a></h3>
 <ul>
