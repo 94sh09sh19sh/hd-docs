@@ -68,7 +68,7 @@
 
 **驗收現況（1204）**：`npm run gate` 型別檢查（後端含驗收腳本、兩個前端、shared）0 錯，`check:all` 與靜態驗收 62 支通過，略過 2 支（`verify:iteration37` 這台 Python 沒裝 AI 閘道相依；`verify:iteration40` 是 40-patient＋40-nurse 的組合、各自已跑）；`verify:iteration43` 一開始紅在 hint 上限（80 改 200 後腳本跟著改），重跑通過。`npm run verify:all -- --api` 49 支：第一輪 44 過、5 紅，全是這次的問題、不是舊功能退步——`verify:iteration34:api`、`3`、`5`、`6` 紅在全域過濾器第一版把例外本文的自訂欄位（`missing`、`errors`、`blockReason`）丟掉，修好並在 `verify:iteration43:api` 補一案；`verify:iteration7` 紅在臨時環境把只給臨時後端用的 `SQLITE_SYNCHRONOUS=NORMAL` 傳給了腳本（腳本在行程內模擬正式設定被 DEP 規範擋下），`temp-api.mjs` 改成不傳。重建後重跑五支全過（`5` 要與 `4` 同一輪，靠 `4` 灌的測試資料）。`verify:iteration13:api`（Docker）這次沒跑。
 
-**已知、不是這次造成的**：`verify:iteration4` 第 8 步「預填文字照病人自述原樣組出」在全新臨時環境單跑時紅、全量時過：預填文字是代號（`Q_DIZZY（SEVERE）`）而不是題目文字。題目文字來自 `content-label.service.ts` 快取 30 秒的代號對照；這次對症狀 DTO 只加型別綁定，不影響執行。屬順序相依的既有問題，另排（歸稽核批次 G）。
+**已知、不是這次造成的**：`verify:iteration4` 第 8 步「預填文字照病人自述原樣組出」在全新臨時環境單跑時紅、全量時過：預填文字是代號（`Q_DIZZY（SEVERE）`）而不是題目文字。題目文字來自 `content-label.service.ts` 快取 30 秒的代號對照；這次對症狀 DTO 只加型別綁定，不影響執行。屬順序相依的既有問題，另排（歸稽核批次 G）。**1205 迭代 50 重測不成立**：全新臨時環境單跑 3 次都過，推測迭代 46 代號對照快取改寫時順手修掉，見《[4.50](4-50-iteration-50.md)》。
 
 ---
 
