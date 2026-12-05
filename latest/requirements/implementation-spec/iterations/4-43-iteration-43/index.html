@@ -3859,6 +3859,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../4-50-iteration-50/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.50 迭代 50：測試、工具與結構（全專案稽核 G8）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../4-51-iteration-51/" class="md-nav__link">
         
   
@@ -10326,6 +10354,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../../testing/iteration-50/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 50 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../../testing/iteration-51/" class="md-nav__link">
         
   
@@ -15207,7 +15263,7 @@
 </ul>
 <p><strong>排在哪裡</strong>：沒有相依。院內看得到的只有錯誤訊息變中文、多一行存取日誌、健康檢查多兩個欄位，與 40、41、42 同一個 tag 進院即可；其餘是開發機的工具。之後每一個迭代收尾先跑 <code>npm run gate</code>（hd-docs 收尾流程已加）。</p>
 <p><strong>驗收現況（1204）</strong>：<code>npm run gate</code> 型別檢查（後端含驗收腳本、兩個前端、shared）0 錯，<code>check:all</code> 與靜態驗收 62 支通過，略過 2 支（<code>verify:iteration37</code> 這台 Python 沒裝 AI 閘道相依；<code>verify:iteration40</code> 是 40-patient＋40-nurse 的組合、各自已跑）；<code>verify:iteration43</code> 一開始紅在 hint 上限（80 改 200 後腳本跟著改），重跑通過。<code>npm run verify:all -- --api</code> 49 支：第一輪 44 過、5 紅，全是這次的問題、不是舊功能退步——<code>verify:iteration34:api</code>、<code>3</code>、<code>5</code>、<code>6</code> 紅在全域過濾器第一版把例外本文的自訂欄位（<code>missing</code>、<code>errors</code>、<code>blockReason</code>）丟掉，修好並在 <code>verify:iteration43:api</code> 補一案；<code>verify:iteration7</code> 紅在臨時環境把只給臨時後端用的 <code>SQLITE_SYNCHRONOUS=NORMAL</code> 傳給了腳本（腳本在行程內模擬正式設定被 DEP 規範擋下），<code>temp-api.mjs</code> 改成不傳。重建後重跑五支全過（<code>5</code> 要與 <code>4</code> 同一輪，靠 <code>4</code> 灌的測試資料）。<code>verify:iteration13:api</code>（Docker）這次沒跑。</p>
-<p><strong>已知、不是這次造成的</strong>：<code>verify:iteration4</code> 第 8 步「預填文字照病人自述原樣組出」在全新臨時環境單跑時紅、全量時過：預填文字是代號（<code>Q_DIZZY（SEVERE）</code>）而不是題目文字。題目文字來自 <code>content-label.service.ts</code> 快取 30 秒的代號對照；這次對症狀 DTO 只加型別綁定，不影響執行。屬順序相依的既有問題，另排（歸稽核批次 G）。</p>
+<p><strong>已知、不是這次造成的</strong>：<code>verify:iteration4</code> 第 8 步「預填文字照病人自述原樣組出」在全新臨時環境單跑時紅、全量時過：預填文字是代號（<code>Q_DIZZY（SEVERE）</code>）而不是題目文字。題目文字來自 <code>content-label.service.ts</code> 快取 30 秒的代號對照；這次對症狀 DTO 只加型別綁定，不影響執行。屬順序相依的既有問題，另排（歸稽核批次 G）。<strong>1205 迭代 50 重測不成立</strong>：全新臨時環境單跑 3 次都過，推測迭代 46 代號對照快取改寫時順手修掉，見《<a href="../4-50-iteration-50/">4.50</a>》。</p>
 <hr />
 <p><a href="../../">← 回實作規格書</a>　<a href="../../../../">← 回進度首頁</a></p>
 
