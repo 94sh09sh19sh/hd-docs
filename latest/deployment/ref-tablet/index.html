@@ -3805,6 +3805,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-52-iteration-52/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.52 迭代 52：護理端改加密傳輸、伺服器憑證到期警示、外殼來源核對（全專案稽核 G1 傳輸加密那一半）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -10244,6 +10272,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-52/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 52 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -12750,7 +12806,7 @@
   <span class="md-ellipsis">
     
   
-    之一：下一個 tag 帶進來的變動（第 1.4～1.6 節）
+    之一：下一個 tag 帶進來的變動（第 1.4～1.7 節）
   
 
     
@@ -15576,7 +15632,7 @@
 </code></pre></div>
 <p>看到 <code>couldn't find env file</code>，十次有九次是忘了這三行。</p>
 <h3 id="05-先接受的一件事">0.5 先接受的一件事<a class="headerlink" href="#05-先接受的一件事" title="Permanent link">&para;</a></h3>
-<p><strong>平板第一次下載 APK 走的是 HTTP。</strong> 那時平板還不信任院內 CA，下載頁若只有 HTTPS，平板的瀏覽器會先跳一個「連線不是私人連線」給拿平板的人看。因此病人端的埠同時接 HTTP 與 HTTPS，<strong>HTTP 只留下載頁</strong>，其餘一律轉到 HTTPS。下載頁上列出 APK 與簽章憑證的 SHA-256，要核對可以對照 Y-05 的輸出；Android 本身也會擋下簽章不同的覆蓋安裝。</p>
+<p><strong>平板第一次下載 APK 走的是 HTTP。</strong> 那時平板還不信任院內 CA，下載頁若只有 HTTPS，平板的瀏覽器會先跳一個「連線不是私人連線」給拿平板的人看。因此病人端的埠同時接 HTTP 與 HTTPS，<strong>HTTP 只留下載頁</strong>，其餘一律轉到 HTTPS。下載頁上列出 APK 與簽章憑證的 SHA-256，要核對可以對照 Y-05 的輸出；Android 本身也會擋下簽章不同的覆蓋安裝。下載頁沒加密，頁面上的值可能跟 APK 一起被換掉：下一個 tag 起（迭代 52）以護理端「新增裝置」（HTTPS）的核對值為準，做法在 Y-11。護理端也從那一版起改走 HTTPS、用同一張伺服器憑證，護理站電腦要信任院內 CA（《<a href="../ref-upgrade-next/">本系統換版與退回之一</a>》1.7）。</p>
 <h3 id="06-開發機實測結果0927">0.6 開發機實測結果（0927）<a class="headerlink" href="#06-開發機實測結果0927" title="Permanent link">&para;</a></h3>
 <p>見《<a href="../../notes/deployment-drills/">部署演練紀錄</a>》第 9 節。</p>
 <hr />
@@ -15688,7 +15744,7 @@
 <h3 id="y-04-建置-shell-builder-的映像檔">Y-04 建置 <code>shell-builder</code> 的映像檔<a class="headerlink" href="#y-04-建置-shell-builder-的映像檔" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="nv">$cfg</span> <span class="p">-</span><span class="n">-profile</span> <span class="n">shell</span> <span class="n">build</span> <span class="n">shell-builder</span>
 </code></pre></div>
-<p>第一次要下載 Android SDK、Gradle 與外殼的全部建置相依（約 1.5 GB）。<strong>這一步可以連外、而且必須連外</strong>；它不掛任何資料卷（DEP-14）。建置時會核對：外殼 clone 裡有沒有釘住的 tag、tag 裡的版本與契約版本對不對、外殼原始碼裡有沒有指向院外的網址。</p>
+<p>第一次要下載 Android SDK、Gradle 與外殼的全部建置相依（約 1.5 GB）。<strong>這一步可以連外、而且必須連外</strong>；它不掛任何資料卷（DEP-14）。建置時會核對：外殼 clone 裡有沒有釘住的 tag、tag 裡的版本與契約版本對不對、外殼原始碼裡有沒有指向院外的網址；下一個 tag 起（迭代 52）另核對 tag 指到的 commit 等於 <code>shell.pin</code> 的 <code>SHELL_COMMIT</code>（tag 被移動過就不建）。</p>
 <p><strong>怎麼知道成功了</strong>：輸出最後幾行有「✓ 外殼 v0.x.x（…，契約第 1 版）已準備好，相依已下載」（<code>v0.x.x</code> 是 <code>shell.pin</code> 釘的那一版，1001 起是 <code>v0.3.0</code>）。</p>
 <table>
 <thead>
@@ -15713,6 +15769,10 @@
 <tr>
 <td><code>外殼原始碼裡有指向院外的網址</code></td>
 <td>同上。這是刻意擋的（FR-S07）</td>
+</tr>
+<tr>
+<td>提到 <code>SHELL_COMMIT</code> 與 tag 指到的 commit 不同（下一個 tag 起）</td>
+<td>外殼 repo 的 tag 被移動過，或 <code>shell.pin</code> 寫錯。<strong>開發端的問題</strong>，不在現場修、不要改 <code>shell.pin</code></td>
 </tr>
 <tr>
 <td>下載 <code>dl.google.com</code>、<code>services.gradle.org</code>、<code>maven.google.com</code> 逾時</td>
@@ -15797,7 +15857,7 @@
 </tbody>
 </table>
 <blockquote>
-<p><strong>伺服器憑證換過之後也要做這一步</strong>：<code>shell-builder</code> 發現主機位址變了、或憑證 30 天內到期時會重新簽一張， <code>patient-web</code> 要重新啟動才讀得到。CA 沒變，平板不受影響。</p>
+<p><strong>伺服器憑證換過之後也要做這一步</strong>：<code>shell-builder</code> 發現主機位址變了、或憑證 30 天內到期時會重新簽一張， <code>patient-web</code> 要重新啟動才讀得到。CA 沒變，平板不受影響。下一個 tag 起（迭代 52）不必：<code>patient-web</code>、<code>nurse-web</code> 每小時看一次憑證檔、換了就自己換上，要立刻生效才 <code>restart patient-web nurse-web</code>；第一次部署時憑證還沒有、先以 HTTP 提供的，憑證出現後一小時內自己改走 HTTPS。</p>
 </blockquote>
 <hr />
 <h3 id="y-08-平板連得進來">Y-08 平板連得進來<a class="headerlink" href="#y-08-平板連得進來" title="Permanent link">&para;</a></h3>

@@ -69,7 +69,13 @@ DEVICE_ONLINE_THRESHOLD_SECONDS=90
 REALTIME_HEARTBEAT_SECONDS=20
 ```
 
-迭代 48 起的範本還多了幾格選填（`HD_GIT_COMMIT`、語音閘道、容器記憶體上限、登入與閒置、資料層、AI 上限），從零部署時照範本留空就好（1.1、1.7～1.9、1.13、1.14）。
+迭代 48 起的範本還多了幾格選填（`HD_GIT_COMMIT`、語音閘道、容器記憶體上限、登入與閒置、資料層、AI 上限），從零部署時照範本留空就好（1.1、1.7～1.9、1.13、1.14）。迭代 52 起的範本沒有 `HD_PUBLIC_API_URL`、`CORS_ORIGINS=` 留空、多一格選填 `HD_TLS_EXTRA_NAMES=`（1.4 最後一段）：位址那一段變成
+
+```
+CORS_ORIGINS=
+MDM_KIOSK_BASE_URL=https://<主機>:18081
+HD_TLS_EXTRA_NAMES=
+```
 
 **啟用讀檔之後**只改這兩行（院內主機 1116 起就是這樣），其他不動：
 
@@ -103,7 +109,7 @@ Select-String -Path $cfg -Pattern '^[^#].*(<|>|hd-server|localhost)'
 - `HD_IMAGE_TAG` 與 `git describe --tags` 相同
 - 三個埠是資訊室**登記過**的，而且與位址裡的埠對得上
 - 三個位址的主機部分**一字不差**，就是 V-08 定的那一個
-- `HD_PUBLIC_API_URL`、`CORS_ORIGINS` 是 `http://`
+- `HD_PUBLIC_API_URL`、`CORS_ORIGINS` 是 `http://`（`v0.5.0`）；迭代 52 起的 tag：`CORS_ORIGINS` 空白，`HD_TLS_EXTRA_NAMES` 空白或只列護理站另外用的名稱
 - `MDM_KIOSK_BASE_URL` 是 **`https://`**
 - `HD_SHELL_SIGNING=hospital`
 - `JWT_SECRET` 是這次新產生的
@@ -137,7 +143,8 @@ ______________________________________________________________________
 | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `CORS_ORIGINS`、`JWT_*`、`SUPER_ADMIN_*`、`BACKUP_DAILY_AT`、`DB_DISK_MIN_FREE_MB`、`KIOSK_SHELL_MIN_VERSION`、`LLM_*`、其他營運參數 | `docker compose --env-file $cfg up -d`（compose 會自己重建設定有變的容器）                                                                                                                                                                                                                                                                                            |
 | 三個埠                                                                                                                               | 先向資訊室登記 → `up -d`；位址裡的埠也要一起改                                                                                                                                                                                                                                                                                                                        |
-| `HD_PUBLIC_API_URL`                                                                                                                  | `docker compose --env-file $cfg build` 再 `up -d`——**它寫在網頁檔案裡，不重建沒用**。做完用 V-17 第二段確認                                                                                                                                                                                                                                                           |
+| `HD_PUBLIC_API_URL`                                                                                                                  | `docker compose --env-file $cfg build` 再 `up -d`——**它寫在網頁檔案裡，不重建沒用**。做完用 V-17 第二段確認。迭代 52 起的 tag 不讀它，改了沒有作用                                                                                                                                                                                                                    |
+| `HD_TLS_EXTRA_NAMES`（選填，迭代 52 起）                                                                                             | 重跑 `shell-builder`（Y-05）重簽伺服器憑證；兩個網頁服務一小時內自己換上，要立刻生效 `restart patient-web nurse-web`。院內 CA 不變，平板不受影響                                                                                                                                                                                                                      |
 | `MDM_KIOSK_BASE_URL`                                                                                                                 | **原則上不改。** 非改不可時：`up -d api` → 重跑 `shell-builder`（它會重簽伺服器憑證，V-22）→ 重新備份金鑰（V-23）→ `restart patient-web`（V-24）→ **每一台平板清除資料、重新佈建**。三個位址的主機一起從名稱換成 IP 的完整步驟在《[護理站登不進去與主機位址之一：換主機位址](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-login-switch-ip/index.md)》 |
 | `HD_IMAGE_TAG`                                                                                                                       | 只在更新、回退時改，照《[本系統換版與退回](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-upgrade/index.md)》W-19、W-20，不要單獨改                                                                                                                                                                                                                     |
 | `HD_SHELL_SIGNING`                                                                                                                   | **不准改**                                                                                                                                                                                                                                                                                                                                                            |
@@ -158,6 +165,8 @@ ______________________________________________________________________
 > **1111 起（迭代 32）**：換到 `v0.5.0` 以後的 tag，照範本補讀檔的四行（1.12），**都先留空、`COMPOSE_FILE` 維持註解；只貼這四行，不要整段複製範本**（0.1 節那一行斷掉的註解）。貼在 `# --- 院方透析清單 API` 那一段的上面；找不到那一段（`.env` 是更早的範本建的，1116 現場遇到），就貼在 `# --- 其他營運參數` 那一行的上面，`HOSPITAL_API_BASE_URL`、`HD_SIMULATION_DEPLOYMENT` 也不用補（1.10）。院內主機 1116 已補過並啟用讀檔。
 >
 > **1205 起（迭代 48）**：換到含迭代 48 的 tag **不必補行**：新的格（`HD_GIT_COMMIT`、語音閘道、記憶體上限、登入與閒置、資料層、AI 上限）都是空白＝程式預設，沒寫等於空白。要確認的只有 `JWT_SECRET` 至少 32 位元組（1.6；只印長度的指令在《[本系統換版與退回之一](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-upgrade-next/index.md)》1.5），換版時 `HD_GIT_COMMIT` 建議補一行（W-19 ②）。
+>
+> **1205 起（迭代 52）**：換到含迭代 52 的 tag，`CORS_ORIGINS=` 清空（原本的值留一行註解，退回 `v0.5.0` 時換回）、`HD_PUBLIC_API_URL` 那一行留著不動（新版不讀）；護理站與平板用同一個 `<主機>` 就不必加 `HD_TLS_EXTRA_NAMES`。之後下表「三個位址」只剩 `MDM_KIOSK_BASE_URL` 要核對。做法在《[本系統換版與退回之一](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-upgrade-next/index.md)》1.7。
 
 迭代 32 要補的四行：
 

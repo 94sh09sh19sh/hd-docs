@@ -3805,6 +3805,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-52-iteration-52/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.52 迭代 52：護理端改加密傳輸、伺服器憑證到期警示、外殼來源核對（全專案稽核 G1 傳輸加密那一半）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -10244,6 +10272,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-52/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 52 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -12750,7 +12806,7 @@
   <span class="md-ellipsis">
     
   
-    之一：下一個 tag 帶進來的變動（第 1.4～1.6 節）
+    之一：下一個 tag 帶進來的變動（第 1.4～1.7 節）
   
 
     
@@ -15130,7 +15186,11 @@ SYMPTOM_TREND_REPORT_LIMIT=10
 DEVICE_ONLINE_THRESHOLD_SECONDS=90
 REALTIME_HEARTBEAT_SECONDS=20
 </code></pre></div>
-<p>迭代 48 起的範本還多了幾格選填（<code>HD_GIT_COMMIT</code>、語音閘道、容器記憶體上限、登入與閒置、資料層、AI 上限），從零部署時照範本留空就好（1.1、1.7～1.9、1.13、1.14）。</p>
+<p>迭代 48 起的範本還多了幾格選填（<code>HD_GIT_COMMIT</code>、語音閘道、容器記憶體上限、登入與閒置、資料層、AI 上限），從零部署時照範本留空就好（1.1、1.7～1.9、1.13、1.14）。迭代 52 起的範本沒有 <code>HD_PUBLIC_API_URL</code>、<code>CORS_ORIGINS=</code> 留空、多一格選填 <code>HD_TLS_EXTRA_NAMES=</code>（1.4 最後一段）：位址那一段變成</p>
+<div class="highlight"><pre><span></span><code>CORS_ORIGINS=
+MDM_KIOSK_BASE_URL=https://&lt;主機&gt;:18081
+HD_TLS_EXTRA_NAMES=
+</code></pre></div>
 <p><strong>啟用讀檔之後</strong>只改這兩行（院內主機 1116 起就是這樣），其他不動：</p>
 <div class="highlight"><pre><span></span><code>HD_DIALYSIS_LIST_DIR=C:\API_Fetch\IDH_interface
 COMPOSE_FILE=docker-compose.yml;docker-compose.dialysis-files.yml
@@ -15150,7 +15210,7 @@ COMPOSE_FILE=docker-compose.yml;docker-compose.dialysis-files.yml
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>HD_IMAGE_TAG</code> 與 <code>git describe --tags</code> 相同</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 三個埠是資訊室<strong>登記過</strong>的，而且與位址裡的埠對得上</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 三個位址的主機部分<strong>一字不差</strong>，就是 V-08 定的那一個</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>HD_PUBLIC_API_URL</code>、<code>CORS_ORIGINS</code> 是 <code>http://</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>HD_PUBLIC_API_URL</code>、<code>CORS_ORIGINS</code> 是 <code>http://</code>（<code>v0.5.0</code>）；迭代 52 起的 tag：<code>CORS_ORIGINS</code> 空白，<code>HD_TLS_EXTRA_NAMES</code> 空白或只列護理站另外用的名稱</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>MDM_KIOSK_BASE_URL</code> 是 <strong><code>https://</code></strong></li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>HD_SHELL_SIGNING=hospital</code></li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>JWT_SECRET</code> 是這次新產生的</li>
@@ -15193,7 +15253,11 @@ COMPOSE_FILE=docker-compose.yml;docker-compose.dialysis-files.yml
 </tr>
 <tr>
 <td><code>HD_PUBLIC_API_URL</code></td>
-<td><code>docker compose --env-file $cfg build</code> 再 <code>up -d</code>——<strong>它寫在網頁檔案裡，不重建沒用</strong>。做完用 V-17 第二段確認</td>
+<td><code>docker compose --env-file $cfg build</code> 再 <code>up -d</code>——<strong>它寫在網頁檔案裡，不重建沒用</strong>。做完用 V-17 第二段確認。迭代 52 起的 tag 不讀它，改了沒有作用</td>
+</tr>
+<tr>
+<td><code>HD_TLS_EXTRA_NAMES</code>（選填，迭代 52 起）</td>
+<td>重跑 <code>shell-builder</code>（Y-05）重簽伺服器憑證；兩個網頁服務一小時內自己換上，要立刻生效 <code>restart patient-web nurse-web</code>。院內 CA 不變，平板不受影響</td>
 </tr>
 <tr>
 <td><code>MDM_KIOSK_BASE_URL</code></td>
@@ -15236,6 +15300,7 @@ COMPOSE_FILE=docker-compose.yml;docker-compose.dialysis-files.yml
 <p><strong>1027 起（迭代 28）</strong>：1001 那一份原本沒有 <code>HD_EXPORT_DIR</code>。換到迭代 28 以後的 tag，第一行 <code>config --quiet</code> 會停在「請設定 HD_EXPORT_DIR」——照 1.2 節在 <code>HD_CONFIG_DIR</code> 下面補一行 <code>HD_EXPORT_DIR=C:\hd\hd-tablet-care\export</code> 再往下。</p>
 <p><strong>1111 起（迭代 32）</strong>：換到 <code>v0.5.0</code> 以後的 tag，照範本補讀檔的四行（1.12），<strong>都先留空、<code>COMPOSE_FILE</code> 維持註解；只貼這四行，不要整段複製範本</strong>（0.1 節那一行斷掉的註解）。貼在 <code># --- 院方透析清單 API</code> 那一段的上面；找不到那一段（<code>.env</code> 是更早的範本建的，1116 現場遇到），就貼在 <code># --- 其他營運參數</code> 那一行的上面，<code>HOSPITAL_API_BASE_URL</code>、<code>HD_SIMULATION_DEPLOYMENT</code> 也不用補（1.10）。院內主機 1116 已補過並啟用讀檔。</p>
 <p><strong>1205 起（迭代 48）</strong>：換到含迭代 48 的 tag <strong>不必補行</strong>：新的格（<code>HD_GIT_COMMIT</code>、語音閘道、記憶體上限、登入與閒置、資料層、AI 上限）都是空白＝程式預設，沒寫等於空白。要確認的只有 <code>JWT_SECRET</code> 至少 32 位元組（1.6；只印長度的指令在《<a href="../ref-upgrade-next/">本系統換版與退回之一</a>》1.5），換版時 <code>HD_GIT_COMMIT</code> 建議補一行（W-19 ②）。</p>
+<p><strong>1205 起（迭代 52）</strong>：換到含迭代 52 的 tag，<code>CORS_ORIGINS=</code> 清空（原本的值留一行註解，退回 <code>v0.5.0</code> 時換回）、<code>HD_PUBLIC_API_URL</code> 那一行留著不動（新版不讀）；護理站與平板用同一個 <code>&lt;主機&gt;</code> 就不必加 <code>HD_TLS_EXTRA_NAMES</code>。之後下表「三個位址」只剩 <code>MDM_KIOSK_BASE_URL</code> 要核對。做法在《<a href="../ref-upgrade-next/">本系統換版與退回之一</a>》1.7。</p>
 </blockquote>
 <p>迭代 32 要補的四行：</p>
 <div class="highlight"><pre><span></span><code>HD_DIALYSIS_LIST_DIR=

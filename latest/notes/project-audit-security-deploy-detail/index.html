@@ -3805,6 +3805,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-52-iteration-52/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.52 迭代 52：護理端改加密傳輸、伺服器憑證到期警示、外殼來源核對（全專案稽核 G1 傳輸加密那一半）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -10584,6 +10612,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-52/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 52 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -13086,7 +13142,7 @@
   <span class="md-ellipsis">
     
   
-    之一：下一個 tag 帶進來的變動（第 1.4～1.6 節）
+    之一：下一個 tag 帶進來的變動（第 1.4～1.7 節）
   
 
     
@@ -15678,6 +15734,7 @@
 <li>工作量：中</li>
 <li>查證（1201）：成立；與 SEC-01 同一件事；現況是實作規格書 4.10 的既有決定，要改先改需求</li>
 <li>內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 <code>deploy/records/1201-project-audit/DEPLOY.md</code>「DEPLOY-01」</li>
+<li><strong>修正（1205，迭代 52）</strong>：同 SEC-01，已修。驗收：<code>verify:iteration52</code>、<code>check:container</code> 新一項。細節在實作規格書 4.52，修法細節在私人紀錄</li>
 </ul>
 <h3 id="deploy-02-prisma-外套在正式環境不擋破壞性指令reset-會自動跑-seed">DEPLOY-02 Prisma 外套在正式環境不擋破壞性指令，reset 會自動跑 seed<a class="headerlink" href="#deploy-02-prisma-外套在正式環境不擋破壞性指令reset-會自動跑-seed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15779,6 +15836,7 @@
 <li>影響：全部平板同時失效；時間很遠但必然發生。</li>
 <li>建議修法：patient-web 啟動時把憑證的 <code>validTo</code> 寫到 <code>/keys/public/shell.json</code> 旁或交給 api，護理端系統狀態在到期前 60 天亮黃、30 天亮紅；static-server 定期（例如每小時）檢查憑證檔 mtime，變了就 <code>setSecureContext</code> 重新載入，不必手動重新啟動。工作量：小。風險：api 沒有掛 hd-keys，要經 patient-web 回報或讓 api 以唯讀掛 <code>tls/</code>（check-container 的金鑰規則要一起改）。</li>
 <li>驗證方式：開發機以 <code>-days 31</code> 簽一張測試憑證，確認護理端出現提醒、替換後不重新啟動即生效。</li>
+<li><strong>修正（1205，迭代 52）</strong>：已修：兩個網頁服務啟動時印到期日、每小時看憑證檔換了就換上；後端讀兩個服務正在送的憑證，護理端「資料庫與備份」到期前 60 天黃、30 天紅，並每天記日誌警告。驗收：<code>verify:iteration52:api</code>。細節在實作規格書 4.52，修法細節在私人紀錄</li>
 </ul>
 <h3 id="deploy-11-checkegress-覆蓋比宣稱的小">DEPLOY-11 <code>check:egress</code> 覆蓋比宣稱的小<a class="headerlink" href="#deploy-11-checkegress-覆蓋比宣稱的小" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15813,6 +15871,7 @@
 <li>信心：已確認</li>
 <li>工作量：小</li>
 <li>內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 <code>deploy/records/1201-project-audit/DEPLOY.md</code>「DEPLOY-13」</li>
+<li><strong>修正（1205，迭代 52）</strong>：已修：外殼釘選加 commit，tag 被移動或只寫短碼就不建；安裝檔下載那一半同 SEC-15。沒做：外殼 repo 的 Gradle 相依驗證（待決定，要外殼發新版）。驗收：<code>verify:iteration52</code>（暫存 git repo 實跑）。細節在實作規格書 4.52，修法細節在私人紀錄</li>
 </ul>
 <h3 id="deploy-14-設定範本與實際讀取的變數對不上jwt_secret-不檢查強度">DEPLOY-14 設定範本與實際讀取的變數對不上；JWT_SECRET 不檢查強度<a class="headerlink" href="#deploy-14-設定範本與實際讀取的變數對不上jwt_secret-不檢查強度" title="Permanent link">&para;</a></h3>
 <ul>

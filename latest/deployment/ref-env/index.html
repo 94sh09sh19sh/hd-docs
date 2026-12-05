@@ -3805,6 +3805,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-52-iteration-52/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.52 迭代 52：護理端改加密傳輸、伺服器憑證到期警示、外殼來源核對（全專案稽核 G1 傳輸加密那一半）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -10244,6 +10272,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-52/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 52 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -12750,7 +12806,7 @@
   <span class="md-ellipsis">
     
   
-    之一：下一個 tag 帶進來的變動（第 1.4～1.6 節）
+    之一：下一個 tag 帶進來的變動（第 1.4～1.7 節）
   
 
     
@@ -15671,6 +15727,7 @@
 <ul>
 <li>三個都必填、沒有預設值。<strong>填之前照 V-07 確認沒人在用</strong>。</li>
 <li><strong>填錯</strong>：與別的專案撞到 → <code>address already in use</code>；更糟的是現在沒撞、某次重新開機兩邊啟動順序對調才撞。所以一定要<strong>登記</strong>，不是「看起來沒人用」就好。</li>
+<li>下一個 tag 起（1205 迭代 52）<code>HD_API_PORT</code> 只綁主機本機 <code>127.0.0.1</code>：院內其他電腦連不到明文的後端，護理端、病人端都經自己的埠轉送；健康檢查改在主機上打 <code>http://127.0.0.1:&lt;後端埠&gt;/api/health</code>。主機上仍占這個埠，登記照舊。</li>
 </ul>
 <h3 id="14-位址">1.4 位址<a class="headerlink" href="#14-位址" title="Permanent link">&para;</a></h3>
 <p>這三項最容易填錯，填錯的症狀都是「頁面開得了，但登不進去或資料打不回來」——1001 就是卡在這裡（《<a href="../record-2-1001/">第二次進院紀錄</a>》M-01）。</p>
@@ -15705,7 +15762,39 @@
 <li><code>HD_PUBLIC_API_URL</code> <strong>會在建置時寫進護理端的網頁檔案裡</strong>。事後改它，要重新 <code>build</code> 再 <code>up -d</code>，只重新啟動沒有用。寫進去的是什麼，可以用 V-17 第二段那條 <code>grep</code> 直接看。迭代 12 起病人端經病人端自己的埠轉送呼叫後端，不用這個值。</li>
 <li><code>CORS_ORIGINS</code> 的主機與埠要與護理站瀏覽器網址列上看到的<strong>一字不差</strong>（名稱與 IP、有沒有尾碼，都算不同的來源）。所以護理站<strong>一律用 <code>http://&lt;主機&gt;:18080</code> 開</strong>，不要用 <code>localhost</code> 或另一種寫法。病人端與後端同一個來源，<strong>不必列</strong>。</li>
 <li>真的需要在主機上用 <code>localhost</code> 開，才用逗號多列一個：<code>http://&lt;主機&gt;:18080,http://localhost:18080</code>。</li>
-<li>護理站走 <code>http://</code>，所以 1205 迭代 46 起護理端的離線殼層（Service Worker <code>sw.js</code>：後端或網頁伺服器暫時連不上時，重新整理仍開得出畫面並每 5 秒自動重試）<strong>在院內不會生效</strong>：瀏覽器只在 HTTPS 或 <code>localhost</code> 提供 Service Worker。其他功能照常，<code>.env</code> 不必改。要不要讓它生效（護理端比照病人端改 HTTPS、總覽螢幕那台 Chrome 加啟動參數、或總覽螢幕改用帶自動重試的啟動方式）<strong>待決定</strong>，見實作規格書《<a href="../../requirements/implementation-spec/iterations/4-46-iteration-46/">4.46</a>》。</li>
+<li><code>v0.5.0</code> 的護理站走 <code>http://</code>，所以 1205 迭代 46 起護理端的離線殼層（Service Worker <code>sw.js</code>：後端或網頁伺服器暫時連不上時，重新整理仍開得出畫面並每 5 秒自動重試）<strong>在 <code>v0.5.0</code> 的院內不會生效</strong>：瀏覽器只在 HTTPS 或 <code>localhost</code> 提供 Service Worker。1205 使用者決定護理端比照病人端改 HTTPS（迭代 52），下一個 tag 起生效（下面那一段）。</li>
+</ul>
+<p><strong>下一個 tag 起（1205 迭代 52，實作規格書《<a href="../../requirements/implementation-spec/iterations/4-52-iteration-52/">4.52</a>》）</strong>：護理端與平板用同一張伺服器憑證走 HTTPS，<code>/api/</code> 由護理端的服務轉送給後端（同源）。</p>
+<table>
+<thead>
+<tr>
+<th>變數</th>
+<th>填什麼</th>
+<th>範例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HD_PUBLIC_API_URL</code></td>
+<td><strong>不再使用</strong>：護理端不再把後端位址寫進網頁，主機位址換了也不必為它重建。院內那一行留著無妨（退回 <code>v0.5.0</code> 時舊的 compose 還要它）；從零部署的新範本沒有這一行</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>CORS_ORIGINS</code></td>
+<td><strong>留空</strong>＝不接受任何跨來源；護理端與病人端都和後端同一個來源，不必列</td>
+<td>（空白）</td>
+</tr>
+<tr>
+<td><code>HD_TLS_EXTRA_NAMES</code></td>
+<td>選填：護理站連主機用的名稱或 IP 與 <code>MDM_KIOSK_BASE_URL</code> 的不同時才填，逗號分隔；<code>shell-builder</code> 一併簽進伺服器憑證</td>
+<td>（空白；院內護理站與平板都用 <code>&lt;主機&gt;</code>）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>護理站一律開 <code>https://&lt;主機&gt;:18080</code>（<code>http://</code> 會自己轉過去）。<strong>每一台護理站電腦要先信任院內 CA</strong>，沒做的那台看到「你的連線不是私人連線」；匯入的做法在《<a href="../ref-upgrade-next/">本系統換版與退回之一</a>》1.7</li>
+<li><code>HD_TLS_EXTRA_NAMES</code> 改了要重跑 <code>shell-builder</code>（Y-05）；院內 CA 不變，平板不受影響。名稱不合格（不是主機名稱或 IPv4）<code>shell-builder</code> 會停下來</li>
+<li>護理端的離線殼層、防休眠、剪貼簿從這一版起在院內生效（瀏覽器只在安全來源提供）</li>
 <li><code>MDM_KIOSK_BASE_URL</code>：</li>
 <li>開頭<strong>一定是 <code>https://</code></strong>。寫成 <code>http://</code>，<code>shell-builder</code> 會拒絕、平板的外殼也會拒收 QR code。</li>
 <li><strong>不能是 <code>localhost</code></strong>：平板上的 <code>localhost</code> 是平板自己。</li>

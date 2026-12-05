@@ -1,15 +1,15 @@
-# 本系統換版與退回之一：下一個 tag 帶進來的變動（第 1.4～1.6 節）
+# 本系統換版與退回之一：下一個 tag 帶進來的變動（第 1.4～1.7 節）
 
 上層文件：《[本系統換版與退回](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-upgrade/index.md)》
 
 > - 狀態：**現行**（常備參考）。`v0.5.0` 之後各迭代帶進來、院內換版時要知道或要多做的事；換版本身的步驟照舊在上層 W-19
-> - 1205 由上層第 1.4 節搬來（上層到了約 300 行的上限），同日補第 1.5 節（迭代 47、48）與第 1.6 節（迭代 49、51）
+> - 1205 由上層第 1.4 節搬來（上層到了約 300 行的上限），同日補第 1.5 節（迭代 47、48）、第 1.6 節（迭代 49、51）與第 1.7 節（迭代 52）
 > - 編號：沒有新步驟編號；要做的事掛在上層 W-19 的 ①～⑥
 
 ## 摘要
 
 - 迭代 45 的三個遷移在既有表建唯一索引前先清重複，遷移自己處理；想先知道院內有幾組，照 1.4 的三句 SQL 查備份的複本
-- 迭代 46 的兩個遷移只加索引與兩欄；護理端多的 `sw.js` 在院內 `http://` 下不生效
+- 迭代 46 的兩個遷移只加索引與兩欄；護理端多的 `sw.js` 迭代 52 改 HTTPS 之後才生效
 - 迭代 47、48 沒有遷移；**全部映像要重建**（Node 20 → 24、基底映像釘摘要、閘道的 Python 相依帶雜湊），建置要連得到 Docker Hub、Debian、npm、PyPI
 - 換版前確認 `JWT_SECRET` 至少 32 位元組，太短新版 `api` 起不來
 - `.env` 新的格全部選填、空白＝程式預設，換版不必補；`HD_GIT_COMMIT` 建議填
@@ -17,6 +17,7 @@
 - 迭代 49、51 有三個遷移，其中一個**重建 5 張表**：④ 之前多做一次備份並證明還原得回來（1.6）
 - AI 閘道起過的：`config.yaml` 的 `caller_token` 與 `.env` 的 `LLM_API_KEY` 填同一組，院內沒填閘道判定設定有誤（1.6）
 - 帳號停用、恢復與重設密碼由護理長、護理站管理者、最高權限帳號按；臨時密碼只顯示一次、當面交；總覽螢幕可改用顯示用帳號（1.6）
+- 迭代 52：護理端改開 `https://<IP>:18080`，**護理站每台電腦先匯入院內 CA**；`.env` 清空 `CORS_ORIGINS`；健康檢查改打 `127.0.0.1`，院內其他電腦連不到後端的埠；shell-builder 要重建；之後換伺服器憑證不必重新啟動網頁服務（1.7）
 
 ## 1.4 迭代 45 的遷移會先清重複（1204）；迭代 46 只做加法（1205）
 
@@ -36,7 +37,7 @@ SELECT patient_id, COUNT(*) FROM speech_consents WHERE withdrawn_at IS NULL GROU
 SELECT patient_id, value_code, measured_at, COUNT(*) FROM clinical_values WHERE superseded_by_id IS NULL AND superseded_at IS NULL GROUP BY 1, 2, 3 HAVING COUNT(*) > 1;
 ```
 
-新 tag 含迭代 46 時，`[5]` 另套兩個遷移（1205），都不清重複、不改既有的值：`20261206100000_iteration46_query_indexes` 只在九張既有表建 11 個查詢用索引（稽核、綁定、成效儀表板依期間查的那幾張），資料多時這一段會多花幾秒；`20261206100100_iteration46_reward_period_counts` 在 `reward_periods` 用 `ADD COLUMN` 加兩個可空的整數欄、不回填（舊的已結算期間留空，總覽照舊即時算）。`npm run check:migration` 掃這兩份沒有發現，沒有列例外。護理端多的 `sw.js` 與拆成兩檔的字型都是建置產物，③ 照常建就有，不必另做；`sw.js` 在院內 `http://` 下不生效（《[`.env` 怎麼填](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-env/index.md)》1.4，待決定）。
+新 tag 含迭代 46 時，`[5]` 另套兩個遷移（1205），都不清重複、不改既有的值：`20261206100000_iteration46_query_indexes` 只在九張既有表建 11 個查詢用索引（稽核、綁定、成效儀表板依期間查的那幾張），資料多時這一段會多花幾秒；`20261206100100_iteration46_reward_period_counts` 在 `reward_periods` 用 `ADD COLUMN` 加兩個可空的整數欄、不回填（舊的已結算期間留空，總覽照舊即時算）。`npm run check:migration` 掃這兩份沒有發現，沒有列例外。護理端多的 `sw.js` 與拆成兩檔的字型都是建置產物，③ 照常建就有，不必另做；`sw.js` 在院內 `http://` 下不生效，迭代 52 護理端改走 HTTPS 之後才生效（1.7）。
 
 迭代 45、46 新的設定值（AI 工作的時限與次數、SOP 逾時、取出的對照目錄；唯讀連線條數與交易的兩個上限）都有預設，**換版不必改 `.env`**（《[`.env` 怎麼填](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-env/index.md)》1.2、1.7、1.8）。迭代 48 起 compose 才把它們傳進容器，要調才寫（1.5）。
 
@@ -129,6 +130,56 @@ $a = ((Select-String -Path $cfg -Pattern '^LLM_API_KEY=(.*)$').Matches[0].Groups
 1. 總覽螢幕那台電腦登出原本的帳號，用這個帳號登入
 
 **成功**：一登入就是總覽螢幕，網址改成別頁也一樣；不會閒置登出。系統管理的導覽版位沒開總覽螢幕時，只顯示說明與「登出」。登入 8 小時到期（`JWT_EXPIRES_IN`）時畫面出現紅色示警，請保管密碼的人重新登入；要不要讓這種帳號放長待決定。
+
+## 1.7 迭代 52：護理端改走 HTTPS、後端的埠只綁主機本機、外殼釘 commit（1205）
+
+沒有遷移。換版之後護理站開 `https://<IP>:18080`（舊的 `http://` 網址會自己轉過去），護理端與平板用同一張伺服器憑證；**護理站每一台電腦（含總覽螢幕）都要先信任院內 CA**，沒做的那台會看到「你的連線不是私人連線」。後端的埠（`13000`）只綁主機本機，院內其他電腦連不到。
+
+| W-19 哪一步 | 要做的、會看到的                                                                                                                                                                                                                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 進院前      | 跟資訊室約好：護理站電腦匯入院內 CA 要系統管理員權限（下面第一段）；問清楚護理站連主機用的是不是跟平板同一個 `<IP>`（🏥 1029 起都是 `<IP>`，是的話不必填 `HD_TLS_EXTRA_NAMES`）                                                                                                                                    |
+| ① 之前      | 舊版還在跑時就可以先把院內 CA 匯入護理站電腦（下面第一段），匯入了對舊版沒有影響                                                                                                                                                                                                                                   |
+| ②           | `CORS_ORIGINS=` 等號後面清空，上一行加一行註解記下原本的值（`# 退回 v0.5.0 時換回：CORS_ORIGINS=http://<IP>:18080`）；`HD_PUBLIC_API_URL` 那一行**留著**（新版不讀，退回 `v0.5.0` 時舊的 compose 還要它）；護理站用別的名稱或 IP 連主機時才加 `HD_TLS_EXTRA_NAMES=<名稱>`（逗號分隔）                              |
+| ③           | 照常 `build`（護理端改成同源建置，之後主機位址換了不必為護理端重建）；另外重建外殼建置：`docker compose --env-file $cfg --profile shell build shell-builder`（`shell.pin` 多了 `SHELL_COMMIT`，tag 被人移動過就停在這裡，**停手**找開發端）                                                                        |
+| ③ 之後      | 有填 `HD_TLS_EXTRA_NAMES`，或照《[平板與外殼 App](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-tablet-2/index.md)》Y-14 要重建 APK 時（`v0.5.0` 釘的是外殼 `v0.3.0`，新 tag 是 `v0.4.0`）：`docker compose --env-file $cfg --profile shell run --rm shell-builder`。院內 CA 不變，平板不必重新佈建 |
+| ⑤ 確認      | 上層 ⑤ 的第四行（帶 `Origin` 的放行檢查）不打，換成下面第二段的三行（第一行與上層第三行同一件事）                                                                                                                                                                                                                  |
+| ⑤ 護理站    | 開 `https://<IP>:18080`，網址列有鎖頭、沒有憑證警告；系統管理 →「資料庫與備份」的「伺服器憑證」兩格（病人端、護理端）都是 ✓ 正常、寫著到期日                                                                                                                                                                       |
+| ⑥ 之後      | 總覽螢幕開機自動開的網址、各台電腦的書籤改成 `https://`；平板覆蓋安裝新 APK 前，照 Y-11 以「新增裝置」的核對值核對                                                                                                                                                                                                 |
+
+**護理站電腦匯入院內 CA**（每一台一次；院內 CA 10 年，不會跟著伺服器憑證換）。先在主機上把 CA 憑證取出來（它是公開的憑證，不是私鑰），並印出指紋：
+
+```
+docker compose --env-file $cfg --profile shell run --rm --entrypoint cat shell-builder /keys/ca/ca.crt | Set-Content -Encoding ascii "$root\hospital-ca.crt"
+$x = New-Object Security.Cryptography.X509Certificates.X509Certificate2 "$root\hospital-ca.crt"; $x.Subject; $x.NotAfter; $x.GetCertHashString([Security.Cryptography.HashAlgorithmName]::SHA256); Remove-Variable x
+docker compose --env-file $cfg --profile shell run --rm shell-builder keys-info
+```
+
+**成功**：第三行印的 64 碼，與 `keys-info` 的「院內 CA：」那一串去掉冒號後一樣（大小寫不計），也與交接紙「外殼」那一列的院內 CA SHA-256 一樣。把 `hospital-ca.crt` 用隨身碟帶到護理站電腦，由資訊室以系統管理員開 PowerShell：先在檔案總管對那個檔按右鍵「複製路徑」，再打
+
+```
+$p = (Get-Clipboard).Trim().Trim('"', "'"); $p; Test-Path $p
+Import-Certificate -FilePath $p -CertStoreLocation Cert:\LocalMachine\Root
+```
+
+**成功**：第一行印出路徑與 `True`，第二行印出一列 `Thumbprint`、`Subject`。瀏覽器全部關掉重開，開 `https://<IP>:18080` 沒有憑證警告。Edge、Chrome 讀 Windows 的憑證存放區；Firefox 另有自己的，護理站用 Firefox 的話告訴開發端。
+
+**⑤ 的檢查換成這三行**：
+
+```
+curl.exe -s http://127.0.0.1:13000/api/health
+curl.exe -s -k https://<IP>:18080/api/health
+Test-NetConnection <IP> -Port 13000 -InformationLevel Quiet
+```
+
+| 哪一行 | 應該是                                                                                                                                 |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 第一行 | `{"status":"ok",…}`：健康檢查改在主機本機打，`localhost` 也可以                                                                        |
+| 第二行 | 同樣的 `{"status":"ok",…}`：護理端的服務以 HTTPS 收下、轉給後端（`-k` 是主機自己的 curl 不必信任院內 CA）                              |
+| 第三行 | 在**護理站的電腦**上打（主機上打不準）：`False`＝院內其他電腦連不到後端的明文埠，這是對的；`True` 就是 compose 不是新版的，回 ① 看 tag |
+
+**以後只換伺服器憑證**（加了 `HD_TLS_EXTRA_NAMES`、快到期重簽）：重跑 shell-builder 之後**不必** `restart patient-web`，病人端、護理端的服務一小時內自己換上；要立刻生效才 `docker compose --env-file $cfg restart patient-web nurse-web`。到期前 60 天「伺服器憑證」亮黃、30 天亮紅。
+
+**退回**：退到 `v0.5.0` 時，`.env` 的 `CORS_ORIGINS` 換回 ② 註解記下的值，再照第 2 份 W-20 做；舊版護理端是 `http://<IP>:18080`，匯入的院內 CA 留著沒關係。
 
 ______________________________________________________________________
 
