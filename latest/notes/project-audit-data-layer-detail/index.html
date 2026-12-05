@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～六批修好
   
 
     
@@ -3652,6 +3652,34 @@
     
   
     4.45 迭代 45：資料正確性（全專案稽核批次 E）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-46-iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.46 迭代 46：效能與可維護性（全專案稽核批次 F）
   
 
     
@@ -10293,6 +10321,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 46 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15328,6 +15384,7 @@
 <li>影響：資料量小時幾乎不會發生；隨稽核與遊戲紀錄成長，或現場有人同時跑一次性容器時才出現，而且表現成「偶發 500」，很難從現場回報對回原因。</li>
 <li>建議修法：（1）<code>PrismaService</code> 建構時加 <code>transactionOptions: { maxWait: 10_000, timeout: 15_000 }</code>，與一般查詢的等待上限一致；（2）把上列讀取改走 <code>ReadOnlyPrismaService</code>（規範 7.1 本來就這樣要求）；（3）<code>device-binding.repository.ts:20-36</code> 關於 Supabase 與 PostgreSQL 序列化重試的註解已過時，一併更新。工作量：小。風險：<code>maxWait</code> 拉長後，真的卡死時請求會等比較久才失敗，前端要有逾時（NCORE-10）。</li>
 <li>驗證方式：新增一支驗收腳本：對寫入連線下一個 3 秒的遞迴查詢，同時呼叫 <code>bedside.addChunk</code> 與 <code>helpRequests.resolveWithFollowUps</code>，預期兩者都成功。</li>
+<li><strong>修正（1205，迭代 46）</strong>：<code>PrismaService</code> 加互動式交易預設值：<code>maxWait</code> 10 秒（<code>SQLITE_TRANSACTION_MAX_WAIT_MS</code>）、<code>timeout</code> 15 秒（<code>SQLITE_TRANSACTION_TIMEOUT_MS</code>）。驗收（<code>verify-iteration46-D</code>）：寫入連線被佔 3.5 秒時，錄音分段寫入等 3,354 毫秒成功、結案 3,395 毫秒成功（超過舊的 2 秒上限）；對照組沿用舊設定以 P2028 失敗。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="data-03-dbupdate-在遷移前用新版-client-讀寫三張表">DATA-03 db:update 在遷移前用新版 Client 讀寫三張表<a class="headerlink" href="#data-03-dbupdate-在遷移前用新版-client-讀寫三張表" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15460,18 +15517,21 @@
 <li>位置：<code>audit-log.repository.ts:77</code>（SEC-09）、<code>mahjong.repository.ts:86-176</code>、<code>album.repository.ts:152-249</code>、<code>gamification.repository.ts:96-138</code>、<code>education.repository.ts:189</code>、<code>carousel-view-event.repository.ts:36</code>、<code>content.repository.ts:416-443</code>、<code>garden.repository.ts:96-113</code>、<code>bedside.repository.ts:165</code>、<code>speech.repository.ts:155</code></li>
 <li>依據：規範 7.1 與 <code>3-09-sqlite-settings.md:23</code> 要求統計與報表走唯讀連線；連線只有一條，上列每一支執行時所有寫入都在排隊（DATA-02）。病人端小本子開著時每 3 秒呼叫一次 <code>notebookAnswers</code>（PAT-15）。</li>
 <li>做法：這幾個 repository 注入 <code>ReadOnlyPrismaService</code>，純讀取的方法改用它；交易內的讀取不動。工作量：小。預期效益：寫入連線只剩短寫入，P2028 與排隊的機會大幅降低。</li>
+<li><strong>修正（1205，迭代 46）</strong>：走寫入連線的純讀取搬到唯讀連線：麻將、相簿、遊戲化、衛教、花園、床邊、語音與處理者共 28 支，加上內容、跑馬燈檢視、成效與獎勵。「寫完立刻讀」的路徑不動（寫入先提交才讀，WAL 下新的讀取看得到）。驗收：<code>verify-iteration46-D</code>（28 支純讀取與寫入連線逐支結果相同）、<code>verify-iteration46-G</code>（<code>performance.repository</code> 寫入連線用量 44 → 30 處，含寫入本身）。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="data-o2-期間查詢缺索引">DATA-O2 期間查詢缺索引<a class="headerlink" href="#data-o2-期間查詢缺索引" title="Permanent link">&para;</a></h3>
 <ul>
 <li>位置與缺的索引：<code>performance.repository.ts:142</code>（<code>help_requests.raised_at</code>）、<code>:681</code>（<code>help_requests(status, resolved_at)</code>）、<code>:171</code>與<code>:692</code>（<code>nursing_records(status, signed_at)</code>）、<code>:187</code>（<code>nursing_records(record_type, created_at)</code>）、<code>:209</code>（<code>symptom_reports(report_type, reported_at)</code>）、<code>:202</code>（<code>education_completions.completed_at</code>）、<code>:317</code>（<code>quiz_attempts.submitted_at</code>）、<code>:388</code>（<code>peer_tip_submissions.submitted_at</code>）、<code>:396</code>（<code>nurse_replies.created_at</code>）；<code>device_bindings.treatment_session_id</code> 完全沒有索引（<code>garden.repository.ts:29</code>、<code>mahjong.repository.ts:147</code>、<code>device-binding.repository.ts:149</code> 與 <code>:175</code> 都以它查）；<code>audit_logs</code> 只有單欄索引，帶動作篩選再依時間排序時要整批排序（建議 <code>(action, occurred_at)</code>）。多餘的：<code>nurse_shifts(nurse_id, shift_date)</code> 是唯一鍵 <code>(nurse_id, shift_date, shift_type)</code> 的前綴。</li>
 <li>依據：現有索引多以 <code>patient_id</code> 開頭，成效儀表板與每日快照的查詢不帶病人，只能整表掃描；<code>nursing_records</code> 的時間欄排在長文字欄後面，掃描時要讀過溢位頁。以 15 床、一天約 45 次療程估，這幾張表一年各數千到兩萬列，目前掃一次在幾十毫秒內，兩三年後儀表板一次請求（兩期、各十多支查詢）才會到秒級。</li>
 <li>做法：一份只加索引的遷移。工作量：小。預期效益：儀表板與快照的查詢時間不隨年數成長；不急。</li>
+<li><strong>修正（1205，迭代 46）</strong>：加 11 個索引，遷移 <code>20261206100000_iteration46_query_indexes</code>（只加索引、不動資料，migrate diff 零漂移）。驗收（<code>verify-iteration46-D</code>）：11 個索引都在、<code>EXPLAIN</code> 用得到。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="data-o3-其他在記憶體去重的-distinct">DATA-O3 其他在記憶體去重的 distinct<a class="headerlink" href="#data-o3-其他在記憶體去重的-distinct" title="Permanent link">&para;</a></h3>
 <ul>
 <li>位置：<code>rule.repository.ts:411-443</code>（三支，定時比對時跑）、<code>mahjong.repository.ts:94-103</code>、<code>album.repository.ts:201-206</code>、<code>handler.repository.ts:73-77</code>、<code>bedside.repository.ts:287-291</code></li>
 <li>依據：與 GAME-01 同一個成因（Prisma 的 <code>distinct</code> 在 SQLite 上是全部撈回來再去重）。<code>patientIdsWithAdequacy</code> 沒有任何條件，會撈整張 <code>adequacy_calculations</code>。</li>
 <li>做法：改 <code>groupBy({ by: [...] })</code>。工作量：小。預期效益：回傳列數從「全部紀錄」降到「不同的病人數」。</li>
+<li><strong>修正（1205，迭代 46）</strong>：規則三支（有臨床數值、有適足性、有標準版看板的病人）、麻將每日計數、相簿同伴計數、處理者近期護理師、床邊簽核後的建議清理改用 <code>groupBy</code>（規則三支加排序）。驗收（<code>verify-iteration46-D</code>）：7 組 <code>groupBy</code> 與 <code>distinct</code> 結果相同。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="data-o4-include-整列護理師">DATA-O4 include 整列護理師<a class="headerlink" href="#data-o4-include-整列護理師" title="Permanent link">&para;</a></h3>
 <ul>

@@ -51,7 +51,7 @@ ______________________________________________________________________
 - `x2` **［終端機］** 開 `.claude/skills/hd-uiux/SKILL.md`。 → 第 0 節寫著極簡四條與「專業版不動」；有 2.4、3.4、4.6～4.9；與基準文件沒有互相矛盾的數字。
 - `x3` **［終端機］** 開 `scripts/sync-icons.mjs` 的 `REGISTRY`，對照基準 4.6。 → 每個圖示的意思一字不差；沒有一個圖示出現兩次、沒有兩個圖示代表同一件事。
 - `x4` **［終端機］** 在兩端的 `src/icon-data.ts` 裡找 `http`。 → 只出現在授權聲明的註解裡；圖示資料本身沒有任何網址。
-- `x5` **［終端機］** 看 `apps/*/src/assets/fonts/`。 → 各有 `NotoSansTC-subset.woff2`（約 1.6MB）與 `OFL.txt`。
+- `x5` **［終端機］** 看 `apps/*/src/assets/fonts/`。 → 各有 `NotoSansTC-subset.woff2`（約 1.6MB）與 `OFL.txt`。（1205 迭代 46 起護理端另有 `NotoSansTC-ui.woff2`、`NotoSansTC-rest.woff2` 與 `noto-sans-tc.css`，畫面用這兩檔，`NotoSansTC-subset.woff2` 留著當切檔的來源，見 [iteration-46.md](https://94sh09sh19sh.github.io/hd-docs/latest/testing/iteration-46/index.md)）
 - `x6` **［病人端］** 開發者工具 → Network，重新整理。 → 字型由 `localhost` 載入，**沒有任何 `fonts.googleapis.com` 一類的請求**。
 
 ## 14.2 · 病人端首頁三區（FR-P14、驗收 2）🖥 📱

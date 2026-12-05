@@ -69,6 +69,7 @@ ______________________________________________________________________
 - 影響：資料量小時幾乎不會發生；隨稽核與遊戲紀錄成長，或現場有人同時跑一次性容器時才出現，而且表現成「偶發 500」，很難從現場回報對回原因。
 - 建議修法：（1）`PrismaService` 建構時加 `transactionOptions: { maxWait: 10_000, timeout: 15_000 }`，與一般查詢的等待上限一致；（2）把上列讀取改走 `ReadOnlyPrismaService`（規範 7.1 本來就這樣要求）；（3）`device-binding.repository.ts:20-36` 關於 Supabase 與 PostgreSQL 序列化重試的註解已過時，一併更新。工作量：小。風險：`maxWait` 拉長後，真的卡死時請求會等比較久才失敗，前端要有逾時（NCORE-10）。
 - 驗證方式：新增一支驗收腳本：對寫入連線下一個 3 秒的遞迴查詢，同時呼叫 `bedside.addChunk` 與 `helpRequests.resolveWithFollowUps`，預期兩者都成功。
+- **修正（1205，迭代 46）**：`PrismaService` 加互動式交易預設值：`maxWait` 10 秒（`SQLITE_TRANSACTION_MAX_WAIT_MS`）、`timeout` 15 秒（`SQLITE_TRANSACTION_TIMEOUT_MS`）。驗收（`verify-iteration46-D`）：寫入連線被佔 3.5 秒時，錄音分段寫入等 3,354 毫秒成功、結案 3,395 毫秒成功（超過舊的 2 秒上限）；對照組沿用舊設定以 P2028 失敗。細節在實作規格書 4.46
 
 ### DATA-03 db:update 在遷移前用新版 Client 讀寫三張表
 
@@ -202,18 +203,21 @@ ______________________________________________________________________
 - 位置：`audit-log.repository.ts:77`（SEC-09）、`mahjong.repository.ts:86-176`、`album.repository.ts:152-249`、`gamification.repository.ts:96-138`、`education.repository.ts:189`、`carousel-view-event.repository.ts:36`、`content.repository.ts:416-443`、`garden.repository.ts:96-113`、`bedside.repository.ts:165`、`speech.repository.ts:155`
 - 依據：規範 7.1 與 `3-09-sqlite-settings.md:23` 要求統計與報表走唯讀連線；連線只有一條，上列每一支執行時所有寫入都在排隊（DATA-02）。病人端小本子開著時每 3 秒呼叫一次 `notebookAnswers`（PAT-15）。
 - 做法：這幾個 repository 注入 `ReadOnlyPrismaService`，純讀取的方法改用它；交易內的讀取不動。工作量：小。預期效益：寫入連線只剩短寫入，P2028 與排隊的機會大幅降低。
+- **修正（1205，迭代 46）**：走寫入連線的純讀取搬到唯讀連線：麻將、相簿、遊戲化、衛教、花園、床邊、語音與處理者共 28 支，加上內容、跑馬燈檢視、成效與獎勵。「寫完立刻讀」的路徑不動（寫入先提交才讀，WAL 下新的讀取看得到）。驗收：`verify-iteration46-D`（28 支純讀取與寫入連線逐支結果相同）、`verify-iteration46-G`（`performance.repository` 寫入連線用量 44 → 30 處，含寫入本身）。細節在實作規格書 4.46
 
 ### DATA-O2 期間查詢缺索引
 
 - 位置與缺的索引：`performance.repository.ts:142`（`help_requests.raised_at`）、`:681`（`help_requests(status, resolved_at)`）、`:171`與`:692`（`nursing_records(status, signed_at)`）、`:187`（`nursing_records(record_type, created_at)`）、`:209`（`symptom_reports(report_type, reported_at)`）、`:202`（`education_completions.completed_at`）、`:317`（`quiz_attempts.submitted_at`）、`:388`（`peer_tip_submissions.submitted_at`）、`:396`（`nurse_replies.created_at`）；`device_bindings.treatment_session_id` 完全沒有索引（`garden.repository.ts:29`、`mahjong.repository.ts:147`、`device-binding.repository.ts:149` 與 `:175` 都以它查）；`audit_logs` 只有單欄索引，帶動作篩選再依時間排序時要整批排序（建議 `(action, occurred_at)`）。多餘的：`nurse_shifts(nurse_id, shift_date)` 是唯一鍵 `(nurse_id, shift_date, shift_type)` 的前綴。
 - 依據：現有索引多以 `patient_id` 開頭，成效儀表板與每日快照的查詢不帶病人，只能整表掃描；`nursing_records` 的時間欄排在長文字欄後面，掃描時要讀過溢位頁。以 15 床、一天約 45 次療程估，這幾張表一年各數千到兩萬列，目前掃一次在幾十毫秒內，兩三年後儀表板一次請求（兩期、各十多支查詢）才會到秒級。
 - 做法：一份只加索引的遷移。工作量：小。預期效益：儀表板與快照的查詢時間不隨年數成長；不急。
+- **修正（1205，迭代 46）**：加 11 個索引，遷移 `20261206100000_iteration46_query_indexes`（只加索引、不動資料，migrate diff 零漂移）。驗收（`verify-iteration46-D`）：11 個索引都在、`EXPLAIN` 用得到。細節在實作規格書 4.46
 
 ### DATA-O3 其他在記憶體去重的 distinct
 
 - 位置：`rule.repository.ts:411-443`（三支，定時比對時跑）、`mahjong.repository.ts:94-103`、`album.repository.ts:201-206`、`handler.repository.ts:73-77`、`bedside.repository.ts:287-291`
 - 依據：與 GAME-01 同一個成因（Prisma 的 `distinct` 在 SQLite 上是全部撈回來再去重）。`patientIdsWithAdequacy` 沒有任何條件，會撈整張 `adequacy_calculations`。
 - 做法：改 `groupBy({ by: [...] })`。工作量：小。預期效益：回傳列數從「全部紀錄」降到「不同的病人數」。
+- **修正（1205，迭代 46）**：規則三支（有臨床數值、有適足性、有標準版看板的病人）、麻將每日計數、相簿同伴計數、處理者近期護理師、床邊簽核後的建議清理改用 `groupBy`（規則三支加排序）。驗收（`verify-iteration46-D`）：7 組 `groupBy` 與 `distinct` 結果相同。細節在實作規格書 4.46
 
 ### DATA-O4 include 整列護理師
 

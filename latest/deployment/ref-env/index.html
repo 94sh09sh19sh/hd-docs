@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～六批修好
   
 
     
@@ -3652,6 +3652,34 @@
     
   
     4.45 迭代 45：資料正確性（全專案稽核批次 E）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-46-iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.46 迭代 46：效能與可維護性（全專案稽核批次 F）
   
 
     
@@ -9964,6 +9992,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 46 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15347,6 +15403,7 @@
 <li><code>HD_PUBLIC_API_URL</code> <strong>會在建置時寫進護理端的網頁檔案裡</strong>。事後改它，要重新 <code>build</code> 再 <code>up -d</code>，只重新啟動沒有用。寫進去的是什麼，可以用 V-17 第二段那條 <code>grep</code> 直接看。迭代 12 起病人端經病人端自己的埠轉送呼叫後端，不用這個值。</li>
 <li><code>CORS_ORIGINS</code> 的主機與埠要與護理站瀏覽器網址列上看到的<strong>一字不差</strong>（名稱與 IP、有沒有尾碼，都算不同的來源）。所以護理站<strong>一律用 <code>http://&lt;主機&gt;:18080</code> 開</strong>，不要用 <code>localhost</code> 或另一種寫法。病人端與後端同一個來源，<strong>不必列</strong>。</li>
 <li>真的需要在主機上用 <code>localhost</code> 開，才用逗號多列一個：<code>http://&lt;主機&gt;:18080,http://localhost:18080</code>。</li>
+<li>護理站走 <code>http://</code>，所以 1205 迭代 46 起護理端的離線殼層（Service Worker <code>sw.js</code>：後端或網頁伺服器暫時連不上時，重新整理仍開得出畫面並每 5 秒自動重試）<strong>在院內不會生效</strong>：瀏覽器只在 HTTPS 或 <code>localhost</code> 提供 Service Worker。其他功能照常，<code>.env</code> 不必改。要不要讓它生效（護理端比照病人端改 HTTPS、總覽螢幕那台 Chrome 加啟動參數、或總覽螢幕改用帶自動重試的啟動方式）<strong>待決定</strong>，見實作規格書《<a href="../../requirements/implementation-spec/iterations/4-46-iteration-46/">4.46</a>》。</li>
 <li><code>MDM_KIOSK_BASE_URL</code>：</li>
 <li>開頭<strong>一定是 <code>https://</code></strong>。寫成 <code>http://</code>，<code>shell-builder</code> 會拒絕、平板的外殼也會拒收 QR code。</li>
 <li><strong>不能是 <code>localhost</code></strong>：平板上的 <code>localhost</code> 是平板自己。</li>
@@ -15460,6 +15517,7 @@
 <ul>
 <li>低於保留空間時，護理端的資料庫狀態會亮紅、更新指令會直接停下。主機是共用的，磁碟不是本系統一個人在寫。另外要跟資訊室議定「剩多少就通知、誰監看」（開發端建議剩 50 GB），那不是這一項，寫進交接紙。</li>
 <li><strong>填錯</strong>：時間寫成 <code>3:00</code> 或 <code>3點</code> → 後端拒絕啟動，日誌會說「格式須為 HH:MM」。</li>
+<li>1205 迭代 46 起後端另有三個資料庫連線的設定值：<code>SQLITE_READER_CONNECTIONS</code>（唯讀連線條數，預設 <code>3</code>、只接受 <code>1</code>～<code>4</code>；統計、報表與平板清單走唯讀連線，一支長報表只佔住其中一條，每多一條後端約多 5 MB 記憶體）、<code>SQLITE_TRANSACTION_MAX_WAIT_MS</code>（交易等寫入連線的上限，預設 <code>10000</code> 毫秒）、<code>SQLITE_TRANSACTION_TIMEOUT_MS</code>（交易本體的執行上限，預設 <code>15000</code> 毫秒）。<strong>院內一律用預設，<code>.env</code> 不必寫、換版不必改</strong>；compose 沒有把它們傳進容器，寫了也不生效。要調先問開發端（要改 compose）。</li>
 </ul>
 <h3 id="18-ai">1.8 AI<a class="headerlink" href="#18-ai" title="Permanent link">&para;</a></h3>
 <p><strong>首波 AI 關閉</strong>，這一段照下表填，不必多想：</p>

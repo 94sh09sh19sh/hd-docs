@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～六批修好
   
 
     
@@ -3652,6 +3652,34 @@
     
   
     4.45 迭代 45：資料正確性（全專案稽核批次 E）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-46-iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.46 迭代 46：效能與可維護性（全專案稽核批次 F）
   
 
     
@@ -10359,6 +10387,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 46 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15621,6 +15677,7 @@
 <li>影響：病人按求助要等 8 秒才知道送不出去；平板對網路狀態說謊數分鐘。</li>
 <li>建議修法：輪詢不要 <code>await</code> 遊戲補送（改成 <code>void</code>，或加總時限）；補送鏈遇到網路錯誤就讓後面排著的補送直接放棄（同一款只保留一個待跑的補送）。工作量：小。</li>
 <li>驗證方式：開發機玩連點成畫時停掉 api 容器，確認 11 秒內出現離線提示。</li>
+<li><strong>修正（1205，迭代 46）</strong>：前半（輪詢等在遊戲補送後面）：輪詢裡四款遊戲補送改背景跑（同時只一輪，問卷補送仍先等），輪詢不再被它拖住。後半（網路錯誤時後面排著的補送直接放棄）：<code>game-sync.ts</code> 補送改「同一時間一批、後面最多排一個」，送出途中再呼叫併進同一個待跑的補送，該批回離線則排著的那次直接回離線不跑。驗收：<code>verify-iteration46-F</code> 步驟 3，25 次補送只送 1 批、61 毫秒內結束（以前約 1,500 毫秒）；伺服器正常時第一批之後只再送一批。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="pat-09-本機資料庫開不起來一次就永久標成離線非倒數模式的求助鈕全停">PAT-09 本機資料庫開不起來一次就永久標成離線，非倒數模式的求助鈕全停<a class="headerlink" href="#pat-09-本機資料庫開不起來一次就永久標成離線非倒數模式的求助鈕全停" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15725,6 +15782,7 @@
 <li>影響：「有新紀錄」推送收不到，面板要等 60 秒保底；綁定變更仍靠 3 秒輪詢，所以只是變慢。</li>
 <li>建議修法：收到任何資料就重設計時器，超過 PING 間隔的 2～3 倍沒收到就 <code>controller.abort()</code> 重連。工作量：小。</li>
 <li>驗證方式：開發機用防火牆丟掉串流的封包，確認 1 分鐘內重連。</li>
+<li><strong>修正（1205，迭代 46）</strong>：推送串流加看門狗：收到任何位元組就重設計時，逾時（預設心跳 ×2.5，約 50 秒，伺服器的 HELLO 帶 <code>heartbeatSeconds</code> 時照它）就中止並照原本退避重連。驗收：<code>verify-iteration46-R</code>。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="pat-18-開機時斷網進不了療程畫面與註解說的開機就斷網也開得出問卷不符">PAT-18 開機時斷網進不了療程畫面，與註解說的「開機就斷網也開得出問卷」不符<a class="headerlink" href="#pat-18-開機時斷網進不了療程畫面與註解說的開機就斷網也開得出問卷不符" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15774,6 +15832,7 @@
 <li>負載估計：已綁定每台約 1.03 個請求／秒；40 床全綁定約每秒 41 個請求、每分鐘約 2,500 個，其中三分之二是兩份清單。SQLite 單一寫入者，<code>touchLastSeen</code> 若每次都寫就是每秒十幾筆寫入（待查證它有沒有節流）。</li>
 <li>做法：兩份清單改成只在「綁定剛成立、送出之後、收到相關推送、或每 30 秒保底」時取；或把求助狀態併進 session 回應。<code>document.visibilityState === 'hidden'</code> 時把輪詢拉長到 30 秒。</li>
 <li>工作量：小～中。預期效益：病人端請求量減少約六成。</li>
+<li><strong>修正（1205，迭代 46）</strong>：見 ARCH-O1：平板輪詢節奏改由 shared 的 <code>devicePollDelayMs</code> 決定（驗證失敗 30 秒；串流連著或畫面不可見 30 秒；其餘 3 秒），推送事件觸發重取。已綁定平板每分鐘請求約 63 → 9、寫入約 22 → 約 4。驗收：<code>verify-iteration46-R</code>。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="pat-o2-病人端主程式單一-656-kb字型-168-mb全部預先快取">PAT-O2 病人端主程式單一 656 KB、字型 1.68 MB，全部預先快取<a class="headerlink" href="#pat-o2-病人端主程式單一-656-kb字型-168-mb全部預先快取" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15795,6 +15854,7 @@
 <li>依據：五支各自寫一遍「401／403 留著、其他 4xx 丟掉、5xx 與網路留著」，症狀那一支漏了 5xx 的判斷（PAT-03 的成因之一）。</li>
 <li>做法：抽一支 <code>classifyDeviceError(error)</code> 回「重試／丟棄／等清除」，五支共用。</li>
 <li>工作量：小。預期效益：之後新增遊戲或新的離線資料不再複製錯誤處理，不會再漏一種狀態碼。</li>
+<li><strong>修正（1205，迭代 46）</strong>：同 ARCH-05：四款遊戲的錯誤分類集中走 <code>classifyDeviceError</code>（RETRY、HOLD 留佇列回斷線，DROP 丟掉改用伺服器那一份）。問卷的 5xx 漏洞迭代 40 已修。驗收：<code>verify-iteration46-F</code> 錯誤分類表 11 種、四款各 9 種失敗加成功與衝突。細節在實作規格書 4.46</li>
 </ul>
 <h2 id="版本歷程">版本歷程<a class="headerlink" href="#版本歷程" title="Permanent link">&para;</a></h2>
 <table>

@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～六批修好
   
 
     
@@ -3652,6 +3652,34 @@
     
   
     4.45 迭代 45：資料正確性（全專案稽核批次 E）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-46-iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.46 迭代 46：效能與可維護性（全專案稽核批次 F）
   
 
     
@@ -10282,6 +10310,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 46 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15271,6 +15327,7 @@
 <li>影響：尖峰時（上機、交班）求助送出與總覽更新的延遲；目前床數小時不明顯，接院方全院資料後變大。</li>
 <li>建議修法：先減量（ARCH-O1：平板節流寫入、改推送），再把純讀的熱路徑（裝置與護理師身分驗證、清單查詢）移到唯讀連線，並把唯讀連線放寬到 2～4 條（WAL 下多讀不互擋；PRAGMA 要逐條套用，<code>applyReaderPragmas</code> 需改成每條連線都設）。工作量：中。風險：讀寫分離後同一請求「寫完立刻讀」的路徑要留在寫入連線，否則讀到舊值。</li>
 <li>驗證方式：加一支壓測腳本：模擬 40 台平板輪詢＋一支一年期成效查詢，量求助 <code>POST</code> 的 p95；改前改後對照。</li>
+<li><strong>修正（1205，迭代 46）</strong>：唯讀連線改成 3 條（<code>SQLITE_READER_CONNECTIONS</code>，可設 1～4），每條各自一個單一連線的客戶端，呼叫端挑執行中查詢最少的；稽核查詢、護理端身分查詢、平板端、成效、內容與各遊戲的純讀取改走唯讀連線，寫入連線只留寫入與緊接著要寫的檢查讀取。壓測（40 台平板每秒輪詢、6 個護理端、每 300 毫秒一筆求助，唯讀連線上一直有 3 秒長查詢）：求助寫入 p95 3087 → 51 毫秒、平板輪詢 p95 6068 → 17 毫秒，錯誤 0。唯讀連線上不能用批次 <code>$transaction([...])</code>（目前沒人用）。驗收：<code>verify-iteration46-D</code>（53 項）、<code>-R</code>（65 項）、<code>-G</code>（52 項）。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="arch-02-134-個-dto-沒有一個綁-shared-的請求型別契約漂移編譯器抓不到">ARCH-02 134 個 DTO 沒有一個綁 shared 的請求型別，契約漂移編譯器抓不到<a class="headerlink" href="#arch-02-134-個-dto-沒有一個綁-shared-的請求型別契約漂移編譯器抓不到" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15314,6 +15371,7 @@
 <li>影響：ARCH-01 的寫入連線負載有九成來自平板；平板電量與 WebView 連線數（PAT-07）也受影響。</li>
 <li>建議修法：見 ARCH-O1。可由推送取代的：平板兩份清單（加 <code>HELP_UPDATED</code>、<code>SYMPTOM_ACCEPTED</code> 事件，不帶內容、平板收到再取，符合現有「推送不帶數值」原則）、平板 session 輪詢（串流連著時拉長到 30 秒保底）、護理端 overview 補拉（只在串流斷線時跑）、院方同步狀態（已有 <code>HOSPITAL_SYNC</code> 事件）。</li>
 <li>驗證方式：在模擬環境開 3 台平板，比對改前改後 1 分鐘的 API 存取數（需要 ARCH-O3 的存取日誌）。</li>
+<li><strong>修正（1205，迭代 46）</strong>：平板改推送為主：求助的接手、到達、結案、補改結果、取消推 <code>HELP_UPDATED</code>，問卷新寫入推 <code>SYMPTOM_ACCEPTED</code>（只有類型與伺服器時間，不帶內容），平板收到才重取清單；護理端的總覽與院方同步補拉只在串流斷線時跑。已綁定平板每分鐘請求約 63 → 9。驗收：<code>verify-iteration46-R</code>。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="arch-05-五支離線同步同一模式抄五次錯誤分類已經分歧">ARCH-05 五支離線同步同一模式抄五次，錯誤分類已經分歧<a class="headerlink" href="#arch-05-五支離線同步同一模式抄五次錯誤分類已經分歧" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15326,6 +15384,7 @@
 <li>影響：病人端離線資料的可靠度取決於每一份抄本是否同步修正。</li>
 <li>建議修法：抽一支泛型 <code>createGameSync&lt;State, Action&gt;({ gameCode, cacheKey, apply, submit, fetch, maxBatch })</code>，四款遊戲各剩 20～40 行設定；錯誤分類收成一個 <code>classifyDeviceError()</code>（與 PAT-O4 同一件事），問卷沿用同一個分類。工作量：中。風險：花園多了送花與 <code>flushThenClearGarden</code> 清整個遊戲佇列的特例，要保留成掛鉤。</li>
 <li>驗證方式：既有遊戲驗收腳本（迭代 21～29）全部重跑；加一支離線補送測試：模擬 5xx 時四款遊戲與問卷都保留佇列。</li>
+<li><strong>修正（1205，迭代 46）</strong>：四款遊戲的離線同步抽成共用的 <code>createGameSync</code>（<code>game-sync.ts</code>），各款只剩設定與特例（麻將 132 → 57 行、連點成畫 155 → 74、相簿 166 → 89、花園 219 → 150）；錯誤分類統一走 <code>classifyDeviceError</code>，四款遇 408、429 以前當 4xx 丟掉、現在留佇列再送（與問卷一致）。換人時的補送清單沒有收成一支（<code>App.tsx</code> 那幾行被五支驗收逐字比對，也和輪詢段同時在改），第五款遊戲上線仍要在 <code>App.tsx</code> 加兩行。驗收：<code>verify-iteration46-F</code>。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="arch-06-shared-是-export--桶狀檔且沒標無副作用病人端產物帶進成效規則營運參數程式">ARCH-06 shared 是 <code>export *</code> 桶狀檔且沒標無副作用，病人端產物帶進成效、規則、營運參數程式<a class="headerlink" href="#arch-06-shared-是-export--桶狀檔且沒標無副作用病人端產物帶進成效規則營運參數程式" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15338,6 +15397,7 @@
 <li>影響：平板首次載入與換版；10 吋平板在 WebView 解析 650 KB 的時間。</li>
 <li>建議修法：見 ARCH-O5。最小改法：<code>packages/shared/package.json</code> 加 <code>"sideEffects": false</code>，頂層計算常數加 <code>/*#__PURE__*/</code> 或改成函式內延遲計算。工作量：小。風險：若 shared 有真正依賴載入順序的頂層程式（目前沒看到），標了會被刪；改完要跑病人端遊戲驗收。</li>
 <li>驗證方式：再建置一次後用 <code>arch-tools/shared-in-bundle.mjs</code> 量，performance／rules 命中應接近 0。</li>
+<li><strong>修正（1205，迭代 46）</strong>：<code>packages/shared</code> 加 <code>sideEffects: false</code>，19 檔頂層計算常數（99 處）加 <code>/*#__PURE__*/</code>，不刪匯出、不改值。病人端主包 668.70 → 595.21 kB（gzip 196.60 → 約 173），抽 40 句比對：成效、規則、營運、平台、導覽、護理、衛教的程式在病人端產物的命中全部歸 0（剩下的是病人端真的在用的遊戲與語音）。護理端另做路由分割（NCORE-O2）。驗收：<code>verify-iteration46-F</code> 步驟 4。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="arch-07-shared-有-52-個沒人用的匯出343-個只有後端用的值匯出">ARCH-07 shared 有 52 個沒人用的匯出、343 個只有後端用的值匯出<a class="headerlink" href="#arch-07-shared-有-52-個沒人用的匯出343-個只有後端用的值匯出" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15350,6 +15410,7 @@
 <li>影響：開發速度與產物體積，不影響行為。</li>
 <li>建議修法：刪 36 個死值與 16 個死型別；把 343 個後端專用值逐步移到 <code>@hd/shared/server</code> 子路徑（<code>exports</code> 加一個入口），前端不匯入那個入口。工作量：小（刪）＋中（拆入口）。風險：驗收腳本用正規表示式比對原始碼文字（TEST-02），刪常數可能讓靜態驗收失敗，要一起改。</li>
 <li>驗證方式：<code>npm run build</code> 通過；<code>arch-tools/shared-dead.mjs</code> 再跑一次死匯出為 0。</li>
+<li><strong>修正（1205，迭代 46）</strong>：<strong>只做一部分</strong>。做了：重新計數後刪掉 37 個只在定義處出現的死匯出；新增 <code>@hd/shared/server</code> 入口，搬 85 個只有後端用的值（performance 36、rules 17、operations 15、platform 17），主入口不轉出、兩個前端 0 檔匯入；43 支後端原始碼與 6 支驗收腳本的匯入已改。沒做：其餘 26 檔共 266 個後端專用值（其中 114 個被 shared 內部的函式用到，要連同函式逐一判斷後才能搬），留待之後。搬入口對產物大小無影響（ARCH-06 已讓打包器搖掉），是結構分離。驗收：<code>verify-iteration46-P2</code>（59 項）。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="arch-08-當地今天有四種算出方式散在約-30-處只靠啟動時區檢查讓它們剛好一致">ARCH-08 「當地今天」有四種算出方式散在約 30 處，只靠啟動時區檢查讓它們剛好一致<a class="headerlink" href="#arch-08-當地今天有四種算出方式散在約-30-處只靠啟動時區檢查讓它們剛好一致" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15362,6 +15423,7 @@
 <li>影響：跨午夜的班次（NCORE-05 是同類問題）。</li>
 <li>建議修法：shared 提供唯一的 <code>localDayOf(at, timeZone)</code>，後端用設定的時區、前端用伺服器回傳的時區（<code>HELLO</code> 已帶 <code>serverTime</code>，可再帶時區），刪掉散落的 +8 與 getter 版本。工作量：中。風險：牽涉排班唯一鍵，需逐處對照。</li>
 <li>驗證方式：把護理端電腦時區改成 UTC，凌晨 1 點開排班頁與總覽，日期應與伺服器一致。</li>
+<li><strong>修正（1205，迭代 46）</strong>：新增 <code>packages/shared/src/local-day.ts</code>（<code>localDayOf</code>、<code>localTodayOf</code>、<code>localPartsOf</code> 等），後端時區統一由 <code>loadConfig()</code> 寫入設定，約 20 處分散的「當地今天」改呼叫它，登入、<code>auth/me</code>、HELLO 帶 <code>timeZone</code> 讓護理端用同一時區。唯一刻意的行為修正：對外報表 CSV 的核准日原本取 UTC 日期，台北凌晨 0～8 點核准會差一天，改為當地日期。驗收（<code>verify-iteration46-P2</code>）：台北 00:00～08:00 與 16:00～24:00 每 15 分鐘加換日前後，61 天共 4,347 點，26 組算式新舊全部相同；主機時區改美西時舊寫法有 2,169 點差一天、新寫法不變；紐約換日光節約、印度、尼泊爾全年對 Intl 相同。留待：護理端 <code>datetime-local</code> 輸入框預設值與 <code>toLocaleString</code> 類顯示仍用瀏覽器時區（要送出端一起改）；病人端時鐘固定台北（原本就不看平板時區）。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="arch-09-根目錄-readme-停在迭代-19之後的模組一個字都沒有沒有-lint-與格式化設定">ARCH-09 根目錄 README 停在迭代 19，之後的模組一個字都沒有；沒有 lint 與格式化設定<a class="headerlink" href="#arch-09-根目錄-readme-停在迭代-19之後的模組一個字都沒有沒有-lint-與格式化設定" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15397,6 +15459,7 @@
 <li>做法：（1）<code>DeviceStreamEvent</code> 加 <code>HELP_UPDATED</code>、<code>SYMPTOM_ACCEPTED</code>（不帶內容），在求助接手、結案、取消與問卷寫入後發；平板收到才拉清單，串流連著時清單與 session 改 30 秒保底；（2）<code>touchLastSeen</code> 與前景回報在記憶體記上次寫入時間，30 秒內不重寫（SEC-O2）；（3）護理端 overview 補拉只在串流斷線時跑。</li>
 <li>工作量：中（2～3 天）。風險：推送掉包時要靠 30 秒保底；PAT-17（串流沒有心跳逾時）要一起修，否則靜默斷線後只剩保底。</li>
 <li>預期效益：40 床情境從約 2,670 次／分降到約 450 次／分（每台平板約 9 次：session 與兩份清單各 2 次保底、前景 2、首頁 1）、寫入從約 880 次／分降到約 160 次／分；求助狀態回到平板的延遲從最多 3 秒變成推送即時。</li>
+<li><strong>修正（1205，迭代 46）</strong>：與 ARCH-04、SEC-O2、PAT-17 一起做：推送新事件、平板串流連著時 session 與兩份清單改 30 秒保底（串流斷線、回到可見、<code>SESSION_CHANGED</code> 立刻補跑一次）、<code>touchLastSeen</code> 與前景回報 30 秒內不重寫、護理端總覽補拉只在斷線時跑。40 床全綁定加 4 專業版加 2 簡易版：約 2,670 → 約 420 次／分，寫入約 880 → 約 160（稽核預估約 450、約 160，實際略好）。驗收：<code>verify-iteration46-R</code>。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="arch-o2-dto-一律-implements-shared-請求型別加鍵集合比對對應-arch-02">ARCH-O2 DTO 一律 <code>implements</code> shared 請求型別，加鍵集合比對（對應 ARCH-02）<a class="headerlink" href="#arch-o2-dto-一律-implements-shared-請求型別加鍵集合比對對應-arch-02" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15431,6 +15494,7 @@
 <li>位置：<code>apps/patient-pwa/src/*-sync.ts</code></li>
 <li>做法：見 ARCH-05。與 PAT-O4、PAT-03 一起做最省工。</li>
 <li>工作量：中。預期效益：五支 834 行收成約 250 行，同步錯誤修一次就全部生效。</li>
+<li><strong>修正（1205，迭代 46）</strong>：同 ARCH-05（四款遊戲接上 <code>createGameSync</code>，問卷同步迭代 40 已用同一套分類，本次重測）。驗收：<code>verify-iteration46-F</code>。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="排程工作總表問題-4供上面各則引用">排程工作總表（問題 4，供上面各則引用）<a class="headerlink" href="#排程工作總表問題-4供上面各則引用" title="Permanent link">&para;</a></h3>
 <table>

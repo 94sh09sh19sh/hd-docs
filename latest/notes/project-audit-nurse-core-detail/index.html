@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～六批修好
   
 
     
@@ -3652,6 +3652,34 @@
     
   
     4.45 迭代 45：資料正確性（全專案稽核批次 E）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-46-iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.46 迭代 46：效能與可維護性（全專案稽核批次 F）
   
 
     
@@ -10359,6 +10387,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 46 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15679,6 +15735,7 @@
 <li>問題與觸發情境：伺服器更新或停機的那幾分鐘，總覽螢幕那台電腦重開機（開機自動開啟瀏覽器）、或有人按了重新整理 → 停在瀏覽器的「無法連上這個網站」→ 伺服器恢復後不會自己重試，總覽螢幕一直黑著，直到有人過去按重新整理。</li>
 <li>建議修法：加一個只快取殼層（index.html、JS、CSS、字型）的 service worker，離線時顯示既有的「無法連線至伺服器，每 5 秒重試」畫面；或在部署手冊寫明總覽螢幕用帶自動重試的啟動方式。工作量：中。風險：service worker 會讓換版需要處理「舊殼層」，要用 network-first 載 index.html。</li>
 <li>驗證方式：停掉 API 與前端容器後重新整理，恢復容器後頁面應自己回到總覽螢幕。</li>
+<li><strong>修正（1205，迭代 46）</strong>：新增護理端 Service Worker（<code>sw-template.js</code>，只在正式建置註冊）：頁面殼層網路優先、3 秒逾時或連不上退回快取，帶雜湊的產物預先快取，<code>/api/</code> 與跨來源一律不經過。無頭瀏覽器實測 6 項全過，含停掉靜態伺服器後重新整理仍開得出殼層並顯示「無法連線至伺服器」、每 5 秒自動重試。<strong>待決定</strong>：院內護理端走 http，瀏覽器在非安全來源不提供 Service Worker，離線殼層在院內不會生效（localhost 與 HTTPS 下可用）；要生效須改 HTTPS、或總覽螢幕的瀏覽器啟動參數放行該來源、或照稽核原文的替代做法在部署手冊寫自動重試的啟動方式，與稽核第 6 節第 2 題（傳輸加密）同批，理由在實作規格書 4.46。驗收：<code>verify-iteration46-F</code>（假的 <code>self</code>／<code>caches</code>／<code>fetch</code> 裡跑 13 項）。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="ncore-17-護理記錄未簽核的修改離開即丟失">NCORE-17 護理記錄未簽核的修改離開即丟失<a class="headerlink" href="#ncore-17-護理記錄未簽核的修改離開即丟失" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15708,24 +15765,28 @@
 <li>位置：<code>apps/nurse-pwa/src/simple/Workbench.tsx:120-148</code></li>
 <li>依據：每一台開著簡易版的電腦每 15 秒打 beds、devices、patients（全部病人主檔）、treatment-sessions、help-resolution-options、help-categories、carousel/items，外加即時層的 overview 輪詢；其中選項清單與求助類別幾乎不變，病人主檔接了院方 API 後可能是全院透析病人。另有每次動作後與草稿產生中每 3 秒的重取。</li>
 <li>做法：選項清單、求助類別、床位改成登入時取一次＋開關或系統管理改動時重取；病人與療程改為串流推送或拉長間隔；動作後只重取受影響的那一支。工作量：中。預期效益：每台電腦的請求數減少一半以上，SQLite 單檔資料庫的讀取壓力下降，也縮小 NCORE-12 的競爭空檔。</li>
+<li><strong>修正（1205，迭代 46）</strong>：簡易版重取改依資料分級：平板 15 秒（實作規格書 4.8 驗收要求，照舊）、病人／療程／公告 60 秒保底、床位／選項清單／求助類別 5 分鐘保底；即時層帶來的療程指紋變了才重取療程，院方同步成功時間變了才重取病人與療程；動作後只重取受影響的那幾份（配平板、解除、下機只重取療程與平板，求助不重取）；即時總覽只在串流斷線時補拉。每 15 秒 7 支（約 28 次／分）→ 約 7.6 次／分，動作後由 7 支加總覽降到 0～3 支。驗收：<code>verify-iteration46-R</code>、<code>verify-iteration40</code>（簡易版重取比對）。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="ncore-o2-路由層級的程式碼分割">NCORE-O2 路由層級的程式碼分割<a class="headerlink" href="#ncore-o2-路由層級的程式碼分割" title="Permanent link">&para;</a></h3>
 <ul>
 <li>位置：<code>apps/nurse-pwa/src/App.tsx:19-41</code></li>
 <li>依據：所有頁面靜態 import，11/25 的建置產物是單一 857 KB（壓縮前）的 JS；總覽螢幕與簡易版也要下載、解析績效儀表板、系統管理（各一千多行）等頁面。<code>@hd/shared</code> 的搖樹有效（詞庫等資料沒有進包）。</li>
 <li>做法：PerformancePage、SystemPage、RewardsPage、ExternalReportsPage、TrendsPage、CarouselPage 等管理頁改 <code>React.lazy</code>；WallDisplayPage 與 Workbench 留在主包。工作量：小。預期效益：首屏 JS 減少約一半，總覽螢幕重開機後更快出現。</li>
+<li><strong>修正（1205，迭代 46）</strong>：護理端 15 頁改 <code>lazyPage</code>（稽核、成效基準、公告、臨床數值、新增裝置、衛教、對外報表、帳號審核、病人詳細資訊、成效、獎勵、班表、SOP、系統管理、病人趨勢），主包 875.18 → 549.31 kB（gzip 281.24 → 179.07），另有 17 個分割塊；下載失敗（換版後舊分割檔不在）重新載入一次，仍失敗畫「這一頁還沒載入」並每 5 秒自動重試。驗收：<code>verify-iteration46-F</code>（護理端主包 &lt; 650 kB、分割塊存在）。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="ncore-o3-即時層-context-每則事件都重繪整棵樹">NCORE-O3 即時層 context 每則事件都重繪整棵樹<a class="headerlink" href="#ncore-o3-即時層-context-每則事件都重繪整棵樹" title="Permanent link">&para;</a></h3>
 <ul>
 <li>位置：<code>apps/nurse-pwa/src/realtime-context.tsx:194、246-261</code></li>
 <li>依據：每則事件（含每 20 秒的心跳）都 <code>setLastEventAt(Date.now())</code>，context value 重建，App、導覽列、橫幅、整個 Workbench（TabletCell 沒有 memo）跟著重繪；用到 <code>lastEventAt</code> 的只有總覽螢幕頁尾。</li>
 <li>做法：<code>lastEventAt</code>、<code>reconnectAttempt</code> 拆到另一個 context，或心跳不更新 state、改用 ref＋總覽螢幕自己的時鐘讀取；TabletCell 以 <code>React.memo</code> 包起來。工作量：小。預期效益：簡易版 40 格平板時每 20 秒少一次整頁重繪。</li>
+<li><strong>修正（1205，迭代 46）</strong>：即時層的最後事件時間改存 ref、重連次數移到獨立的 context，心跳不再觸發任何狀態更新；工作台平板格包 <code>React.memo</code>（自訂比較）、動作處理函式經 ref 取最新、重取回來內容沒變的物件沿用原物件。驗收：<code>verify-iteration46-R</code>、<code>verify-iteration17-2</code>。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="ncore-o4-總覽螢幕每秒重繪整頁">NCORE-O4 總覽螢幕每秒重繪整頁<a class="headerlink" href="#ncore-o4-總覽螢幕每秒重繪整頁" title="Permanent link">&para;</a></h3>
 <ul>
 <li>位置：<code>apps/nurse-pwa/src/pages/WallDisplayPage.tsx:49-56、90</code></li>
 <li>依據：<code>useClock()</code> 在頁面根元件，每秒 <code>setNow</code> 讓所有求助卡與療程磚重繪；這台螢幕是 24 小時開著的。</li>
 <li>做法：時鐘抽成獨立元件；「N 分鐘前」改用每 30 秒更新一次的分鐘級時鐘。工作量：小。預期效益：長時間運作的 CPU 與耗電下降。</li>
+<li><strong>修正（1205，迭代 46）</strong>：總覽螢幕的時鐘抽成獨立元件每秒更新，頁尾「最後更新」每秒讀 ref，頁面根元件改用 30 秒的分鐘級時鐘（「N 分鐘前」），求助卡與病人格包 memo，整頁不再每秒重繪。驗收：<code>verify-iteration46-R</code>。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="ncore-o5-請求預設逾時與統一-401-處理">NCORE-O5 請求預設逾時與統一 401 處理<a class="headerlink" href="#ncore-o5-請求預設逾時與統一-401-處理" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15738,6 +15799,7 @@
 <li>位置：<code>apps/nurse-pwa/src/styles.css:12-17</code>、<code>src/assets/fonts/NotoSansTC-subset.woff2</code></li>
 <li>依據：可變字重 100～900 的子集，單檔 1.68 MB，<code>font-display: swap</code>；沒有 service worker，瀏覽器快取被清掉後每台電腦重新下載。</li>
 <li>做法：只留實際用到的字重範圍（例如 400～700），或依 unicode-range 切兩檔（常用字先載）。工作量：小。預期效益：首次載入少 0.5～1 MB，總覽螢幕開機後換字型的閃動縮短。</li>
+<li><strong>修正（1205，迭代 46）</strong>：依 <code>unicode-range</code> 把護理端字型切成介面用的 <code>NotoSansTC-ui</code>（608.93 kB，含護理端、共用與後端程式碼裡的字，2,071 字）與其餘字 <code>NotoSansTC-rest</code>（1,150.41 kB，出現才下載），首屏字型 1,684.52 → 608.93 kB。裁剪字重軸只省 5%（1,684 → 1,604 kB）且要改內插，不做。代價：兩檔合計 1,759 kB 比原本多 75 kB，病人姓名多半落在其餘字，總覽螢幕通常兩檔都會下載；好處在首屏與字型替換的閃動縮短，加上離線殼層後第二次起都從快取。驗收：<code>verify-iteration46-F</code> 字型覆蓋（範圍內 ui 都有、範圍外 rest 都有、合起來等於原檔）。細節在實作規格書 4.46</li>
 </ul>
 <h2 id="版本歷程">版本歷程<a class="headerlink" href="#版本歷程" title="Permanent link">&para;</a></h2>
 <table>

@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～六批修好
   
 
     
@@ -3652,6 +3652,34 @@
     
   
     4.45 迭代 45：資料正確性（全專案稽核批次 E）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-46-iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.46 迭代 46：效能與可維護性（全專案稽核批次 F）
   
 
     
@@ -10315,6 +10343,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 46 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15579,6 +15635,7 @@
 <li>依據：每改一題就複製整份問卷或題庫成新版本（<code>content.service.ts:202</code>、<code>:327</code>），版本只增不減。快照過期後要先列出三種版本，再對每一個版本各發一次帶巢狀關聯的查詢；改過 100 次之後，每 30 秒就是 100 多次查詢與上千列題目、選項。</li>
 <li>做法：舊版本內容不會再變，改成「已載入的版本留在記憶體、只補新版本」，或用一次查詢帶出所有版本的題目。</li>
 <li>工作量：小。預期效益：快照重建從數百次查詢降到幾次。</li>
+<li><strong>修正（1205，迭代 46）</strong>：內容標籤服務把已讀過的問卷、題庫、回饋版本留在記憶體（版本只增不改，沒有就地改題目或刪版本的方法），重建只列版本清單加補新版本。驗收（<code>verify-iteration46-G</code>）：發布 30 版題庫後重建 35 次（清單 5 次加新版 30 次）、再重建 5 次，快照內容與整份重讀完全相同。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="ai-o2-跑馬燈清單沒有分頁每次都帶出所有退回與失敗的歷史">AI-O2 跑馬燈清單沒有分頁，每次都帶出所有退回與失敗的歷史<a class="headerlink" href="#ai-o2-跑馬燈清單沒有分頁每次都帶出所有退回與失敗的歷史" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15586,6 +15643,7 @@
 <li>依據：<code>listAll()</code> 回傳全部，<code>toEntries</code> 再對所有有 <code>aiJobId</code> 的列查背景工作、對排隊中的各查一次 <code>countAhead</code>。你知道嗎草稿、隨版本帶入、病友小撇步會持續累積，一年可達上千列。</li>
 <li>做法：預設只列待核准、已核准與最近 30 天的退回或失敗；歷史另一支分頁端點。</li>
 <li>工作量：小。預期效益：跑馬燈頁回應時間與傳輸量不隨使用時間成長。</li>
+<li><strong>修正（1205，迭代 46）</strong>：<code>GET /carousel/items</code> 只列非退回、非失敗，加最近 30 天的退回與產生失敗；新增 <code>GET /carousel/items/history</code>（<code>offset</code>、<code>limit</code> 1～100、預設 20，由新到舊）；護理端跑馬燈頁「退回」卡片一律出現，下方「看更早的紀錄」分頁載入。驗收（<code>verify-iteration46-G</code>）：172 則清單不含 30 天以前的退回失敗、待核准與已核准全在；歷史 86 則分頁走完不重不漏；<code>limit</code> 101、<code>offset</code> -1 回 400。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="ai-o3-maplatest-對每一件排隊中的工作各查一次排隊位置">AI-O3 <code>mapLatest</code> 對每一件排隊中的工作各查一次排隊位置<a class="headerlink" href="#ai-o3-maplatest-對每一件排隊中的工作各查一次排隊位置" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15601,6 +15659,7 @@
 <li>依據：<code>pruneSignedSuggestions</code> 每 5 秒做一次 <code>distinct</code> 查詢加一次護理紀錄查詢；紀錄一直沒簽核的建議會永遠留在掃描範圍裡。</li>
 <li>做法：改在簽核當下（<code>NursingRecordsService.sign</code>）刪該則求助未加入的建議，巡檢只做停止條件。</li>
 <li>工作量：小。預期效益：每天約 1.7 萬次不必要的查詢。</li>
+<li><strong>修正（1205，迭代 46）</strong>：床邊巡檢不再每 5 秒掃所有未加入的建議：簽核當下在同一個交易裡刪該則求助未加入的建議；整理得比簽核慢的不寫未加入建議；後端啟動時跑一次收拾升級前的殘留。驗收（<code>verify-iteration46-D</code>）：簽核當下只留加入的、別則不受影響、簽核後才整理完不寫、巡檢不刪、啟動收拾刪 1 條。細節在實作規格書 4.46</li>
 </ul>
 <h2 id="版本歷程">版本歷程<a class="headerlink" href="#版本歷程" title="Permanent link">&para;</a></h2>
 <table>

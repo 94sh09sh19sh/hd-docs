@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～五批修好
+    1209 — 脫水量的界線照醫師定的改成 15 公升；全專案檢查第三～六批修好
   
 
     
@@ -3652,6 +3652,34 @@
     
   
     4.45 迭代 45：資料正確性（全專案稽核批次 E）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-46-iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.46 迭代 46：效能與可維護性（全專案稽核批次 F）
   
 
     
@@ -10315,6 +10343,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/iteration-46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 46 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15480,6 +15536,7 @@
 <li>影響：稽核頁使用期間全系統的寫入延遲；與《資料庫使用規範》7.1 不符。</li>
 <li>建議修法：兩道查詢改用 <code>this.readOnly</code>。工作量：小。風險：唯讀連線可能看不到剛寫入的那一筆，稽核頁可以接受。</li>
 <li>驗證方式：<code>verify-iteration19</code> 的稽核查詢步驟照跑；以 50 萬列合成稽核資料量測查詢期間 <code>POST /device/help-requests</code> 的延遲。</li>
+<li><strong>修正（1205，迭代 46）</strong>：稽核查詢的 <code>findMany</code> 與 <code>count</code> 改走唯讀連線。驗收：<code>verify-iteration46-D</code>（稽核頁路徑照常）；寫入連線被佔住時的量測見 ARCH-01。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="sec-10-本文上限沿用預設-100-kb檔案匯入宣告的-2-mb-到不了">SEC-10 本文上限沿用預設 100 KB，檔案匯入宣告的 2 MB 到不了<a class="headerlink" href="#sec-10-本文上限沿用預設-100-kb檔案匯入宣告的-2-mb-到不了" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15561,6 +15618,7 @@
 <li>依據：每個護理端請求（總覽輪詢、串流建立、所有操作）先查 <code>nurse_sessions</code> 再查 <code>nurses</code>，兩次都排在連線數為 1 的寫入連線上。</li>
 <li>做法：合成一次查詢（<code>include: { nurse: true }</code>），改走唯讀連線。工作量：小。</li>
 <li>預期效益：每個請求少一次往返，寫入連線不被讀取佔用。要驗登出後立即失效的行為不變。</li>
+<li><strong>修正（1205，迭代 46）</strong>：護理端守衛改成一次查詢帶出登入階段與護理師（<code>findByTokenIdWithNurse</code>，唯讀連線）；權杖的 sub 與階段的護理師對不上視同帳號不存在。閒置逾時、節流寫入、作廢仍在寫入連線。驗收（<code>verify-iteration46-D</code>）：登出後立即 401 共 10/10、閒置逾時、作廢理由、停權 401 行為不變。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="sec-o2-平板每-3-秒一次的輪詢每次都寫資料庫">SEC-O2 平板每 3 秒一次的輪詢每次都寫資料庫<a class="headerlink" href="#sec-o2-平板每-3-秒一次的輪詢每次都寫資料庫" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15568,6 +15626,7 @@
 <li>依據：<code>GET /device/session</code> 每次呼叫 <code>touchLastSeen</code>（兩次讀、一次寫，<code>synchronous=FULL</code> 下每次寫入都要同步寫入磁碟），加上守衛與綁定查詢共約五次查詢。15 到 30 台平板全天輪詢，等於每秒 5 到 10 筆寫入交易，與求助寫入排同一條連線。線上門檻是 90 秒，用不到 3 秒的精度。</li>
 <li>做法：記憶體記上一次寫入時間，距上次不到 15 到 30 秒就不寫；斷線補記的判斷照舊在寫入時做。工作量：小。</li>
 <li>預期效益：寫入量降到五分之一以下，WAL 成長同步下降。節流間隔要遠小於線上門檻。</li>
+<li><strong>修正（1205，迭代 46）</strong>：<code>touchLastSeen</code> 與前景回報在記憶體記每台上次寫入時間，距今不到 min(30 秒, 線上門檻／3) 且資料庫值未被外部改過就不寫；斷線補記以記憶體裡最後一次連線為起點。驗收（<code>verify-iteration46-R</code>）：30 秒內 4 次都不寫、滿 30 秒寫；HTTP 連問 6 次只寫 1 次；前景回報沒變不寫、狀態改變立刻寫並留稽核。細節在實作規格書 4.46</li>
 </ul>
 <h3 id="sec-o3-登入階段表不清理helmet-用預設值">SEC-O3 登入階段表不清理，helmet 用預設值<a class="headerlink" href="#sec-o3-登入階段表不清理helmet-用預設值" title="Permanent link">&para;</a></h3>
 <ul>
