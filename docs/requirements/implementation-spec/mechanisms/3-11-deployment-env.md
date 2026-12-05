@@ -40,6 +40,20 @@
 | 開機 | 斷電重開後 Docker Desktop 要能在無人操作下起來（DEP-21 第 4 項、Q-27）。**1007 答覆**：不設自動登入，斷電後出現警示由護理長重新登入；要求改成「護理長登入之後不必再做任何事」 |
 | 防毒 | **Docker 的資料目錄加入排除清單**（DEP-21） |
 
+**1205 現況（迭代 36.1～46 疊上去的規則）**：
+
+| 規則 | 現況 | 見 |
+|---|---|---|
+| 常駐服務重新啟動 | 六個常駐服務的 `restart` 由 `unless-stopped` 改 `always`，`check:container` 會檢查；院內 v0.5.0 仍是舊值，換版後才生效 | 4.36.1 |
+| 換版與還原 | 停後端改成連容器一起移除（`rm --stop --force api`）；遷移中途失敗照 W-20 退回；正式環境 seed 拒跑 | 4.41 |
+| 零院外連線盤點 | `check:egress` 讀 lockfile 全部套件、全部 compose 疊加檔、Dockerfile 逐條指令；`--config-dir` 掃主機設定目錄 | 4.44 |
+| 健康檢查 | `/api/health` 多回版本與資料庫延遲；每個回應帶 `X-Request-Id`，日誌一行一個請求、不記病歷號 | 4.43 |
+| 正式環境強制 | 首次登入改密碼一律開（`PASSWORD_CHANGE_ENFORCED`）；`LLM_PROVIDER=onprem` 時推論端點要是院內位址 | 4.44 |
+| 時區 | 後端時區取 `TZ` 或主機時區，登入與串流 `HELLO` 回傳給前端；啟動時檢查 Asia/Taipei 照舊 | 4.46 |
+| 新設定值 | 迭代 44～46 新增的設定值都有預設，換版不必改 `.env` | 4.44～4.46 |
+
+**還沒做**：`SQLITE_READER_CONNECTIONS`、`SQLITE_TRANSACTION_MAX_WAIT_MS`、`SQLITE_TRANSACTION_TIMEOUT_MS` 與 `AI_JOB_SWEEP_INTERVAL`、`AI_JOB_TIME_LIMIT`、`AI_JOB_MAX_MODEL_CALLS`、`SOP_ANSWER_TIMEOUT` 七個還沒列進 `docker-compose.yml`（compose 不用 `env_file`、逐一列變數），院內在 `.env` 改了也不會生效，只能用預設值；要開放調整得改 compose，屬程式工作，另排。
+
 ---
 
 [← 回實作規格書](../../implementation-spec.md)　[← 回進度首頁](../../../index.md)

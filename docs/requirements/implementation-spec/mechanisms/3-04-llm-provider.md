@@ -57,6 +57,20 @@ LlmProviderPort ── HttpLlmProvider ──▶ AI 閘道（services/ai-gateway
 
 12. **思考型模型的思考與回答分開算**。各項功能的 `maxOutputTokens` 只算回答，思考額度由閘道另加（`config.yaml` 的 `reasoning_budget_tokens`），思考預設開到最高；**被截斷或空白的回答一律是失敗**，不得當成功交出（閘道回 `finish_reason: length`、後端 `HttpLlmProvider` 丟錯）。1201 前閘道一律回 `stop`，gpt-oss 這類模型的空白回答被當成成功（4.37）
 
+**1205 現況（迭代 39～46 疊上去的規則）**：
+
+| 規則 | 現況 | 設定值（預設） | 見 |
+|---|---|---|---|
+| 院內推論端點只准院內位址 | 正式環境且 `LLM_PROVIDER=onprem` 時，`LLM_ENDPOINT` 不是院內位址就拒絕啟動，訊息只印主機名稱；AI 閘道開著院內限制時 `base_url` 要是院內位址，否則健康檢查回設定有誤；確定要用院外專屬端點時寫進閘道 `config.yaml` 的 `allowed_external_hosts`；呼叫模型的 HTTP 客戶端不讀代理伺服器環境變數 | `AI_GATEWAY_REQUIRE_INTERNAL`（compose 寫死 1，實驗室不設） | 4.44 |
+| 背景佇列不停擺 | 單件出錯只影響那一件；巡檢喚醒停下的迴圈、回收卡在處理中的工作，出錯重試上限 5 次；成功與失敗的寫入改條件式 | `AI_JOB_SWEEP_INTERVAL`（30 秒） | 4.45 |
+| 優先順序與上限 | `ai_jobs.priority`：護理紀錄草擬 10、其他 100，先排小的；每件工作有總時限與送模型次數上限（用語重寫、字數重寫合併算），每次呼叫的逾時不超過剩下的時間 | `AI_JOB_TIME_LIMIT`（10 分鐘）、`AI_JOB_MAX_MODEL_CALLS`（3） | 4.45 |
+| SOP 查詢非同步 | 送出時先回原文段落，模型的回答之後補上（`GET /sop/queries/:id`）；同一位護理師一次只等一題；後端重新啟動前沒答完的標失敗 | `SOP_ANSWER_TIMEOUT`（60 秒） | 4.45 |
+| 護理紀錄初稿提早算 | 事件記錄、依自報預填、求助處置建立當下，AI 總開關開著就自動排進背景佇列；初稿綁定生成當時的預填，生成期間改過就不寫回並重排 | — | 4.39、4.40 |
+| 跑馬燈不等 AI | 公告與院內衛教拿掉 AI，只有「你知道嗎」用 AI 草擬 | — | 4.39 |
+| 未加入的建議 | 簽核護理紀錄的同一個交易刪掉該則求助沒加入的建議，簽核後才整理完的不寫 | — | 4.46 |
+
+**還沒做**：迭代 45 的四個設定值（上表 `AI_JOB_*` 三個與 `SOP_ANSWER_TIMEOUT`）還沒列進 `docker-compose.yml`，院內只能用預設值（與 3.9 的 SQLite 三個同一件事）。
+
 ---
 
 [← 回實作規格書](../../implementation-spec.md)　[← 回進度首頁](../../../index.md)
