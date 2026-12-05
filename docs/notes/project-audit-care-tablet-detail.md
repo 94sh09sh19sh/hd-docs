@@ -227,6 +227,7 @@
 - 信心：已確認
 - 工作量：小
 - 內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 `deploy/records/1201-project-audit/PAT.md`「PAT-13」
+- **修正（1205，迭代 52）**：已修：`shell.pin` 加 `SHELL_COMMIT`（40 碼），建置時核對 tag 指到的 commit 等於它並 checkout 那個 commit；tag 被 `git tag -f` 移動或只寫短碼時建置失敗。Gradle 相依驗證沒做（外殼 repo 的事，待決定）。驗收：`verify:iteration52`。細節在實作規格書 4.52
 
 ### PAT-14 花園與麻將快速連點時兩步拿到同一個序號
 
@@ -313,6 +314,7 @@
 - 信心：已確認
 - 工作量：小
 - 內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 `deploy/records/1201-project-audit/PAT.md`「PAT-20」
+- **修正（1205，迭代 52）**：同 SEC-15：下載頁照舊走 HTTP（新平板還不信任院內 CA），安裝前以護理端「新增裝置」的核對值核對（部署手冊 Y-11）。細節在實作規格書 4.52
 
 ## 最佳化機會
 

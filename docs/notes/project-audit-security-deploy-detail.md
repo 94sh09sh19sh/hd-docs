@@ -57,6 +57,7 @@
 - 工作量：中
 - 查證（1201）：成立；與 SEC-01 同一件事；現況是實作規格書 4.10 的既有決定，要改先改需求
 - 內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 `deploy/records/1201-project-audit/DEPLOY.md`「DEPLOY-01」
+- **修正（1205，迭代 52）**：同 SEC-01，已修。驗收：`verify:iteration52`、`check:container` 新一項。細節在實作規格書 4.52，修法細節在私人紀錄
 
 ### DEPLOY-02 Prisma 外套在正式環境不擋破壞性指令，reset 會自動跑 seed
 
@@ -158,6 +159,7 @@
 - 影響：全部平板同時失效；時間很遠但必然發生。
 - 建議修法：patient-web 啟動時把憑證的 `validTo` 寫到 `/keys/public/shell.json` 旁或交給 api，護理端系統狀態在到期前 60 天亮黃、30 天亮紅；static-server 定期（例如每小時）檢查憑證檔 mtime，變了就 `setSecureContext` 重新載入，不必手動重新啟動。工作量：小。風險：api 沒有掛 hd-keys，要經 patient-web 回報或讓 api 以唯讀掛 `tls/`（check-container 的金鑰規則要一起改）。
 - 驗證方式：開發機以 `-days 31` 簽一張測試憑證，確認護理端出現提醒、替換後不重新啟動即生效。
+- **修正（1205，迭代 52）**：已修：兩個網頁服務啟動時印到期日、每小時看憑證檔換了就換上；後端讀兩個服務正在送的憑證，護理端「資料庫與備份」到期前 60 天黃、30 天紅，並每天記日誌警告。驗收：`verify:iteration52:api`。細節在實作規格書 4.52，修法細節在私人紀錄
 
 ### DEPLOY-11 `check:egress` 覆蓋比宣稱的小
 
@@ -192,6 +194,7 @@
 - 信心：已確認
 - 工作量：小
 - 內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 `deploy/records/1201-project-audit/DEPLOY.md`「DEPLOY-13」
+- **修正（1205，迭代 52）**：已修：外殼釘選加 commit，tag 被移動或只寫短碼就不建；安裝檔下載那一半同 SEC-15。沒做：外殼 repo 的 Gradle 相依驗證（待決定，要外殼發新版）。驗收：`verify:iteration52`（暫存 git repo 實跑）。細節在實作規格書 4.52，修法細節在私人紀錄
 
 ### DEPLOY-14 設定範本與實際讀取的變數對不上；JWT_SECRET 不檢查強度
 

@@ -76,7 +76,7 @@ cd $root\repo
 
 ### 0.5 先接受的一件事
 
-**平板第一次下載 APK 走的是 HTTP。** 那時平板還不信任院內 CA，下載頁若只有 HTTPS，平板的瀏覽器會先跳一個「連線不是私人連線」給拿平板的人看。因此病人端的埠同時接 HTTP 與 HTTPS，**HTTP 只留下載頁**，其餘一律轉到 HTTPS。下載頁上列出 APK 與簽章憑證的 SHA-256，要核對可以對照 Y-05 的輸出；Android 本身也會擋下簽章不同的覆蓋安裝。
+**平板第一次下載 APK 走的是 HTTP。** 那時平板還不信任院內 CA，下載頁若只有 HTTPS，平板的瀏覽器會先跳一個「連線不是私人連線」給拿平板的人看。因此病人端的埠同時接 HTTP 與 HTTPS，**HTTP 只留下載頁**，其餘一律轉到 HTTPS。下載頁上列出 APK 與簽章憑證的 SHA-256，要核對可以對照 Y-05 的輸出；Android 本身也會擋下簽章不同的覆蓋安裝。下載頁沒加密，頁面上的值可能跟 APK 一起被換掉：下一個 tag 起（迭代 52）以護理端「新增裝置」（HTTPS）的核對值為準，做法在 Y-11。護理端也從那一版起改走 HTTPS、用同一張伺服器憑證，護理站電腦要信任院內 CA（《[本系統換版與退回之一](ref-upgrade-next.md)》1.7）。
 
 ### 0.6 開發機實測結果（0927）
 
@@ -172,7 +172,7 @@ notepad $cfg
 docker compose --env-file $cfg --profile shell build shell-builder
 ```
 
-第一次要下載 Android SDK、Gradle 與外殼的全部建置相依（約 1.5 GB）。**這一步可以連外、而且必須連外**；它不掛任何資料卷（DEP-14）。建置時會核對：外殼 clone 裡有沒有釘住的 tag、tag 裡的版本與契約版本對不對、外殼原始碼裡有沒有指向院外的網址。
+第一次要下載 Android SDK、Gradle 與外殼的全部建置相依（約 1.5 GB）。**這一步可以連外、而且必須連外**；它不掛任何資料卷（DEP-14）。建置時會核對：外殼 clone 裡有沒有釘住的 tag、tag 裡的版本與契約版本對不對、外殼原始碼裡有沒有指向院外的網址；下一個 tag 起（迭代 52）另核對 tag 指到的 commit 等於 `shell.pin` 的 `SHELL_COMMIT`（tag 被移動過就不建）。
 
 **怎麼知道成功了**：輸出最後幾行有「✓ 外殼 v0.x.x（…，契約第 1 版）已準備好，相依已下載」（`v0.x.x` 是 `shell.pin` 釘的那一版，1001 起是 `v0.3.0`）。
 
@@ -182,6 +182,7 @@ docker compose --env-file $cfg --profile shell build shell-builder
 | `tag … 裡的 gradle.properties 宣告的版本是 …，兩者要相同` | 外殼那一版的 tag 打錯了。**開發端的問題**，不在現場修 |
 | `外殼 … 實作契約第 N 版，本系統 shell.pin 要的是第 M 版` | 本系統與外殼的版本沒配對。回開發端，不在現場修 |
 | `外殼原始碼裡有指向院外的網址` | 同上。這是刻意擋的（FR-S07） |
+| 提到 `SHELL_COMMIT` 與 tag 指到的 commit 不同（下一個 tag 起） | 外殼 repo 的 tag 被移動過，或 `shell.pin` 寫錯。**開發端的問題**，不在現場修、不要改 `shell.pin` |
 | 下載 `dl.google.com`、`services.gradle.org`、`maven.google.com` 逾時 | 對外連線被擋。照[《從零部署本系統之一：容器路線的原冊》](ref-fresh-install-detail.md) W-06 查；外殼建置要連的網域完整清單在 Q-32（0930 院方答覆：對外連線是常態、沒有限制） |
 | `failed to resolve source metadata for docker.io/library/eclipse-temurin`，後面有 `lookup production.cloudfront.docker.com: no such host` | 下載基底映像時查不到 Docker Hub 的下載站（DNS，1001 院內遇過）。先重跑；`Resolve-DnsName production.cloudfront.docker.com` 查得到就重新啟動 Docker Desktop；主機也查不到、改用 `-Server 8.8.8.8` 才查得到，就是院內 DNS 的問題，找資訊室。單獨測這一段：`docker pull eclipse-temurin:17-jdk-jammy` |
 | 停在 `gradle.zip` 那一步很久沒有進度 | 網路太慢或連線卡住。Dockerfile 已設「60 秒內低於 1 KB/s 就中斷並重試五次」，失敗會自己結束；再跑一次 Y-04，已完成的層不會重下載 |
@@ -240,7 +241,7 @@ docker compose --env-file $cfg logs patient-web --tail 5
 | **最後一次**啟動的記錄是「找不到伺服器憑證…暫以 HTTP 提供」 | Y-05 還沒跑成功，或跑完沒有重新啟動 `patient-web` |
 | 下載頁顯示「外殼 App 尚未建置」 | 同上 |
 
-> **伺服器憑證換過之後也要做這一步**：`shell-builder` 發現主機位址變了、或憑證 30 天內到期時會重新簽一張， `patient-web` 要重新啟動才讀得到。CA 沒變，平板不受影響。
+> **伺服器憑證換過之後也要做這一步**：`shell-builder` 發現主機位址變了、或憑證 30 天內到期時會重新簽一張， `patient-web` 要重新啟動才讀得到。CA 沒變，平板不受影響。下一個 tag 起（迭代 52）不必：`patient-web`、`nurse-web` 每小時看一次憑證檔、換了就自己換上，要立刻生效才 `restart patient-web nurse-web`；第一次部署時憑證還沒有、先以 HTTP 提供的，憑證出現後一小時內自己改走 HTTPS。
 
 ---
 

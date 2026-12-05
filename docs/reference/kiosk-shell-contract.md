@@ -142,7 +142,7 @@ POST /api/device/foreground        （裝置驗證：序號＋金鑰標頭，與
 |---|---|---|
 | 外殼版本 | 外殼 repo `gradle.properties` 的 `hdShellVersion` | 三段數字。發版時打同名 tag：`0.2.0` → `v0.2.0` |
 | 外殼實作的契約版本 | 外殼 repo `gradle.properties` 的 `hdShellContractVersion` | 等於本文件的版本 |
-| 本系統釘住哪一版外殼 | 本系統 `services/shell-builder/shell.pin` 的 `SHELL_TAG` | `shell-builder` **只建這一個 tag**，不建分支的最新狀態（DEP-44） |
+| 本系統釘住哪一版外殼 | 本系統 `services/shell-builder/shell.pin` 的 `SHELL_TAG`，1205 迭代 52 起加 `SHELL_COMMIT` | `shell-builder` **只建這一個 tag**，不建分支的最新狀態（DEP-44） |
 | 本系統要的契約版本 | `shell.pin` 的 `SHELL_CONTRACT_VERSION`、`KIOSK_SHELL_CONTRACT_VERSION` | 兩者必須相同，`npm run verify:iteration12` 會核對 |
 
 `shell-builder` 建置前核對三件事，任何一件對不上就不建：tag 存在、tag 裡的版本等於 tag 名稱、tag 裡宣告的契約版本等於 `shell.pin`。
@@ -172,7 +172,7 @@ POST /api/device/foreground        （裝置驗證：序號＋金鑰標頭，與
 4. **兩個 repo 的 commit 訊息互相寫對方的 tag 或 commit**（實作規格書 3.3）
 5. 部署新版本系統之後，所有舊外殼都會顯示「版本不相容」，直到逐台換上新 APK——**所以契約能不改就不改**，能放網頁的一律放網頁
 
-只改外殼內部（例如換套件版本）不動契約：外殼版本加一、打 tag、改 `shell.pin` 的 `SHELL_TAG` 即可。
+只改外殼內部（例如換套件版本）不動契約：外殼版本加一、打 tag、改 `shell.pin` 的 `SHELL_TAG` 與 `SHELL_COMMIT` 兩行（後者是那個 tag 指到的 40 碼 commit，外殼 repo 執行 `git rev-parse <tag>^{commit}` 取得；1205 迭代 52 起 `shell-builder` 核對兩者一致，tag 被移動就不建）。
 
 ---
 
