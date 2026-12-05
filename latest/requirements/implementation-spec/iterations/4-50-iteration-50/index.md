@@ -94,7 +94,7 @@ hardening、races 裡對應的「已知問題」改成一般斷言。
 | `npm run verify:iteration50:api`  | API（self）  | 三支依序：A（本文解析失敗 6 種：中文、識別碼一致、日誌一行，21 項）、hardening（登入與越權表）、races（求助與綁定競態、院方壞資料）；都在行程內自己起後端                                            |
 | `npm run typecheck:scripts`       | 手動         | `.mjs` 型別檢查；目前 23 個錯，不在 gate                                                                                                                                                             |
 
-**驗收現況（1205）**：在 `4708dde` 跑完整 `npm run verify:all -- --api`：通過 55、失敗 3。`47:api` 是迭代 52 讓護理端 `api.ts` 多讀 `VITE_API_SAME_ORIGIN`、47-N 載入時中止，`3c09b4d` 修好、重跑通過；`32:api`（乾淨 clone 沒有 `.env`、缺 `DATABASE_URL`）與 `verify:iteration10`（要先建病人端產物）是環境前提，與本迭代無關。`npm run gate`：（待回填：gate）。`verify:iteration50:api` 單跑三支通過；GitHub 上 gate 第一次執行成功。沒跑：分冊 bj 系列的人工項。
+**驗收現況（1205）**：在 `4708dde` 跑完整 `npm run verify:all -- --api`：通過 55、失敗 3。`47:api` 是迭代 52 讓護理端 `api.ts` 多讀 `VITE_API_SAME_ORIGIN`、47-N 載入時中止，`3c09b4d` 修好、重跑通過；`32:api`（乾淨 clone 沒有 `.env`、缺 `DATABASE_URL`）與 `verify:iteration10`（要先建病人端產物）是環境前提，與本迭代無關。`npm run gate`（`e6c0567`，含 `test:unit` 6 支 80 項）：通過 69、略過 2（37 缺 AI 閘道相依、40 是組合）、失敗 0，Windows 218 秒。最終完整 `verify:all -- --api`（`e6c0567`，23:05 起跑）：通過 52、略過 1（25:api 時段）、失敗 5，全是環境或時段——15、16、24:api 在台北 23～24 點腳本自己拒跑（同日下午那輪都過），另兩支同上是環境前提。`verify:iteration50:api` 單跑三支通過；GitHub 上 gate 第一次執行成功。沒跑：分冊 bj 系列的人工項。
 
 **腳本改動**：TEST-03、TEST-08、TEST-02 改寫的既有驗收、遊戲補送的七支逐字比對、護理端時區的 47-A、迭代 52 造成的 47-N 與 51-U、`verify:iteration42`、verify-all，見《[既有驗收腳本的刻意改動紀錄](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/implementation-spec-script-changes/index.md)》第四十九次。
 
