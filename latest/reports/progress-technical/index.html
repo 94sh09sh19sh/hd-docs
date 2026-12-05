@@ -17063,7 +17063,7 @@
 <li>需求來源六份，衝突時以實作規格書為準（資料庫使用規範、部署規範優先權等同），動工前至少讀前三份（第 1 節）</li>
 <li>七條不可違反的約束：前端不碰資料庫、身分驗證自建、存取控制在後端、業務邏輯不嵌資料庫語法、測試資料虛構、零院外連線、模型呼叫一律經 <code>AiGatewayService</code>（第 3 節）</li>
 <li>迭代 52、50 完成時的規模：259 條路由，其餘同迭代 51（52 多兩條路由，50 沒有改規模）。迭代 51 完成時的規模（36.1、37、39、41、42.1、43 沒有改規模，38 只多一支遷移，40 多一個營運參數，42、44、45 各多一種稽核動作、48、49 各多兩種、51 多三種，44、45、46、47、49 各多一條路由、51 多四條，45 另多一張表，51 另多一個權限碼與一種角色）：257 條路由、112 張表、184 種稽核動作、32 個權限碼、9 種角色、28 個功能開關、52 個營運參數（51 個整數、1 個文字；第 6 節「規模」）</li>
-<li>已完成範圍：迭代 24～49、51 在第 6 節，迭代 1～23 收進子文件《技術端進度報告之一》</li>
+<li>已完成範圍：迭代 24～52 在第 6 節，迭代 1～23 收進子文件《技術端進度報告之一》</li>
 <li>第 7 節高風險三項：1010 迭代 18 完成實作，對真實病人開啟仍要 Q-02、Q-03；1028 迭代 31 加第四項（連點成畫常模對照），另要 Q-40 第 1、3 題</li>
 <li>第 9 節已知粗糙處八項，第 1、7、8 項已解除（第 1 項重複病歷號回 500 由 1204 迭代 43 的全域例外過濾器解除）；授權判斷本身沒有問題</li>
 <li>第 12 節下一階段（首波試用前的待辦，1201 改寫）、第 13 節每次動工前的自我檢查</li>
@@ -18256,7 +18256,7 @@
 <li>shared：新檔 <code>account-management.ts</code>（<code>accountActionBlock</code>，後端與畫面共用同一支規則）；<code>Permission.NURSE_ACCOUNT_MANAGE</code>（<code>nurse:account-manage</code>，給護理長與護理站管理者，不隨審核權限分享）；<code>NurseRole.WALL_DISPLAY</code>（列在唯讀角色，權限只有病人監看）；三種稽核動作；<code>NurseProfile.passwordResetAt</code>、<code>NurseAuthErrorCode.ACCOUNT_SUSPENDED</code>；導覽「帳號審核」兩種權限任一即可</li>
 <li>後端：<code>GET /nurses/accounts</code>、<code>POST /nurses/:id/suspend</code>、<code>/reactivate</code>、<code>/reset-password</code>；<code>nurse.repository.ts</code> 條件式改狀態、重設；守衛每個請求看帳號狀態；遷移 <code>iteration51_nurse_password_reset</code>（<code>nurses.password_reset_at</code>）；總覽、即時串流、院方同步現況、今天的花瓶四支加 <code>@AllowReadOnlyRoles()</code>（其他唯讀角色沒有病人監看權限，仍是 403）</li>
 <li>護理端：<code>NursesPage.tsx</code> 加「停用與密碼」欄（臨時密碼只放在畫面記憶體）、<code>ChangePasswordPage.tsx</code>；新檔 <code>realtime-reset.ts</code>（登出後的空狀態、世代閘門），<code>realtime-context.tsx</code> 登出全清、晚到的回應丟掉；<code>api.ts</code> 的 <code>classifyAuthFailure</code> 與新訊號 <code>session-ended</code>，<code>auth-context.tsx</code> 回登入並說原因、總覽螢幕例外（<code>isWallScreen</code>）；<code>App.tsx</code> 顯示用帳號不論網址只畫總覽螢幕</li>
-<li>新增 <code>verify:iteration51-U</code>（<code>verify:iteration51:api</code>）：現況 144 過 1 紅（步驟 11 還在找改名前的 <code>keepsOwnAuthAlarm</code>），顯示用帳號那一段的後端驗收（步驟 12）還沒補；<code>verify-iteration44-nurse.mjs</code> 兩項、<code>verify-iteration25.mjs</code> 一項跟著新寫法改</li>
+<li>新增 <code>verify:iteration51-U</code>（<code>verify:iteration51:api</code>）：步驟 11 原本找改名前的 <code>keepsOwnAuthAlarm</code>（144 過 1 紅），1205 晚在 <code>4708dde</code> 改認 <code>isWallScreen</code> 後通過；顯示用帳號那一段的後端驗收（步驟 12）還沒補；<code>verify-iteration44-nurse.mjs</code> 兩項、<code>verify-iteration25.mjs</code> 一項跟著新寫法改</li>
 <li>待使用者確認：非最高權限只能處理權限不超過自己的帳號（護理長與管理者因此互相不能處理）；待決定：臨時密碼有效期限、顯示用帳號的登入時效；「以 ○○ 身分簽核」沒做</li>
 <li>院內換版：一支只加欄的遷移；帳號停用與重設、顯示用帳號的建法在部署手冊《本系統換版與退回之一》1.6</li>
 </ul>

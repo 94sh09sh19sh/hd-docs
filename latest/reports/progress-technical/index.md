@@ -14,7 +14,7 @@
 - 需求來源六份，衝突時以實作規格書為準（資料庫使用規範、部署規範優先權等同），動工前至少讀前三份（第 1 節）
 - 七條不可違反的約束：前端不碰資料庫、身分驗證自建、存取控制在後端、業務邏輯不嵌資料庫語法、測試資料虛構、零院外連線、模型呼叫一律經 `AiGatewayService`（第 3 節）
 - 迭代 52、50 完成時的規模：259 條路由，其餘同迭代 51（52 多兩條路由，50 沒有改規模）。迭代 51 完成時的規模（36.1、37、39、41、42.1、43 沒有改規模，38 只多一支遷移，40 多一個營運參數，42、44、45 各多一種稽核動作、48、49 各多兩種、51 多三種，44、45、46、47、49 各多一條路由、51 多四條，45 另多一張表，51 另多一個權限碼與一種角色）：257 條路由、112 張表、184 種稽核動作、32 個權限碼、9 種角色、28 個功能開關、52 個營運參數（51 個整數、1 個文字；第 6 節「規模」）
-- 已完成範圍：迭代 24～49、51 在第 6 節，迭代 1～23 收進子文件《技術端進度報告之一》
+- 已完成範圍：迭代 24～52 在第 6 節，迭代 1～23 收進子文件《技術端進度報告之一》
 - 第 7 節高風險三項：1010 迭代 18 完成實作，對真實病人開啟仍要 Q-02、Q-03；1028 迭代 31 加第四項（連點成畫常模對照），另要 Q-40 第 1、3 題
 - 第 9 節已知粗糙處八項，第 1、7、8 項已解除（第 1 項重複病歷號回 500 由 1204 迭代 43 的全域例外過濾器解除）；授權判斷本身沒有問題
 - 第 12 節下一階段（首波試用前的待辦，1201 改寫）、第 13 節每次動工前的自我檢查
@@ -767,7 +767,7 @@ ______________________________________________________________________
 - shared：新檔 `account-management.ts`（`accountActionBlock`，後端與畫面共用同一支規則）；`Permission.NURSE_ACCOUNT_MANAGE`（`nurse:account-manage`，給護理長與護理站管理者，不隨審核權限分享）；`NurseRole.WALL_DISPLAY`（列在唯讀角色，權限只有病人監看）；三種稽核動作；`NurseProfile.passwordResetAt`、`NurseAuthErrorCode.ACCOUNT_SUSPENDED`；導覽「帳號審核」兩種權限任一即可
 - 後端：`GET /nurses/accounts`、`POST /nurses/:id/suspend`、`/reactivate`、`/reset-password`；`nurse.repository.ts` 條件式改狀態、重設；守衛每個請求看帳號狀態；遷移 `iteration51_nurse_password_reset`（`nurses.password_reset_at`）；總覽、即時串流、院方同步現況、今天的花瓶四支加 `@AllowReadOnlyRoles()`（其他唯讀角色沒有病人監看權限，仍是 403）
 - 護理端：`NursesPage.tsx` 加「停用與密碼」欄（臨時密碼只放在畫面記憶體）、`ChangePasswordPage.tsx`；新檔 `realtime-reset.ts`（登出後的空狀態、世代閘門），`realtime-context.tsx` 登出全清、晚到的回應丟掉；`api.ts` 的 `classifyAuthFailure` 與新訊號 `session-ended`，`auth-context.tsx` 回登入並說原因、總覽螢幕例外（`isWallScreen`）；`App.tsx` 顯示用帳號不論網址只畫總覽螢幕
-- 新增 `verify:iteration51-U`（`verify:iteration51:api`）：現況 144 過 1 紅（步驟 11 還在找改名前的 `keepsOwnAuthAlarm`），顯示用帳號那一段的後端驗收（步驟 12）還沒補；`verify-iteration44-nurse.mjs` 兩項、`verify-iteration25.mjs` 一項跟著新寫法改
+- 新增 `verify:iteration51-U`（`verify:iteration51:api`）：步驟 11 原本找改名前的 `keepsOwnAuthAlarm`（144 過 1 紅），1205 晚在 `4708dde` 改認 `isWallScreen` 後通過；顯示用帳號那一段的後端驗收（步驟 12）還沒補；`verify-iteration44-nurse.mjs` 兩項、`verify-iteration25.mjs` 一項跟著新寫法改
 - 待使用者確認：非最高權限只能處理權限不超過自己的帳號（護理長與管理者因此互相不能處理）；待決定：臨時密碼有效期限、顯示用帳號的登入時效；「以 ○○ 身分簽核」沒做
 - 院內換版：一支只加欄的遷移；帳號停用與重設、顯示用帳號的建法在部署手冊《本系統換版與退回之一》1.6
 
