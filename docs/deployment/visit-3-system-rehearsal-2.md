@@ -92,7 +92,7 @@ JWT_SECRET=<這一輪產生的那一串>
 JWT_EXPIRES_IN=8h
 
 SUPER_ADMIN_WORK_ID=sim-admin
-SUPER_ADMIN_INITIAL_PASSWORD=Sim-Init-2026
+SUPER_ADMIN_INITIAL_PASSWORD=<自己產生>
 SUPER_ADMIN_DISPLAY_NAME=模擬部署管理員
 ```
 
@@ -189,7 +189,7 @@ docker compose --env-file $cfg exec -T api node -e "fetch('http://ai-gateway:800
 
 **做什麼**
 
-1. 開發機的瀏覽器開 `http://<名稱>:18080`，用 `sim-admin` / `Sim-Init-2026` 登入。
+1. 開發機的瀏覽器開 `http://<名稱>:18080`，用 `sim-admin` / `<自己產生的初始密碼>` 登入。
 2. 在 PowerShell 打放行檢查：
 
    ```powershell

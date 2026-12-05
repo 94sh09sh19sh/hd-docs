@@ -44,7 +44,7 @@ Get-Content "$root\backups\<備份檔名>.sha256"
    |---|---|
    | `v0.3.0`（1029 的例子） | 不必改：`HD_EXPORT_DIR` 與兩個院方 API 的變數留著沒關係（舊版不讀） |
    | `v0.4.0`（1116 的例子） | `HD_DIALYSIS_LIST_DIR` 清空、`COMPOSE_FILE` 那一行改回註解（開頭加 `# `）：`v0.4.0` 不認讀檔，也沒有 `docker-compose.dialysis-files.yml` |
-   | `v0.5.0`（下一次的例子） | 讀檔設定留著（`v0.5.0` 認得）；`<新 tag>` 新增的行照第 1.3 節看舊版讀不讀 |
+   | `v0.5.0`（下一次的例子） | 讀檔設定留著（`v0.5.0` 認得）；`<新 tag>` 新增的行照第 1.3 節看舊版讀不讀。從含迭代 48 的 tag 退回：`HD_GIT_COMMIT`、記憶體上限等新格留著沒關係（舊版 compose 不讀），`hd-tablet-care-gateways` 網路留著也不影響（《[之一](ref-upgrade-next.md)》1.5） |
 
 2. 停後端、把新版的資料庫移到旁邊、還原更新前備份、啟動（第二、三條各是一整行）：
 

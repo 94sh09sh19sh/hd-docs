@@ -92,6 +92,7 @@
 - 工作量：小
 - 查證（1201）：成立；只更新鎖定檔即可修正，不必升主要框架
 - 內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 `deploy/records/1201-project-audit/DEPLOY.md`「DEPLOY-04」
+- **修正（1205，迭代 48）**：剩下的評估後不做：修法全要升主版號，而且都不在請求路徑上；要不要另開一個迭代升級待決定。細節在實作規格書 4.48
 
 ### DEPLOY-05 執行環境版本與基底映像的釘選
 
@@ -100,6 +101,7 @@
 - 信心：已確認
 - 工作量：中
 - 內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 `deploy/records/1201-project-audit/DEPLOY.md`「DEPLOY-05」
+- **修正（1205，迭代 48）**：已修：執行環境換成維護期較長的主版號，基底映像與 Python 相依都釘死；院內要重建全部映像（部署手冊換版那一節）。驗收：`verify-iteration48`、`check:container`。細節在實作規格書 4.48
 
 ### DEPLOY-06 AI 推論端點的院內位址檢查（與 AI-01、SEC-12 同一件事）
 
@@ -121,6 +123,7 @@
 - 影響：每一次換版的稽核與退版判斷。
 - 建議修法：compose 把 `HD_IMAGE_TAG` 傳進 api 環境，`appVersion()`／`readAppVersion()` 優先用它；Dockerfile 加 `ARG GIT_COMMIT` 與 `LABEL org.opencontainers.image.revision`，`db-update.mjs` 一併記 commit；部署手冊在 build 前加一步 `git describe --exact-match` 與 `HD_IMAGE_TAG` 比對。工作量：小。風險：開發機沒有 `HD_IMAGE_TAG` 時要退回 package.json。
 - 驗證方式：開發機演練換版後查 `update_runs` 兩欄是兩個不同 tag。
+- **修正（1205，迭代 48）**：compose 把 `HD_IMAGE_TAG` 傳進 api，後端版本與更新指令的目標版本優先用它、沒有才退回 package.json；啟動日誌與更新指令印 commit。容器實測 `/api/health` 的版本就是映像標籤。驗收：`verify-iteration48`。細節在實作規格書 4.48
 
 ### DEPLOY-08 磁碟下限在容器裡量不到實體磁碟
 
@@ -133,6 +136,7 @@
 - 影響：DEP-37 第 5 項設計的唯一自動警示實際上不會亮；保留世代數本身是 Q-05，不另計。
 - 建議修法：同時量 `/backups`（主機目錄的繫結掛載，待查證它在 Docker Desktop 下是否回報主機磁碟的可用空間）並以兩者較小值判斷；量不到實體磁碟時在護理端顯示「此數字不代表主機磁碟」而不是判綠。DEP-37 第 5 項文字改成實際量到的東西。工作量：小。風險：`/backups` 與 Docker 資料不在同一顆磁碟時仍不完整，要在交接文件寫明。
 - 驗證方式：開發機演練時以 `docker compose exec api df /data /backups` 對照 Windows 檔案總管的可用空間。
+- **修正（1205，迭代 48）**：資料庫狀態改量資料庫目錄與備份目錄兩處、取可用空間較小者；容器實測 `/data` 回報 926 GB（虛擬磁碟上限），`/backups` 45 GB 與實際磁碟一致，修後回 48.2 GB。更新指令本來就量備份目錄，不必改。限制：備份目錄與 Docker 資料不在同一顆磁碟時仍不完整；DEP-37 第 5 項文字跟著改。驗收：`verify-iteration48`。細節在實作規格書 4.48
 
 ### DEPLOY-09 容器硬化、資源上限、健康檢查與日誌輪替
 
@@ -141,6 +145,7 @@
 - 信心：已確認
 - 工作量：中
 - 內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 `deploy/records/1201-project-audit/DEPLOY.md`「DEPLOY-09」
+- **修正（1205，迭代 48）**：已修：容器唯讀、拿掉多餘權限、日誌輪替、記憶體上限（三格可調）、api 健康檢查（兩個前端等它健康才起）、AI 與語音閘道改走獨立網路；容器實測遷移、備份、更新、還原都照常。CPU 上限等主機規格、閘道呼叫端驗證另排。院內動作在部署手冊換版那一節。細節在實作規格書 4.48
 
 ### DEPLOY-10 伺服器憑證到期沒有系統內警示
 
@@ -178,6 +183,7 @@
 - 影響：低；主要是檢查給的保證比實際強。
 - 建議修法：`.dockerignore` 補 `**/.env`、`**/.env.*`、`**/*.db`、`**/*.db-*`、`**/*.sqlite*`、`**/.device-keys.json`、`dist-package`、`graphify-out`、`.docs-*`；`check-container` 對這些樣式要求 `**/` 版本，並把疊加檔一起載入檢查唯讀。工作量：小。風險：無。
 - 驗證方式：`docker build` 後以 `docker run --rm <映像> find / -name ".device-keys.json"` 應為空；跑 `check:container`。
+- **修正（1205，迭代 48）**：`.dockerignore` 照建議修法補齊子目錄樣式與幾個產物目錄，`check:container` 要求這些樣式都在。驗收：`verify-iteration48`。細節在實作規格書 4.48
 
 ### DEPLOY-13 外殼來源釘選與安裝檔下載保護（與 PAT-13、PAT-20、SEC-15 同一件事）
 
@@ -198,6 +204,7 @@
 - 影響：低。
 - 建議修法：`hospital.env.example` 補語音閘道三格；`.env.example` 補齊；`JWT_SECRET` 在正式環境要求至少 32 位元組；手冊範例的初始密碼改成 `<自己產生>`。工作量：小。風險：無。
 - 驗證方式：在 `check-container.mjs` 加一節比對 compose 用到的變數都出現在範本。
+- **修正（1205，迭代 48）**：部署範本補語音閘道一節、`.env.example` 補齊；正式環境 `JWT_SECRET` 少於 32 位元組拒絕啟動（訊息不印金鑰，開發機不擋）；部署手冊三份演練範例的初始密碼字面值改 `<自己產生>`。順手查到 compose 漏列 14 個設定值，一起補（見 G7 的七個設定值）。驗收：`verify-iteration48`、`verify-iteration48:api`。細節在實作規格書 4.48
 
 ### DEPLOY-15 沒有時鐘漂移偵測
 
@@ -210,6 +217,7 @@
 - 影響：低；有休眠設定可緩解。
 - 建議修法：`/api/health` 回傳伺服器時間，護理端與病人端比對裝置時間差超過 2 分鐘時在系統狀態提示；交接文件寫明主機時間同步來源。工作量：小。風險：平板時間本身也可能不準，提示用語要寫成「時間不一致」而不是指責哪一邊。
 - 驗證方式：開發機手動把 WSL 時間調慢，確認護理端出現提示。
+- **修正（1205，迭代 48）**：只有後端那一半：`/api/health` 迭代 43 起已回伺服器時間；剩下：護理端、病人端比對裝置時間差超過 2 分鐘時提示，要改前端畫面，另排。病人端送出的時間迭代 47 已改用伺服器時鐘（PAT-12）。細節在實作規格書 4.48
 
 ### DEPLOY-16 伺服器連線建立階段的逾時
 
@@ -218,6 +226,7 @@
 - 信心：已確認
 - 工作量：小
 - 內容：不公開。現況、觸發情境、建議修法與驗證方式在私人 repo 的 `deploy/records/1201-project-audit/DEPLOY.md`「DEPLOY-16」
+- **修正（1205，迭代 48）**：已修（與 SEC-17 一起）：雙協定入口加第一位元組逾時。驗收：`verify-iteration48:api`。細節在實作規格書 4.48
 
 ## 最佳化機會
 
@@ -227,6 +236,7 @@
 - 做法：把 `restore-backup.ts` 改由 `nest build` 一併編譯成 JS（或改寫成 `.mjs`，與 `db-update.mjs` 一致），新增一個 `npm ci --omit=dev` 的階段只為執行期產生 `node_modules`，Prisma CLI 留在 dependencies（遷移要用）；執行階段不再複製 `src`、`tsconfig.json`、`prisma/seed.ts`。
 - 工作量：中。
 - 預期效益：映像體積明顯下降、攻擊面縮小、`check:egress` 第 8 節要核對的路徑變少。
+- **修正（1205，迭代 48）**：評估後不做：容器裡的還原指令（部署手冊 6 處）會跟著變，是退版的關鍵路徑，要手冊同步改並另做一次演練；這次改在映像裡設定只轉譯不做型別檢查，讓現行還原指令在記憶體上限下可用。細節在實作規格書 4.48
 
 ### DEPLOY-O2 守門腳本改讀合併後的 compose 設定
 - 位置：`scripts/check-container.mjs:40-47`、`scripts/check-zero-egress.mjs:224-228`
@@ -234,6 +244,7 @@
 - 做法：用 js-yaml 依 `COMPOSE_FILE` 的組合（主檔＋三份疊加檔的每一種組合）合併後再檢查；開發機有 Docker 時可改用 `docker compose -f … config --format json` 的輸出。
 - 工作量：小。
 - 預期效益：疊加檔不再是檢查的盲區。
+- **修正（1205，迭代 48）**：`check:container` 依 compose 合併規則（environment 逐鍵、volumes 依容器路徑、其餘取後者）合出四種組合（透析清單、檢驗、兩者、模擬讀檔）再檢查一次；院方資料夾另要求只掛 api、唯讀、不自動建主機路徑；有疊加檔沒列進組合就擋。沒用 `docker compose config`：`check:all` 要能在沒有 Docker 的機器上跑。驗收：`verify-iteration48`。細節在實作規格書 4.48
 
 ### DEPLOY-O3 映像加上可追溯的版本標籤
 - 位置：`Dockerfile`、`docker-compose.yml:31-33`
@@ -241,6 +252,7 @@
 - 做法：compose 的 `build.args` 傳 `GIT_COMMIT`（手冊在 build 前以 `git rev-parse HEAD` 填入 `.env`）與 `HD_IMAGE_TAG`，Dockerfile 寫成 `LABEL org.opencontainers.image.revision`／`version`，api 啟動日誌與護理端系統狀態一起顯示。
 - 工作量：小。
 - 預期效益：退版與事故調查時，`docker image inspect` 就答得出版本。
+- **修正（1205，迭代 48）**：Dockerfile 執行階段寫 OCI 的版本與 revision 標籤並設 `HD_BUILD_COMMIT`，commit 取 `.env` 新的選填格 `HD_GIT_COMMIT`；部署手冊 build 前加一步核對 tag 與 `HD_IMAGE_TAG` 相同。驗收：`verify-iteration48`。細節在實作規格書 4.48
 
 ## 版本歷程
 

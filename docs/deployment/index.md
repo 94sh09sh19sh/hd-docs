@@ -41,7 +41,7 @@
 |---|---|
 | [院內主機現況與未完成事項](ref-status.md)（[之一：交接紙](ref-status-handover.md)、[之二：時間線](ref-status-timeline.md)） | 任何時候要知道院內主機現在是什麼版本、什麼設定、還差什麼；每次進院回來改它 |
 | [進院通則](ref-visit-rules.md) | 每一次進院前：三種結果、誰在場、當場停手的情形、現場原則、情報蒐集與離院前自問 |
-| [本系統換版與退回](ref-upgrade.md)（`W-19`）、[第 2 份](ref-upgrade-2.md)（`W-20` 退回） | 帶新 tag 進院換版、新版出問題要退回 |
+| [本系統換版與退回](ref-upgrade.md)（`W-19`）、[第 2 份](ref-upgrade-2.md)（`W-20` 退回）；[之一：下一個 tag 帶進來的變動](ref-upgrade-next.md) | 帶新 tag 進院換版、新版出問題要退回；出發前看這一版多了什麼要做（1205 起：重建全部映像、金鑰長度；外鍵遷移重建表、AI 閘道金鑰、帳號停用與顯示用帳號） |
 | [院方 API 抓取腳本的維運](ref-fetch-script.md)、[第 2 份](ref-fetch-script-2.md)（`FS-xx`；[之一：出錯訊息總表](ref-fetch-script-errors.md)） | 看抓取腳本有沒有在跑、停排程、換腳本版本、退回、看不懂錯誤訊息 |
 | [讀檔：啟用、檢查、停用](ref-dialysis-files.md)（`DF-xx`） | 本系統讀院方透析清單的檔：開、查、關，關了之後已寫進主機的資料 |
 | [備份、還原與關服務](ref-backup-shutdown.md)、[第 2 份](ref-backup-shutdown-2.md)（`S-xx`） | 換版前備份、證明還原得回來、停手撤退、主機維護、試用結束 |

@@ -141,6 +141,8 @@ Copy-Item services\ai-gateway\config.hospital.example.yaml $root\config\ai-gatew
 
 範本的 `provider` 預設 `openai`（正式 GPU API 多半提供 OpenAI 相容介面；若是 Ollama 改 `ollama`），`base_url` 與 `model` 刻意留空：留空時閘道照樣啟動，但每個請求都回「閘道設定有誤」，後端的健康檢查不通過，AI 總開關就開不起來——不會半套設定就開始跑。**不要填實驗室的位址**——院內主機連得出去，填了就是把資料往院外送。`base_url` 只准是院內位址（FR-S07；`check:egress` 會掃範本）。
 
+迭代 49 起範本多一行 `caller_token:`：後端呼叫閘道時要帶的金鑰，`.env` 的 `LLM_API_KEY` 填同一組；院內閘道沒填，`base_url`、`model` 填了之後也一樣回「設定有誤」。產生與核對的指令在《[本系統換版與退回之一](ref-upgrade-next.md)》1.6，放這份檔時順手做；`max_request_bytes`、`max_tokens_limit` 用預設，不寫。
+
 compose 把設定目錄（`HD_CONFIG_DIR`）唯讀掛進閘道的 `/config`，閘道讀 `/config/ai-gateway/config.yaml`。
 
 ### Z-21 建置與啟動閘道
@@ -176,7 +178,7 @@ docker compose --env-file $cfg exec -T api node -e "fetch('http://ai-gateway:800
 
 ### Z-23 接上正式 GPU API（Q-07 有答案之後）
 
-1. `$root\config\ai-gateway\config.yaml`：填 `provider`、`base_url`、`model`（要金鑰時填 `api_key`；這個檔在主機的設定目錄，不在 repo，DEP-13）。院內範本的 `num_ctx: 32768`、`reasoning_budget_tokens: 16384`、`timeout_seconds: 300`、`health_timeout_seconds: 3`，`reasoning` 不寫（＝`auto`，會思考的模型開到最高；迭代 37，之前的範本是 `num_ctx: 8192`、`timeout_seconds: 120`）。存檔即生效，閘道不必重新啟動。
+1. `$root\config\ai-gateway\config.yaml`：填 `provider`、`base_url`、`model`，確認 `caller_token` 已填、與 `.env` 的 `LLM_API_KEY` 同一組（迭代 49 起，Z-20）（推論端點要金鑰時另填 `api_key`；這個檔在主機的設定目錄，不在 repo，DEP-13）。院內範本的 `num_ctx: 32768`、`reasoning_budget_tokens: 16384`、`timeout_seconds: 300`、`health_timeout_seconds: 3`，`reasoning` 不寫（＝`auto`，會思考的模型開到最高；迭代 37，之前的範本是 `num_ctx: 8192`、`timeout_seconds: 120`）。存檔即生效，閘道不必重新啟動。
 2. 確認：Z-21 的最後一行改成 `200 {"status":"ok",…}`。
 3. `$cfg` 的 AI 那一段（`LLM_MODEL_ID` 接閘道時**留空**：模型只由 `config.yaml` 決定；`LLM_TIMEOUT_SECONDS` 要比 `timeout_seconds` 大）：
 
@@ -215,6 +217,8 @@ docker compose --env-file $cfg --profile ai stop ai-gateway
 | 院內後端起不來：`正式環境設定下不得使用 LLM_PROVIDER=lab` | 有人把開發機的設定抄過來了 | 這是 DEP-40 在擋。改成 `onprem` 或 `mock` |
 | 呼叫紀錄寫 `模型輸出達長度上限，回答沒寫完` | 思考型模型想太久，思考額度也用完（閘道紀錄檔寫「呼叫被截斷」與思考字數） | `config.yaml` 調高 `reasoning_budget_tokens`，`num_ctx` 跟著調（至少多 4096）；有寫 `reasoning: off` 就拿掉 |
 | 呼叫紀錄寫 `模型沒有產生回答（內容空白）` | 模型正常結束但一個字都沒寫 | 開閘道的紀錄檔看思考與回答字數；換模型前先試 `reasoning: high` 寫明 |
+| 閘道 `/health` 寫 `caller_token 尚未填寫…` | 院內閘道沒設呼叫端金鑰（迭代 49 起必填） | 照 Z-20 那一段補，`.env` 的 `LLM_API_KEY` 填同一組 |
+| 健康檢查寫 `推論伺服器回應 HTTP 401（LLM_API_KEY 與 AI 閘道的 caller_token 不符）` | 兩邊的金鑰不同，或 `.env` 改了沒 `up -d api` | 照《[本系統換版與退回之一](ref-upgrade-next.md)》1.6 核對，改完 `docker compose --env-file $cfg up -d api` |
 | 閘道 `/health` 寫 `num_ctx（…）裝不下思考` | `num_ctx` 比思考額度多不到 4096 | 照訊息建議的值改 `num_ctx` |
 | 輸出前面有一段思考過程 | 模型把思考放在 `<think>` 以外的格式，或 `config.yaml` 寫了 `reasoning: off` | 拿掉 `reasoning: off`（迭代 37 起預設會把思考分開收），還是一樣就換模型 |
 

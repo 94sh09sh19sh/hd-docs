@@ -9,14 +9,14 @@
 ## 摘要
 
 - 主手冊 §09 路由表的永久收入（1015 起），往後只在本頁維護
-- 目前 251 條，逐條對齊後端啟動時印出的清單（數 `Mapped {` 的行數）；迭代 46 加 1 條（跑馬燈更早的退回與產生失敗）
+- 目前 257 條，逐條對齊後端啟動時印出的清單（數 `Mapped {` 的行數）；迭代 49 加 1 條（撤下衛教）、迭代 51 加 4 條（帳號清單、停用、恢復、重設密碼）；迭代 47 加 1 條（換班時選接手同事），迭代 48 沒有增減
 - 每一列寫方法與路徑、需要的權限、說明；拿掉的端點加刪除線並註明哪個迭代拿掉
 - 新迭代加了端點就補列；數字一改，本頁說明、主手冊檔頭與 §09 第一段三處一起改
 - 怎麼帶憑證與 `h1`、`h2` 兩項仍在主手冊 §09
 
 ---
 
-> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 46](iteration-46.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-46-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 251 條；1205 迭代 46 加 1 條（`GET /carousel/items/history`），用全新的資料庫起一次後端重數（`Mapped {` 251 行），與上一次的 250 加 1 一致，沒有拿掉的端點；1204 迭代 45 加 1 條（`GET /sop/queries/:id`），照原始碼的路由裝飾器重數：`@Get／@Post／@Patch／@Put／@Delete` 從 247 變 248，加 2 支 `@Sse` 共 250，與上一次的 249 加 1 一致，沒有拿掉的端點；1204 迭代 44 加 1 條（`/devices/:id/rotate-key`），用全新的資料庫起一次後端重數（`Mapped {` 249 行），與表一致，迭代 37～43 沒有動到路由；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
+> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 51](iteration-51.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-51-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 257 條；1205 迭代 49 加 1 條（`POST /education/contents/:id/withdraw`）、迭代 51 加 4 條（`GET /nurses/accounts`、`POST /nurses/:id/suspend`、`/reactivate`、`/reset-password`），照原始碼的路由裝飾器整份重數：迭代 47、48 commit 之後是 252、迭代 49、51 改完是 257，差的就是這五條，沒有拿掉的端點；1205 迭代 47 加 1 條（`GET /shifts/colleagues`），迭代 48 沒有增減，照原始碼的路由裝飾器整份重數：`@Get／@Post／@Patch／@Put／@Delete／@Sse` 在迭代 46 收尾的版本是 251、在迭代 47、48 都 commit 之後是 252，差的就是這一條，沒有拿掉的端點；1205 迭代 46 加 1 條（`GET /carousel/items/history`），用全新的資料庫起一次後端重數（`Mapped {` 251 行），與上一次的 250 加 1 一致，沒有拿掉的端點；1204 迭代 45 加 1 條（`GET /sop/queries/:id`），照原始碼的路由裝飾器重數：`@Get／@Post／@Patch／@Put／@Delete` 從 247 變 248，加 2 支 `@Sse` 共 250，與上一次的 249 加 1 一致，沒有拿掉的端點；1204 迭代 44 加 1 條（`/devices/:id/rotate-key`），用全新的資料庫起一次後端重數（`Mapped {` 249 行），與表一致，迭代 37～43 沒有動到路由；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
 
 | 方法／路徑 | 需要的權限 | 說明 |
 |---|---|---|
@@ -29,7 +29,11 @@
 | `GET /api/nurses` | nurse:approve | 全部帳號 |
 | `POST /api/nurses/:id/approve` | nurse:approve | 核准 |
 | `POST /api/nurses/:id/reject` | nurse:approve | 駁回（需 reason） |
-| `PATCH /api/nurses/:id/permissions` | nurse:grant-permission | 調整角色／審核權限 |
+| `PATCH /api/nurses/:id/permissions` | nurse:grant-permission | 調整角色／審核權限。迭代 51 起可指派「總覽螢幕（顯示用）」 |
+| `GET /api/nurses/accounts` | nurse:account-manage | （迭代 51）帳號清單，給停用、恢復、重設密碼用；護理長與護理站管理者有這個權限 |
+| `POST /api/nurses/:id/suspend` | nurse:account-manage | （迭代 51）停用（理由選填）：那個帳號所有登入立刻失效、之後登入被擋；不能對自己、系統帳號、最高權限（除非自己也是）與權限比自己大的帳號 |
+| `POST /api/nurses/:id/reactivate` | nurse:account-manage | （迭代 51）恢復停用的帳號，原密碼照用 |
+| `POST /api/nurses/:id/reset-password` | nurse:account-manage | （迭代 51）重設密碼：回臨時密碼一次、所有登入失效，本人登入後只能先改密碼 |
 | `GET /api/patients` | 登入態 | 病人清單 |
 | `POST /api/patients` | patient:manage | 建立病人 |
 | `GET /api/devices` | 登入態 | 平板清單（指派時需要） |
@@ -63,14 +67,14 @@
 | `POST /api/device/help-requests/:id/bedside/:recordingId/stop` | 裝置＋Token | 迭代 35：「結束記錄」；停了排進整段處理 |
 | `POST /api/device/help-requests/:id/bedside/:recordingId/discard` | 裝置＋Token | 迭代 35：「不要記錄」；連這一則已收的原音、逐字稿、建議、推估一起刪，只留一列；記稽核 |
 | `GET /api/symptom-reports/treatment-session/:treatmentSessionId` | patient:monitor | 某次療程的所有回報 |
-| `GET /api/symptom-reports/trend/:patientId` | patient:monitor | 症狀趨勢摘要 |
+| `GET /api/symptom-reports/trend/:patientId` | patient:monitor | 症狀趨勢摘要。迭代 47 起天數只收 1～365 的整數，其他回 400 |
 | `GET /api/help-requests?status=` | patient:monitor | 通報清單（含趨勢摘要） |
 | `GET /api/help-requests/:id` | patient:monitor | 單筆通報 |
 | `POST /api/help-requests/:id/acknowledge` | help-request:handle | 接手。1018 迭代 25.2 起簡易版只在床邊前速覽的「我接手」呼叫（點紅框只開速覽）。迭代 26.3 起可帶 `handlerNurseId`（「獎勵制度」開著時按名字就是接手；關著時帶了回 409、指名的人不在名單上回 400） |
 | `POST /api/help-requests/:id/resolve` | help-request:handle | 處理完成。1018 迭代 25.3 起臨床組（結果不是「病人自行取消」）在同一個交易裡建立「求助處置」護理紀錄草稿，建不起來時整筆不成立（409）。迭代 26.3 起可帶 `handlerNurseId`（接手時沒指名的在結案補選） |
 | `POST /api/help-requests/:id/cancel` | help-request:handle | 取消。迭代 45 起接手、到達、結案、取消都改成「只改指定狀態」：別台先接手、結案或取消時回 409（`code` 是 `HELP_REQUEST_STATE_CHANGED`、帶目前狀態；以前「已由某人接手」與對已結案、已取消再操作是 400），重複登記到達仍是 400 |
-| `GET /api/overview?date=` | patient:monitor | 多病人即時總覽 |
-| `GET /api/realtime/stream` | patient:monitor | 即時串流（SSE，不是一般的 JSON 回應） |
+| `GET /api/overview?date=` | patient:monitor | 多病人即時總覽。迭代 51 起總覽螢幕顯示用帳號也讀得到（唯讀角色開放這一支） |
+| `GET /api/realtime/stream` | patient:monitor | 即時串流（SSE，不是一般的 JSON 回應）。迭代 51 起總覽螢幕顯示用帳號也連得上。迭代 47 起登出、改密碼、帳號停用、登入階段到期時串流結束；對端不收、排隊超過上限的連線會被切斷 |
 | `GET /api/audit-logs` | audit:read | 稽核軌跡（可篩 action／deviceSerialNo／日期／分頁） |
 | `GET /api/health` | 公開 | 健康檢查，不需要任何憑證 |
 | `GET /api/feature-flags/enabled` | 登入態（唯讀角色亦可） | （迭代 3）目前開著的功能開關，前端用來決定要不要畫出入口 |
@@ -94,6 +98,7 @@
 | `POST /api/education/discharge-summaries` | education:manage＋AI 開關 | （迭代 4）產生離院衛教重點，排入佇列 |
 | `POST /api/education/contents/:id/approve` | education:manage | （迭代 4）核可，病人端可見。迭代 26.3 起可帶 `handlerNurseId`（審閱的人） |
 | `POST /api/education/contents/:id/reject` | education:manage | （迭代 4）退回（需 note）。迭代 26.3 起可帶 `handlerNurseId` |
+| `POST /api/education/contents/:id/withdraw` | education:manage | （迭代 49）撤下已核可的衛教（原因必填 300 字內），病人端不再顯示；不是已核可的回 409 |
 | `GET /api/device/education` | 裝置＋Token | （迭代 4）已核可的衛教內容與適性測驗題目 |
 | `POST /api/device/education/contents/:id/complete` | 裝置＋Token | （迭代 4）我看完了 |
 | `POST /api/device/quiz-attempts` | 裝置＋Token | （迭代 4）送出測驗作答 |
@@ -106,7 +111,7 @@
 | `GET /api/nursing-records?treatmentSessionId=` | patient:monitor | （迭代 4）護理記錄清單 |
 | `GET /api/nursing-records/:id` | patient:monitor | （迭代 4）單筆護理記錄 |
 | `POST /api/nursing-records/events` | nursing-record:write | （迭代 4）以快速範本建立事件記錄 |
-| `POST /api/nursing-records/prefills` | nursing-record:write | （迭代 4）依病人自報建立預填草稿 |
+| `POST /api/nursing-records/prefills` | nursing-record:write | （迭代 4）依病人自報建立預填草稿。迭代 47 起同一份自報第二次回 409（同時到也只建一筆） |
 | `POST /api/nursing-records/:id/ai-draft` | nursing-record:write＋AI 開關 | （迭代 4）AI 草擬初稿，排入佇列。迭代 39 起記錄建立時已自動排，這一支留作重試 |
 | `POST /api/nursing-records/:id/sign` | nursing-record:write | （迭代 4）簽核，之後不可修改。迭代 17.8 起有格式的記錄送 `sections`（只送 `finalText` 時照段名拆回）。迭代 26.3 起可帶 `handlerNurseId`：求助處置紀錄指的是那一次求助的處理者，其他紀錄是簽核的人 |
 | `POST /api/nursing-records/:id/post-vitals` | nursing-record:write | （迭代 17.8）把事件時間之後的院方量測補進反應那一段（只有草稿） |
@@ -119,19 +124,20 @@
 | `POST /api/help-requests/follow-ups/:followUpId/close` | help-request:handle | （迭代 5）結束追蹤事項（完成或取消）。迭代 26.3 起完成時可帶 `handlerNurseId` |
 | `GET /api/help-resolution-options` | 登入態 | （迭代 5）結案畫面用：只有啟用中的處理方式與處理結果 |
 | `GET /api/help-resolution-options/all` | operational-setting:manage | （迭代 5）設定畫面用：含已停用者 |
-| `PUT /api/help-resolution-options` | operational-setting:manage | （迭代 5）新增或停用一個選項（代號限大寫英數與底線） |
+| `PUT /api/help-resolution-options` | operational-setting:manage | （迭代 5）新增或停用一個選項（代號限大寫英數與底線）。迭代 47 起修改時沒帶小字就沿用原本的，明確送 null 才清 |
 | `GET /api/operational-settings` | 登入態 | （迭代 5）營運參數現值（再發判定期間、勞動條件上下限、輪播門檻等） |
-| `PUT /api/operational-settings/:key` | operational-setting:manage | （迭代 5）調整某一項營運參數（**理由必填**） |
+| `PUT /api/operational-settings/:key` | operational-setting:manage | （迭代 5）調整某一項營運參數（**理由必填**）。迭代 47 起與相關參數互相矛盾（例如連點成畫標準版起晚於止）回 400 並寫出兩個值；不存在的鍵（含 `constructor` 這類名稱）回 404 |
 | `GET /api/operational-text-settings` | operational-setting:manage | （迭代 36）文字的營運參數（目前只有意見表單網址）：現值、依據、最後變更 |
 | `PUT /api/operational-text-settings/:key` | operational-setting:manage | （迭代 36）改意見表單網址（**理由必填**）；空白＝入口不出現；只收 `https://`、500 字以內、沒有空白與帳密；記稽核（新舊值） |
 | `GET /api/nurse-feedback-link` | 登入態（含唯讀角色） | （迭代 36）護理端導覽列「意見」的網址，只有 `{ url }`；沒填或壞的網址回 `null`；平板的身分拿不到 |
 | `GET /api/shifts?from=&to=` | 登入態 | （迭代 5）班表；一般護理師只讀得到自己的班 |
 | `POST /api/shifts` | shift:manage | （迭代 5）手動建立班次，違反勞動條件即擋下 |
-| `POST /api/shifts/imports` | shift:manage | （迭代 5）班表檔案匯入，整批全有或全無 |
+| `POST /api/shifts/imports` | shift:manage | （迭代 5）班表檔案匯入，整批全有或全無。迭代 48 起這一支的本文上限放寬到 512 KB |
 | `POST /api/shifts/:id/beds` | shift:manage | （迭代 5）指定當班負責床位（整組取代，不累加） |
 | `POST /api/shifts/:id/cancel` | shift:manage | （迭代 5）取消班次（轉為已取消，不從表上消失） |
 | `GET /api/shifts/change-requests` | 登入態 | （迭代 5）調班申請；一般護理師只看得到自己送出的 |
-| `POST /api/shifts/change-requests` | 登入態 | （迭代 5）提出調班申請，**只能對自己的班次** |
+| `GET /api/shifts/colleagues` | 登入態 | （迭代 47）換班「接手的人」選單：啟用中、角色為護理師／組長／護理長、不含自己，只回 id 與姓名、依筆畫排；不要求 shift:manage。班表版位關著時跟整個 `/shifts` 一起 404 |
+| `POST /api/shifts/change-requests` | 登入態 | （迭代 5）提出調班申請，**只能對自己的班次**。迭代 47 起換班的接手人照上一支的條件擋（停用或唯讀角色回 404） |
 | `POST /api/shifts/change-requests/:id/decide` | shift:manage | （迭代 5）核准或駁回調班申請 |
 | `GET /api/baselines/metrics` | 登入態 | （迭代 5）五條成效指標的定義與量測方式 |
 | `GET /api/baselines/overview` | 登入態 | （迭代 5）建檔進度：還差幾項、哪幾項只有估算值 |
@@ -143,7 +149,7 @@
 | `GET /api/carousel/items/history` | carousel-content:manage | （迭代 46）30 天以前退回與產生失敗的跑馬燈內容，由新到舊分頁；查詢 `offset`、`limit`（1～100，預設 20），回 `{ items, total, nextOffset }`（沒有下一頁時 `nextOffset` 是 null）；開關關著的種類照清單規則不列 |
 | `POST /api/carousel/items` | carousel-content:manage | （迭代 6）新增或修改跑馬燈內容（帶 id 為修改）；迭代 17 起新增的一律待核准，護理師沒有 AI 時用它寫公告；迭代 39 起多收 `itemKind`（公告或院內衛教）與 `topicCode`（院內衛教必填），AI 開不開都用它寫 |
 | `GET /api/carousel/view-stats?days=` | carousel-content:manage | （迭代 6）依卡片種類彙總的瀏覽狀況 |
-| `POST /api/clinical-values/file-imports` | clinical-value:manage | （迭代 6）Excel／CSV 匯入，整批全有或全無 |
+| `POST /api/clinical-values/file-imports` | clinical-value:manage | （迭代 6）Excel／CSV 匯入，整批全有或全無。迭代 48 起這一支的本文上限放寬到 3 MB（檔案 2 MB 的 base64），檔案超過 2 MB 回中文「檔案超過 2 MB 上限，請分批匯入」；其他端點照舊 100 KB |
 | `GET /api/import-field-mappings` | clinical-value:manage | （迭代 6）匯入欄位對應設定 |
 | `PUT /api/import-field-mappings/:targetField` | clinical-value:manage | （迭代 6）修改某一個欄位的對應名稱或啟停用 |
 | `GET /api/navigation` | 登入態 | （迭代 9）護理端畫導覽列用的清單。**關閉的功能不會出現在這裡** |
@@ -151,7 +157,7 @@
 | `PUT /api/navigation/placements/:key` | nav-placement:manage | （迭代 9）改一項功能的版位（主列／更多選單／關閉），**理由必填** |
 | `GET /api/content/help-categories` | 登入態 | （迭代 9）求助類別（只有啟用中的），畫面上顯示文字用 |
 | `GET /api/content/help-categories/all` | content:manage | （迭代 9）求助類別全部，含已停用 |
-| `PUT /api/content/help-categories` | content:manage | （迭代 9）新增或修改一個求助類別（帶識別碼為修改） |
+| `PUT /api/content/help-categories` | content:manage | （迭代 9）新增或修改一個求助類別（帶識別碼為修改）。迭代 47 起顯示文字去空白後不能空；既有類別從臨床組改到非臨床組要帶 `confirmGroupChange: true`，沒帶回 409 說明後果；稽核寫組別與預設急迫度的前後值 |
 | `GET /api/content/questionnaire` | 登入態 | （迭代 9）目前生效的透析前問卷與它的版本號 |
 | `PUT /api/content/questionnaire/items` | content:manage | （迭代 9）改一題問卷題目，**整份複製成新版本再套上改動** |
 | `GET /api/content/quiz-bank` | 登入態 | （迭代 9）目前生效的衛教題庫與知識點 |
@@ -173,7 +179,7 @@
 | `POST /api/help-requests/:id/outcome` | help-request:handle | （迭代 14）結案後補改處理結果。1018 迭代 25.3 起還沒簽核、沒改套範本的求助處置草稿跟著重組 |
 | `POST /api/treatment-sessions/:id/reopen` | schedule:manage | （迭代 14.2）重新開啟今天已下機或取消的排班，沿用同一筆 |
 | `POST /api/treatment-sessions/:id/complete` | binding:manage | （迭代 15）確認下機：沒有綁定平板的療程（待確認下機）；簡易版與專業版共用。1010 才補進這張表 |
-| `GET /api/hospital-sync/status` | patient:monitor | （迭代 15）院方資料最後一次更新、是否超過提示時間 |
+| `GET /api/hospital-sync/status` | patient:monitor | （迭代 15）院方資料最後一次更新、是否超過提示時間。迭代 49 起快取到下一輪結束或 10 秒；迭代 51 起總覽螢幕顯示用帳號也讀得到 |
 | `GET /api/hospital-sync/runs` | operational-setting:manage | （迭代 15）最近幾次抓取的結果（不含回應內容） |
 | `POST /api/hospital-sync/run` | ~~operational-setting:manage~~ patient:monitor | （迭代 15）手動再抓一次。**迭代 17.2 起一般護理師也能按**：簡易版病人框的重新整理就是這一支。迭代 32 起讀檔模式下就是馬上重讀一次檔 |
 | `GET /api/hospital-sync/lab-runs` | operational-setting:manage | （迭代 32）最近幾次讀院方檢驗資料的結果（只有筆數與原因，不含病歷號與檢驗值） |
@@ -185,7 +191,7 @@
 | `POST /api/device/marquee/plays` | 裝置＋Token | （迭代 16）每播完一則記一筆播放（不含病人） |
 | `GET /api/carousel/draft-topics` | carousel-content:manage | （迭代 17）可以要草稿的衛教主題 |
 | `POST /api/carousel/drafts` | carousel-content:manage | （迭代 17）要一份 AI 草稿；AI 總開關關閉時不存在。迭代 39 起只收「你知道嗎」，公告與院內衛教回 400 |
-| `POST /api/carousel/items/:id/approve` | carousel-content:manage | （迭代 17）核准即上架，可帶修改與播放床位；超過標題 12 字、內容 60 字擋下。迭代 26.3 起可帶 `handlerNurseId`（審閱的人） |
+| `POST /api/carousel/items/:id/approve` | carousel-content:manage | （迭代 17）核准即上架，可帶修改與播放床位；超過標題 12 字、內容 60 字擋下。迭代 26.3 起可帶 `handlerNurseId`（審閱的人）。迭代 47 起上下架時間沒改不帶、送 `null` 清掉、送新值改掉 |
 | `POST /api/carousel/items/:id/reject` | carousel-content:manage | （迭代 17）退回（產生中的也能取消；迭代 39 起產生失敗的也能收起，衛教退回不再自動補一份）。迭代 26.3 起可帶 `handlerNurseId`（產生中的取消不記） |
 | `POST /api/carousel/items/:id/reopen` | carousel-content:manage | （迭代 17）撤回成待核准，病人端立刻收不到 |
 | `PUT /api/carousel/items/:id/schedule` | carousel-content:manage | （迭代 17）上下架時間 |
@@ -195,7 +201,7 @@
 | `PUT /api/rules/versions/:id` | system:configure | （迭代 18）修改**還沒被用過**的草稿；用過的回 409 |
 | `POST /api/rules/versions/:id/activate` | system:configure | （迭代 18）標為生效；沒有書面依據出處回 409，同一條規則原本生效的那一版同時停用 |
 | `GET /api/rules/outputs/pending` | patient:monitor | （迭代 18）符合、還沒有人檢視的輸出（即時總覽的待檢視）；四項開關全關時 404 |
-| `GET /api/rules/outputs?patientId=` | patient:monitor | （迭代 18）一位病人的比對結果（含未符合的）；四項全關時 404 |
+| `GET /api/rules/outputs?patientId=` | patient:monitor | （迭代 18）一位病人的比對結果（含未符合的）；四項全關時 404。迭代 47 起 `patientId` 帶成陣列（重複參數）回 400 |
 | `GET /api/rules/outputs/:id` | patient:monitor 或 audit:read | （迭代 18）依據展開：門檻、引用的資料、版本、書面依據出處、檢視紀錄。所屬那一項關著時 404（稽核角色不受影響） |
 | `POST /api/rules/outputs/:id/review` | patient:monitor | （迭代 18）已檢視、是否採納、未採納原因（選填）；寫稽核 |
 | `POST /api/rules/evaluate` | patient:monitor | （迭代 18）立即比對一位病人；真實病人在書面確認閘門沒開時回 403 並寫稽核 |
@@ -239,7 +245,7 @@
 | `GET /api/device/games/garden/shared` | 平板（Session Token） | （迭代 21）這個月、當下這一班的共同花園（只有花，沒有人數與種花的人）；跨月時補做歸檔；要小花園與「病人之間的互動」都開著 |
 | `POST /api/device/games/garden/shared` | 平板（Session Token） | （迭代 21）種到大家的花園：班別由後端依這一次療程決定（請求裡的班別被忽略）；回 `PLANTED`／`PLOT_TAKEN`／`FULL`／`CONFLICT` |
 | `GET /api/device/games/garden/collection` | 平板（Session Token） | （迭代 21）台灣花卉圖鑑與「我們的花園」（只列這位病人那個月透析過的班別的歸檔）；1018 迭代 24.4 起多 `visitors`（點開過的小訪客與第一次的時間），畫面上叫「圖鑑」、照分類排。種、澆水、給養分那一支（`POST …/garden/events`）同日起多收 `LOOK`（點開花園時判斷一次小訪客）與 `VISITOR`（點開訪客），第 4 顆種子以「沒有種子」記成沒有套用 |
-| `GET /api/flower-gifts/today` | patient:monitor | （迭代 21）總覽螢幕「今天的花瓶」：花與床號，沒有病人姓名、沒有收花的人；「送花」關著時 404 |
+| `GET /api/flower-gifts/today` | patient:monitor | （迭代 21）總覽螢幕「今天的花瓶」：花與床號，沒有病人姓名、沒有收花的人；「送花」關著時 404。迭代 51 起總覽螢幕顯示用帳號也讀得到 |
 | `GET /api/patients/:patientId/flower-gifts` | patient:monitor | （迭代 21）這位病人送過的花（病人趨勢那一格）；回「謝謝你的花」走 `POST /api/patients/:patientId/nurse-replies`（`FLOWER_GIFT`） |
 | `GET /api/device/games/mahjong` | 平板（Session Token） | （迭代 22）麻將的存檔（還沒消完的那一桌、序號）與當下這一次療程的今日牌局識別；「麻將連連看」關著時 404；存檔格式不對 422 |
 | `POST /api/device/games/mahjong/events` | 平板（Session Token） | （迭代 22）開桌、消一對、點錯、提示（一次最多 50 步）：照序號套用、`clientId` 去重；序號接不上回 `conflict`；每一步寫 `game_events`（「狀態評估彙整」關著時照樣寫） |
@@ -247,7 +253,7 @@
 | `GET /api/speech-consents` | help-request:handle | （迭代 34）每位病人的錄音同意（有效的那一份、最近一次撤回） |
 | `POST /api/speech-consents/:patientId` | help-request:handle | （迭代 34）登記病人的錄音同意（簽的時間、同意書編號選填）；已有有效的回 409；記稽核 |
 | `POST /api/speech-consents/:patientId/withdraw` | help-request:handle | （迭代 34）登記撤回；已收的原音不刪（照同意書處理）；記稽核 |
-| `GET /api/help-requests/:id/bedside-transcript` | patient:monitor | （迭代 35）草稿旁的建議欄：狀態、建議句子（時間、原句、種類、建議段落、加入過沒有）、整段轉寫；**沒有語氣、聲音事件、推估的到床邊**（FR-S21） |
+| `GET /api/help-requests/:id/bedside-transcript` | patient:monitor | （迭代 35）草稿旁的建議欄：狀態、建議句子（時間、原句、種類、建議段落、加入過沒有）、整段轉寫；**沒有語氣、聲音事件、推估的到床邊**（FR-S21）。迭代 48 起「床邊對話記錄」開關關著時回 404「此功能未啟用」 |
 | `POST /api/bedside-suggestions/:id/added` | nursing-record:write | （迭代 35）護理師按了「加入」記一筆；字由畫面接進編輯框，簽核才存；記稽核 |
 | `GET /api/staff-speech-consents` | system:configure | （迭代 35）每位護理人員的錄音同意（有效的那一份、最近一次撤回） |
 | `POST /api/staff-speech-consents/:nurseId` | system:configure | （迭代 35）登記護理人員的錄音同意；已有有效的回 409；記稽核 |
@@ -268,8 +274,8 @@
 | `GET /api/nursing-records/help-candidates?treatmentSessionId=` | patient:monitor | （迭代 25.3）「依求助建立」：這次療程已結案、還沒有記錄的求助 |
 | `POST /api/nursing-records/help-responses` | nursing-record:write | （迭代 25.3）依一則已結案的求助建立求助處置記錄（規則同結案時自動建立的）；已經有一筆回 409、沒結案的回 400 |
 | `GET /api/handlers/candidates` | patient:monitor | （迭代 26.3）名字名單：最近 12 小時被指名過的人（最多 6 位）與全部，都依姓名筆畫；不讀班表。**整組 `/handlers` 跟著「獎勵制度」開關**（關著時 404） |
-| `POST /api/handlers/declarations` | patient:monitor | （迭代 26.3）事後補選或更正處理者（原本已經有人的記成更正）；寫稽核 |
-| `POST /api/handlers/self-report` | patient:monitor | （迭代 26.3）「我不在名單上」：姓名＋工作 ID；已經有帳號或名冊身分的直接指名那一位，沒有的建一筆待確認的名冊身分 |
+| `POST /api/handlers/declarations` | patient:monitor | （迭代 26.3）事後補選或更正處理者（原本已經有人的記成更正）；寫稽核。迭代 47 起指名的那一則不存在回 404 |
+| `POST /api/handlers/self-report` | patient:monitor | （迭代 26.3）「我不在名單上」：姓名＋工作 ID；已經有帳號或名冊身分的直接指名那一位，沒有的建一筆待確認的名冊身分。迭代 47 起指名的那一則不存在回 404、不建名冊身分 |
 | `GET /api/handlers/roster` | nurse:approve | （迭代 26.3）名冊身分與待確認的名冊身分（誰加的、被指名過幾筆） |
 | `POST /api/handlers/roster` | nurse:approve | （迭代 26.3）新增名冊身分（沒有密碼、登不進去）；工作 ID 已經有人回 409 |
 | `POST /api/handlers/roster/:id/decide` | nurse:approve | （迭代 26.3）確認或不確認「我不在名單上」送來的；不能確認自己 |
