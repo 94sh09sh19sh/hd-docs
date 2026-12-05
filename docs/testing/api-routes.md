@@ -9,14 +9,14 @@
 ## 摘要
 
 - 主手冊 §09 路由表的永久收入（1015 起），往後只在本頁維護
-- 目前 250 條，逐條對齊後端啟動時印出的清單（數 `Mapped {` 的行數）；迭代 45 加 1 條（SOP 查詢結果輪詢）
+- 目前 251 條，逐條對齊後端啟動時印出的清單（數 `Mapped {` 的行數）；迭代 46 加 1 條（跑馬燈更早的退回與產生失敗）
 - 每一列寫方法與路徑、需要的權限、說明；拿掉的端點加刪除線並註明哪個迭代拿掉
 - 新迭代加了端點就補列；數字一改，本頁說明、主手冊檔頭與 §09 第一段三處一起改
 - 怎麼帶憑證與 `h1`、`h2` 兩項仍在主手冊 §09
 
 ---
 
-> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 45](iteration-45.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-45-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 250 條；1204 迭代 45 加 1 條（`GET /sop/queries/:id`），照原始碼的路由裝飾器重數：`@Get／@Post／@Patch／@Put／@Delete` 從 247 變 248，加 2 支 `@Sse` 共 250，與上一次的 249 加 1 一致，沒有拿掉的端點；1204 迭代 44 加 1 條（`/devices/:id/rotate-key`），用全新的資料庫起一次後端重數（`Mapped {` 249 行），與表一致，迭代 37～43 沒有動到路由；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
+> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 46](iteration-46.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-46-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 251 條；1205 迭代 46 加 1 條（`GET /carousel/items/history`），用全新的資料庫起一次後端重數（`Mapped {` 251 行），與上一次的 250 加 1 一致，沒有拿掉的端點；1204 迭代 45 加 1 條（`GET /sop/queries/:id`），照原始碼的路由裝飾器重數：`@Get／@Post／@Patch／@Put／@Delete` 從 247 變 248，加 2 支 `@Sse` 共 250，與上一次的 249 加 1 一致，沒有拿掉的端點；1204 迭代 44 加 1 條（`/devices/:id/rotate-key`），用全新的資料庫起一次後端重數（`Mapped {` 249 行），與表一致，迭代 37～43 沒有動到路由；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
 
 | 方法／路徑 | 需要的權限 | 說明 |
 |---|---|---|
@@ -86,7 +86,7 @@
 | `GET /api/backups` | backup:manage | （迭代 3）備份歷程 |
 | `POST /api/backups` | backup:manage | （迭代 3）立即線上備份（`VACUUM INTO`） |
 | `POST /api/clinical-values/manual-entries` | clinical-value:manage | （迭代 3）人工輸入臨床數值，整批全有或全無 |
-| `GET /api/clinical-values` | patient:monitor | （迭代 3）臨床數值清單（含被覆蓋的前一版） |
+| `GET /api/clinical-values` | patient:monitor | （迭代 3）臨床數值清單（含被覆蓋的前一版）。迭代 46 起多兩個選填查詢：`codes`（逗號分隔的大寫代號，只回這幾種）、`since`（台北日期 `YYYY-MM-DD`，只回資料時間在那天 00:00 以後的）；都不帶時照舊回整份，格式不對回 400 |
 | `GET /api/clinical-value-imports` | clinical-value:manage | （迭代 3）最近的匯入批次 |
 | `GET /api/ai-jobs/:id` | patient:monitor | （迭代 4）背景工作進度 |
 | `GET /api/education/patients/:patientId` | patient:monitor | （迭代 4）衛教內容、完成紀錄、測驗與知識點 |
@@ -139,7 +139,8 @@
 | `POST /api/baselines` | baseline:manage | （迭代 5）建檔一條成效基準（背書者必填） |
 | ~~`GET /api/device/carousel`~~ | 裝置＋Token | （迭代 6）本次綁定的輪播內容與行為參數。**迭代 16 拿掉**，改為 `GET /api/device/home` |
 | ~~`POST /api/device/carousel/view-events`~~ | 裝置＋Token | （迭代 6）回報瀏覽事件。**迭代 16 拿掉**，改為 `POST /api/device/marquee/plays` |
-| `GET /api/carousel/items` | carousel-content:manage | （迭代 6）跑馬燈內容清單（含已下架；迭代 17 起含待核准與核准狀態） |
+| `GET /api/carousel/items` | carousel-content:manage | （迭代 6）跑馬燈內容清單（含已下架；迭代 17 起含待核准與核准狀態）。迭代 46 起退回與產生失敗的只帶最近 30 天（以最後更新時間算），更早的用下一支分頁看 |
+| `GET /api/carousel/items/history` | carousel-content:manage | （迭代 46）30 天以前退回與產生失敗的跑馬燈內容，由新到舊分頁；查詢 `offset`、`limit`（1～100，預設 20），回 `{ items, total, nextOffset }`（沒有下一頁時 `nextOffset` 是 null）；開關關著的種類照清單規則不列 |
 | `POST /api/carousel/items` | carousel-content:manage | （迭代 6）新增或修改跑馬燈內容（帶 id 為修改）；迭代 17 起新增的一律待核准，護理師沒有 AI 時用它寫公告；迭代 39 起多收 `itemKind`（公告或院內衛教）與 `topicCode`（院內衛教必填），AI 開不開都用它寫 |
 | `GET /api/carousel/view-stats?days=` | carousel-content:manage | （迭代 6）依卡片種類彙總的瀏覽狀況 |
 | `POST /api/clinical-values/file-imports` | clinical-value:manage | （迭代 6）Excel／CSV 匯入，整批全有或全無 |

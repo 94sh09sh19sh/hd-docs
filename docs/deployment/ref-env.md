@@ -138,6 +138,7 @@ notepad $cfg
 - `HD_PUBLIC_API_URL` **會在建置時寫進護理端的網頁檔案裡**。事後改它，要重新 `build` 再 `up -d`，只重新啟動沒有用。寫進去的是什麼，可以用 V-17 第二段那條 `grep` 直接看。迭代 12 起病人端經病人端自己的埠轉送呼叫後端，不用這個值。
 - `CORS_ORIGINS` 的主機與埠要與護理站瀏覽器網址列上看到的**一字不差**（名稱與 IP、有沒有尾碼，都算不同的來源）。所以護理站**一律用 `http://<主機>:18080` 開**，不要用 `localhost` 或另一種寫法。病人端與後端同一個來源，**不必列**。
   - 真的需要在主機上用 `localhost` 開，才用逗號多列一個：`http://<主機>:18080,http://localhost:18080`。
+  - 護理站走 `http://`，所以 1205 迭代 46 起護理端的離線殼層（Service Worker `sw.js`：後端或網頁伺服器暫時連不上時，重新整理仍開得出畫面並每 5 秒自動重試）**在院內不會生效**：瀏覽器只在 HTTPS 或 `localhost` 提供 Service Worker。其他功能照常，`.env` 不必改。要不要讓它生效（護理端比照病人端改 HTTPS、總覽螢幕那台 Chrome 加啟動參數、或總覽螢幕改用帶自動重試的啟動方式）**待決定**，見實作規格書《[4.46](../requirements/implementation-spec/iterations/4-46-iteration-46.md)》。
 - `MDM_KIOSK_BASE_URL`：
   - 開頭**一定是 `https://`**。寫成 `http://`，`shell-builder` 會拒絕、平板的外殼也會拒收 QR code。
   - **不能是 `localhost`**：平板上的 `localhost` 是平板自己。
@@ -190,6 +191,7 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 
 - 低於保留空間時，護理端的資料庫狀態會亮紅、更新指令會直接停下。主機是共用的，磁碟不是本系統一個人在寫。另外要跟資訊室議定「剩多少就通知、誰監看」（開發端建議剩 50 GB），那不是這一項，寫進交接紙。
 - **填錯**：時間寫成 `3:00` 或 `3點` → 後端拒絕啟動，日誌會說「格式須為 HH:MM」。
+- 1205 迭代 46 起後端另有三個資料庫連線的設定值：`SQLITE_READER_CONNECTIONS`（唯讀連線條數，預設 `3`、只接受 `1`～`4`；統計、報表與平板清單走唯讀連線，一支長報表只佔住其中一條，每多一條後端約多 5 MB 記憶體）、`SQLITE_TRANSACTION_MAX_WAIT_MS`（交易等寫入連線的上限，預設 `10000` 毫秒）、`SQLITE_TRANSACTION_TIMEOUT_MS`（交易本體的執行上限，預設 `15000` 毫秒）。**院內一律用預設，`.env` 不必寫、換版不必改**；compose 沒有把它們傳進容器，寫了也不生效。要調先問開發端（要改 compose）。
 
 ### 1.8 AI
 

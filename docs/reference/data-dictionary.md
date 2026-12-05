@@ -1,14 +1,14 @@
 # 血液透析平板照護輔助系統 — 資料字典
 
-**範圍**：目前資料庫實際蒐集的全部資料 — 112 張表、1202 個欄位、42 個 migration（`init`、`iteration3_closed_network`、`iteration4_ai_content`、`iteration5_help_resolution_shifts_baseline`、`iteration6_carousel_file_import`、`iteration7_update_runs`、`iteration9_navigation_content`、`iteration9_help_category_label`、`iteration10_kiosk_foreground`、`iteration12_kiosk_shell_version`、`iteration14_beds`、`iteration15_hospital_api`、`iteration17_marquee_approval`、`iteration17_7_device_targets`、`iteration17_8_nursing_record_format`、`iteration18_rule_engine`、`iteration18_1_rule_gate`、`iteration19_performance_rewards_external`、`iteration20_gamification_existing`、`iteration21_garden_gifts_shared`、`iteration22_mahjong_trends`、`iteration23_memory_album`、`iteration24_seed_bag_visitors`、`iteration25_emergency_quick_view`、`iteration26_1_dashboard_data`、`iteration26_3_handler_declarations`、`iteration27_1_patient_task_timing`、`iteration28_export_runs`、`iteration29_connect_dots`、`iteration30_4_connect_dots_part_b`、`iteration31_connect_dots_norm`、`iteration32_hospital_files`、`iteration32_1_stale_alert_hours`、`iteration33_help_countdown`、`iteration34_push_to_talk`、`iteration35_bedside_transcript`、`iteration36_feedback_form_url`、`iteration38_export_hb_compatible`、`iteration44_nurse_session_activity`、`iteration45_data_guard`、`iteration45_hospital_sync`、`iteration45_ai_game`）
+**範圍**：目前資料庫實際蒐集的全部資料 — 112 張表、1204 個欄位、44 個 migration（`init`、`iteration3_closed_network`、`iteration4_ai_content`、`iteration5_help_resolution_shifts_baseline`、`iteration6_carousel_file_import`、`iteration7_update_runs`、`iteration9_navigation_content`、`iteration9_help_category_label`、`iteration10_kiosk_foreground`、`iteration12_kiosk_shell_version`、`iteration14_beds`、`iteration15_hospital_api`、`iteration17_marquee_approval`、`iteration17_7_device_targets`、`iteration17_8_nursing_record_format`、`iteration18_rule_engine`、`iteration18_1_rule_gate`、`iteration19_performance_rewards_external`、`iteration20_gamification_existing`、`iteration21_garden_gifts_shared`、`iteration22_mahjong_trends`、`iteration23_memory_album`、`iteration24_seed_bag_visitors`、`iteration25_emergency_quick_view`、`iteration26_1_dashboard_data`、`iteration26_3_handler_declarations`、`iteration27_1_patient_task_timing`、`iteration28_export_runs`、`iteration29_connect_dots`、`iteration30_4_connect_dots_part_b`、`iteration31_connect_dots_norm`、`iteration32_hospital_files`、`iteration32_1_stale_alert_hours`、`iteration33_help_countdown`、`iteration34_push_to_talk`、`iteration35_bedside_transcript`、`iteration36_feedback_form_url`、`iteration38_export_hb_compatible`、`iteration44_nurse_session_activity`、`iteration45_data_guard`、`iteration45_hospital_sync`、`iteration45_ai_game`、`iteration46_query_indexes`、`iteration46_reward_period_counts`）
 
-**來源**：`apps/api/prisma/schema.prisma`、`apps/api/prisma/migrations/`、`packages/shared/src/constants.ts`、`packages/shared/src/platform.ts`、`packages/shared/src/education.ts`、`packages/shared/src/nursing.ts`、`packages/shared/src/operations.ts`、`packages/shared/src/carousel.ts`、`packages/shared/src/rules.ts`、`packages/shared/src/gamification.ts`、`packages/shared/src/mahjong.ts`、`packages/shared/src/patient-detail.ts`、`packages/shared/src/album.ts`、`packages/shared/src/connect-dots.ts`、`packages/shared/src/performance.ts`、`packages/shared/src/bedside.ts`、`packages/shared/src/data-export.ts`（匯出分類）
+**來源**：`apps/api/prisma/schema.prisma`、`apps/api/prisma/migrations/`、`packages/shared/src/constants.ts`、`packages/shared/src/platform.ts`、`packages/shared/src/education.ts`、`packages/shared/src/nursing.ts`、`packages/shared/src/operations.ts`、`packages/shared/src/carousel.ts`、`packages/shared/src/rules.ts`、`packages/shared/src/gamification.ts`、`packages/shared/src/mahjong.ts`、`packages/shared/src/patient-detail.ts`、`packages/shared/src/album.ts`、`packages/shared/src/connect-dots.ts`、`packages/shared/src/performance.ts`、`packages/shared/src/bedside.ts`、`packages/shared/src/data-export.ts`（匯出分類）；1205 迭代 46 起只有後端用的值搬到 `packages/shared/src/server/` 底下的同名檔（`performance.ts`、`rules.ts`、`operations.ts`、`platform.ts`，由 `@hd/shared/server` 匯入），只給舊紀錄還原用的版本字串在 `apps/api/src/modules/content/content-defaults.ts`
 
 **環境**：SQLite 單一檔案。開發階段在開發者本機、專案目錄外；正式部署在院內伺服器的本機磁碟。見《[資料庫使用規範](../requirements/database-policy.md)》
 
 ## 摘要
 
-- 目前資料庫實際蒐集的全部資料：112 張表、1202 個欄位、42 個遷移（迭代 27.1 與 32.1 的兩個只改兩個營運參數的值，不動欄位；迭代 36 只在 `operational_settings` 加一欄；迭代 38 只在 `export_runs` 加兩欄；迭代 44 只在 `nurse_sessions` 加一欄；迭代 45 加一張 `dialysis_vital_revisions`、在五張表加七欄、加三個唯一索引，其中兩個是只寫在遷移裡的部分唯一索引）；寫的是現況，與 `schema.prisma` 不一致時以後者為準
+- 目前資料庫實際蒐集的全部資料：112 張表、1204 個欄位、44 個遷移（迭代 27.1 與 32.1 的兩個只改兩個營運參數的值，不動欄位；迭代 36 只在 `operational_settings` 加一欄；迭代 38 只在 `export_runs` 加兩欄；迭代 44 只在 `nurse_sessions` 加一欄；迭代 45 加一張 `dialysis_vital_revisions`、在五張表加七欄、加三個唯一索引，其中兩個是只寫在遷移裡的部分唯一索引；迭代 46 在九張表加 11 個查詢用索引、在 `reward_periods` 加兩欄）；寫的是現況，與 `schema.prisma` 不一致時以後者為準
 - 每個欄位兩欄說明：給人看的（在真實世界是什麼、為什麼蒐集）、給 Agent 的（合法值、誰填、動了會踩到什麼）；1027 起每欄多一格「匯出分類」（研究用資料取出時怎麼處理，第三十一章）
 - 第一～五章是核心：帳號與憑證、主檔、排班與綁定、病人自述內容、稽核軌跡
 - 第六章起依迭代分章，從迭代 3 的系統治理一路到第三十四章迭代 35 的床邊對話記錄與護理人員錄音同意；迭代 31 的常模對照寫在第二十一章（規則引擎）與第二章（病人的教育年數）
@@ -281,7 +281,7 @@ SQLite 沒有嚴格型別（未使用 STRICT 表），欄位可以塞進任何�
 | `created_at` | `TS` | 紀錄建立時間 | 見共通欄位 | 一般 |
 | `updated_at` | `TS` | 最後修改時間 | 見共通欄位 | 一般 |
 
-**索引**：`session_token_id`（唯一）、`(status, expires_at)`、`(patient_id, status)`、`(device_id, status)`
+**索引**：`session_token_id`（唯一）、`(status, expires_at)`、`(patient_id, status)`、`(device_id, status)`、`treatment_session_id`（1205 迭代 46，稽核 DATA-O2：小花園、麻將、綁定檢查以療程找綁定，原本完全沒有索引）
 
 **兩條不變條件**（由應用層在同一個 Serializable 交易內維護，違反時寫稽核而非拋錯）：
 
@@ -314,7 +314,7 @@ SQLite 沒有嚴格型別（未使用 STRICT 表），欄位可以塞進任何�
 | `note` | `TEXT?` | 病人自由補充的文字 | 自由文字，原樣記錄。⛔ 不做任何解析、分類或摘要推論 | 自由文字 |
 | `created_at` | `TS` | 紀錄寫入時間 | 見共通欄位 | 一般 |
 
-**索引**：`client_report_id`（唯一）、`(patient_id, reported_at)`、`treatment_session_id`、`device_binding_id`
+**索引**：`client_report_id`（唯一）、`(patient_id, reported_at)`、`treatment_session_id`、`device_binding_id`、`(report_type, reported_at)`（1205 迭代 46，稽核 DATA-O2：成效儀表板與每日快照依期間查，不帶病人）
 
 **注意**：本表**沒有 `updated_at`** — 送出的問卷是事實紀錄，不修改。要更正就送新的一份。
 
@@ -328,7 +328,7 @@ SQLite 沒有嚴格型別（未使用 STRICT 表），欄位可以塞進任何�
 |---|---|---|---|---|
 | `id` | `TEXT` | 這筆作答的內部識別碼 | 主鍵 | 一般 |
 | `symptom_report_id` | `TEXT` | 屬於哪一份問卷 | 外鍵 → `symptom_reports.id`，`ON DELETE CASCADE` | 一般 |
-| `item_code` | `TEXT` | 題目的識別字。10 題分別是水腫、喘、發燒、通路出血、通路紅腫痛、胸悶、頭暈、抽筋、噁心、皮膚癢 | 合法值取自 `PRE_DIALYSIS_SYMPTOM_QUESTIONS`：`EDEMA` `DYSPNEA` `FEVER` `ACCESS_BLEEDING` `ACCESS_ABNORMAL` `CHEST_DISCOMFORT` `DIZZINESS` `CRAMP` `NAUSEA` `ITCHING`。有索引。題目中文與白話說明查 `SYMPTOM_QUESTION_BY_CODE` | 一般 |
+| `item_code` | `TEXT` | 題目的識別字。10 題分別是水腫、喘、發燒、通路出血、通路紅腫痛、胸悶、頭暈、抽筋、噁心、皮膚癢 | 合法值取自 `PRE_DIALYSIS_SYMPTOM_QUESTIONS`：`EDEMA` `DYSPNEA` `FEVER` `ACCESS_BLEEDING` `ACCESS_ABNORMAL` `CHEST_DISCOMFORT` `DIZZINESS` `CRAMP` `NAUSEA` `ITCHING`。有索引。題目中文與白話說明：迭代 9 起查這份問卷當時的版本在 `questionnaire_items` 裡同一個代號的那一題（第十六章）；舊版 `PRE-DIALYSIS-v1` 的題目就是 `PRE_DIALYSIS_SYMPTOM_QUESTIONS` 同一個 `code`（後端 `content-defaults.ts` 的 `LEGACY_QUESTIONNAIRE_ITEMS` 由它寫進資料表） | 一般 |
 | `answer_value` | `TEXT` | 病人選的答案。多數題目是四級（沒有／輕微／中等／嚴重），發燒與通路出血是二選一（沒有／有） | 合法值 `NONE` `MILD` `MODERATE` `SEVERE` `NO` `YES`（`SYMPTOM_ANSWER_VALUES`）。**量表由題目決定**：`SEVERITY` 題只能用前四個，`YES_NO` 題只能用後兩個，對照表在 `SYMPTOM_SCALE_OPTIONS` | 一般 |
 | `present` | `BOOL` | 病人是否表示「有這個症狀」。**這只是把答案原樣轉成是／否方便計數與顯示，不是嚴重度分級，也不是任何風險判斷** | 由 `SYMPTOM_PRESENT_VALUES`（`MILD` `MODERATE` `SEVERE` `YES`）機械式推導。⛔ **禁止**在此欄之上疊加任何加權、評分或門檻邏輯 — 那屬 FR-P03 風險分層，只能經由迭代 18 的規則引擎（第二十一節） | 一般 |
 | `created_at` | `TS` | 寫入時間 | 見共通欄位 | 一般 |
@@ -380,7 +380,7 @@ SQLite 沒有嚴格型別（未使用 STRICT 表），欄位可以塞進任何�
 | `repeat_count` | `INT` | 還沒人接手時，病人又按了幾次同一種求助（迭代 45，稽核 CARE-14）。不另建一則，併在原本這一則記次數，護理端照樣再響一次 | 預設 `0`。併入條件：同一次綁定、`status` 仍是 `PENDING`、`category` 與 `severity` 都相同、這次沒帶附註或附註與原本相同；其餘照舊另建一則。同一個 `client_request_id` 重送是重複，不算一次。併入在交易內做，寫 `HELP_REQUEST_REPEATED` 稽核，回應帶 `duplicate: true`、`merged: true` | 一般 |
 | `last_repeated_at` | `TS?` | 最後一次又按的時間（迭代 45） | 與 `repeat_count` 同時寫入；從沒併入過為空 | 一般 |
 
-**索引**：`client_request_id`（唯一）、`(status, severity)`、`(patient_id, raised_at)`、`(patient_id, category, raised_at)`、`treatment_session_id`、`device_binding_id` **`(patient_id, category, raised_at)` 是給 FR-N11 用的**：同一病人、同一類別、在設定期間內的前一次求助，通報畫面要顯示它當初的處理方式。期間長度取自 `operational_settings`，不寫死（暫定 72 小時，Q-13 第 6 題）。
+**索引**：`client_request_id`（唯一）、`(status, severity)`、`(patient_id, raised_at)`、`(patient_id, category, raised_at)`、`treatment_session_id`、`device_binding_id`、`raised_at`、`(status, resolved_at)`（後兩個 1205 迭代 46 加，稽核 DATA-O2：成效儀表板依期間查，不帶病人） **`(patient_id, category, raised_at)` 是給 FR-N11 用的**：同一病人、同一類別、在設定期間內的前一次求助，通報畫面要顯示它當初的處理方式。期間長度取自 `operational_settings`，不寫死（暫定 72 小時，Q-13 第 6 題）。
 
 **FR-P12**：結案後平板顯示「已處理」與簡短結果。⛔ 送到平板的只有處理方式與結果的**文字**，不含 `resolution_note`、不含護理師工作 ID——補充是寫給護理端看的，未必適合直接呈現在病床旁的畫面上。
 
@@ -414,7 +414,7 @@ SQLite 沒有嚴格型別（未使用 STRICT 表），欄位可以塞進任何�
 | `ip_address` | `TEXT?` | 操作來源 IP | 選填 | 準識別 |
 | `user_agent` | `TEXT?` | 操作所用的瀏覽器／裝置 | 選填，原樣記錄 | 準識別 |
 
-**索引**：`occurred_at`、`action`、`actor_nurse_id`、`patient_id`、`device_serial_no`
+**索引**：`occurred_at`、`action`、`actor_nurse_id`、`patient_id`、`device_serial_no`、`(action, occurred_at)`（1205 迭代 46，稽核 DATA-O2：稽核查詢帶動作篩選再依時間排序；單欄的 `action` 照留，遷移只做加法）
 
 **寫入與查詢原則**：
 
@@ -622,7 +622,7 @@ FR-S05。院方尚未確定給 API 還是 Excel（Q-09），因此先立 `Clinic
 | `device_binding_id` | `TEXT` | 在哪一次綁定讀完 | 外鍵 → `device_bindings.id`，`ON DELETE NO ACTION`。平板只能對本次綁定看得到的內容送出 | 一般 |
 | `completed_at` | `TS` | 讀完的時間 | `DEFAULT CURRENT_TIMESTAMP` | 一般 |
 
-**唯一約束**：`(education_content_id, device_binding_id)` — 同一次綁定重複按只記一次。
+**唯一約束**：`(education_content_id, device_binding_id)` — 同一次綁定重複按只記一次。 **索引**：`(patient_id, completed_at)`、`completed_at`（後者 1205 迭代 46 加，稽核 DATA-O2：成效儀表板依期間查，不帶病人）
 
 ---
 
@@ -637,12 +637,12 @@ FR-S05。院方尚未確定給 API 還是 Excel（Q-09），因此先立 `Clinic
 | `patient_id` | `TEXT` | 哪位病人 | 外鍵 → `patients.id`，`ON DELETE NO ACTION`。與 `submitted_at` 組成複合索引 | 一般 |
 | `treatment_session_id` | `TEXT` | 在哪一次療程作答 | 外鍵 → `treatment_sessions.id`，`ON DELETE NO ACTION` | 一般 |
 | `device_binding_id` | `TEXT` | 透過哪一次綁定送出 | 外鍵 → `device_bindings.id`，`ON DELETE NO ACTION` | 一般 |
-| `question_bank_version` | `TEXT` | 當時用的題庫版本 | 現值 `EDU-QUIZ-v1`（`QUIZ_BANK_VERSION`）。版本不符時拒收 | 一般 |
+| `question_bank_version` | `TEXT` | 當時用的題庫版本 | 寫入護理站當下的現行版（`quiz_bank_versions`）；隨版本帶入的附錄 C 題庫是 `EDU-QUIZ-v2`，迭代 9 以前的作答是 `EDU-QUIZ-v1`（後端 `content-defaults.ts` 的 `LEGACY_QUIZ_BANK_VERSION`，只在有舊作答時寫進題庫供還原）。平板送來的版本與現行版不符時拒收 | 一般 |
 | `question_count` | `INT` | 這次作答幾題 | 通常 5 題（`QUIZ_QUESTION_COUNT`） | 一般 |
 | `correct_count` | `INT` | 答對幾題 | 由後端依題庫計算。**這是病人自己的作答結果，不是對病人的評分，也不給任何人排名** | 一般 |
 | `submitted_at` | `TS` | 送出時間 | `DEFAULT CURRENT_TIMESTAMP` | 一般 |
 
-**索引**：`client_attempt_id`（唯一）、`(patient_id, submitted_at)`
+**索引**：`client_attempt_id`（唯一）、`(patient_id, submitted_at)`、`submitted_at`（1205 迭代 46，稽核 DATA-O2：成效儀表板依期間查，不帶病人）
 
 ---
 
@@ -674,7 +674,7 @@ FR-S05。院方尚未確定給 API 還是 Excel（Q-09），因此先立 `Clinic
 | `patient_id` | `TEXT` | 哪位病人 | 外鍵 → `patients.id`，`ON DELETE NO ACTION`。與 `responded_at` 組成複合索引 | 一般 |
 | `treatment_session_id` | `TEXT` UNIQUE | 在哪一次療程填的 | 外鍵 → `treatment_sessions.id`，`ON DELETE NO ACTION`。**每次療程最多一份**，避免同一天重複填寫拉偏趨勢；第二份回 409 | 一般 |
 | `device_binding_id` | `TEXT` | 透過哪一次綁定送出 | 外鍵 → `device_bindings.id`，`ON DELETE NO ACTION` | 一般 |
-| `questionnaire_version` | `TEXT` | 題目版本 | 現值 `FEEDBACK-v1`（`FEEDBACK_QUESTIONNAIRE_VERSION`），題目待 Q-24 確認 | 一般 |
+| `questionnaire_version` | `TEXT` | 題目版本 | 寫入護理站當下的現行版（`feedback_form_versions`）；隨版本帶入的是 `FEEDBACK-v2`，迭代 9 以前的回饋是 `FEEDBACK-v1`（後端 `content-defaults.ts` 的 `LEGACY_FEEDBACK_VERSION`，只在有舊回饋時寫進資料表供還原）。平板送來的版本與現行版不符時拒收。題目待 Q-24 確認 | 一般 |
 | `responded_at` | `TS` | 病人在平板上填寫的時間 | 平板時間明顯超前伺服器時間時夾回現在，與症狀回報的做法一致 | 一般 |
 | `received_at` | `TS` | 後端收到的時間 | `DEFAULT CURRENT_TIMESTAMP` | 一般 |
 | `comment` | `TEXT?` | 病人寫的文字意見 | 自由文字，原樣記錄，上限 500 字。⛔ 不做語意分析或自動分類 | 自由文字 |
@@ -729,7 +729,7 @@ FR-S05。院方尚未確定給 API 還是 Excel（Q-09），因此先立 `Clinic
 | `created_at` | `TS` | 建立時間 | 見共通欄位 | 一般 |
 | `updated_at` | `TS` | 最後修改時間 | 見共通欄位 | 一般 |
 
-**索引**：`(patient_id, created_at)`、`treatment_session_id`；唯一：`source_help_request_id`（1018）
+**索引**：`(patient_id, created_at)`、`treatment_session_id`、`(status, signed_at)`、`(record_type, created_at)`（後兩個 1205 迭代 46 加，稽核 DATA-O2：成效儀表板依期間查，不帶病人）；唯一：`source_help_request_id`（1018）
 
 ---
 
@@ -866,7 +866,7 @@ FR-N09 只能在收錄的文件範圍內回答，並標出原文出處。開發�
 
 | 欄位 | 型別 | 給人看的說明 | 給 Agent 的說明 | 匯出分類 |
 |---|---|---|---|---|
-| `kind` | `TEXT` | 這是「處理方式」還是「處理結果」的選項 | 合法值 `METHOD` / `OUTCOME`（`HelpResolutionOptionKind`）。與 `code` 組成唯一鍵，與 `sort_order` 組成索引 | 一般 |
+| `kind` | `TEXT` | 這是「處理方式」還是「處理結果」的選項 | 合法值 `METHOD` / `OUTCOME` / `FOLLOW_UP`（`HelpResolutionOptionKind`；`FOLLOW_UP` 是迭代 9 附錄 C.4 的後續追蹤事項）。與 `code` 組成唯一鍵，與 `sort_order` 組成索引 | 一般 |
 | `code` | `TEXT` | 選項的內部識別字，例如 `ON_SITE_CARE` | 大寫英數與底線。`help_requests.handling_method_code` / `outcome_code` 存的就是這個值 | 一般 |
 | `label` | `TEXT` | 護理師在結案畫面上看到的字，例如「現場處置」 | 可改。改了之後既有紀錄跟著顯示新字——因為紀錄存的是 `code` 不是文字 | 一般 |
 | `sort_order` | `INT` | 在選單上的排列順序 | 小的在前 | 一般 |
@@ -874,7 +874,7 @@ FR-N09 只能在收錄的文件範圍內回答，並標出原文出處。開發�
 
 **唯一約束**：`(kind, code)`　**索引**：`(kind, sort_order)`
 
-**初始資料**：後端啟動時，若整張表是空的才寫入 `DEFAULT_HELP_RESOLUTION_OPTIONS`（處理方式 8 項、處理結果 6 項）。之後一律以資料表為準，不會回頭覆蓋——護理部改過的清單不該被下一次重新啟動蓋掉。
+**初始資料**：後端啟動時補種隨版本帶入的內容，**整套只做一次**（以稽核 `CONTENT_DEFAULTS_SEEDED` 有沒有記過為準）：照 `DEFAULT_HELP_RESOLUTION_SEEDS`（`packages/shared/src/content.ts`，附錄 C.3／C.4：處理方式 16 項、處理結果 10 項、後續追蹤 7 項）補上 `(kind, code)` 還沒有的列，並把不在這份清單裡的舊處理方式與結果停用（不刪）。補過之後一律以資料表為準，不會回頭覆蓋——護理部改過的清單不該被下一次重新啟動蓋掉。（早期寫的 `DEFAULT_HELP_RESOLUTION_OPTIONS`「整張表空的才寫入、處理方式 8 項、處理結果 6 項」是迭代 5 的做法，那個常數 1205 迭代 46 已刪。）
 
 ### `operational_settings` — 可設定的營運參數（8 欄）
 
@@ -1579,7 +1579,7 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | `publish_reason` | `TEXT?` | 公告依據 | 必填才公告得了；同時寫稽核 `REWARD_RULE_PUBLISHED` | 自由文字 |
 | `retired_at` | `TS?` | 什麼時候停用 | — | 一般 |
 
-### `reward_periods` — 計分期間（12 欄；1204 迭代 45 加一欄）
+### `reward_periods` — 計分期間（14 欄；1204 迭代 45 加一欄；1205 迭代 46 加兩欄）
 
 | 欄位 | 型別 | 給人看的說明 | 給 Agent 的說明 | 匯出分類 |
 |---|---|---|---|---|
@@ -1595,6 +1595,8 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | `closed_at` | `TS?` | — | — | 一般 |
 | `scored` | `BOOL` | 結算時有沒有產生點數 | `DEFAULT false`。計分期而且結算當下「獎勵計分」開著才是 true；觀察期一律 false。**已結算的觀察期是兩個績效開關的開啟條件** | 一般 |
 | `count_from` | `TS?` | 這一期從什麼時候開始算事件（迭代 45，稽核 GAME-07） | 建立期間時寫入「獎勵制度」開關的開啟時間，**之後不再變**；計分範圍只看這一欄，不再每次查開關最後一次切換的時間（以前一切換開關，進行中的期間事件數會歸零）。遷移把既有的期間補成升級當下的開啟時間；開關從沒開過為空 | 一般 |
+| `event_count` | `INT?` | 這一期一共幾件計分事件（迭代 46，稽核 GAME-O2） | 結算時寫入，與計分用同一次撈出的事件，含沒有指名的；**全單位的件數，不分人、不含個人**。期間總覽遇到已結算而且這一欄有值的，直接用它、不再重撈計分事件。進行中的期間為空；迭代 46 以前結算的期間遷移不回填（要跑整套計分事件查詢，遷移的 SQL 做不到），留空，總覽照舊即時算。**結算後就凍結**：之後補指名、認領核准，總覽的件數不再跟著變（計分本來就凍結在結算那一刻）；自我檢視那一期的件數照舊即時算 | 一般 |
+| `unnamed_count` | `INT?` | 其中沒有指名的件數（迭代 46） | 與 `event_count` 同時寫入、同樣全單位不分人；「沒有指名」＝事件沒有處理者，或指名到待確認、沒被確認的名冊身分。總覽的「未指名比例」＝這一欄除以 `event_count`。空值的規則同 `event_count` | 一般 |
 
 ### `reward_scores` — 結算出來的計分（7 欄）
 
@@ -1713,7 +1715,7 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | `patient_id` | `TEXT` → `patients` | 哪一位病人選的 | `ON DELETE NO ACTION`。**不會送到任何一台平板、也不會出現在跑馬燈**：播出時署名只到「本中心病友」 | 一般 |
 | `treatment_session_id` | `TEXT` → `treatment_sessions` | 哪一次透析 | `ON DELETE NO ACTION`。與 `preset_id` 唯一：**同一次透析同一則只算一次**（重送、連點回 `duplicate`） | 一般 |
 | `preset_id` | `TEXT` → `peer_tip_presets` | 選了哪一則 | `ON DELETE NO ACTION`。**沒有文字欄**：病人只能選，不能打字 | 一般 |
-| `submitted_at` | `TS` | 什麼時候選的 | 與 `patient_id` 有索引 | 一般 |
+| `submitted_at` | `TS` | 什麼時候選的 | 與 `patient_id` 有索引；1205 迭代 46（稽核 DATA-O2）另有單欄索引，成效儀表板依期間查 | 一般 |
 
 選了之後系統確保那一則有一份待核准的跑馬燈草稿（`carousel_items.item_kind = PEER_TIP`）：已經有一份在等核准或在架上就不再多建。稽核 `PEER_TIP_SUBMITTED`，操作者是那台平板。
 
@@ -1729,7 +1731,7 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | `source_id` | `TEXT` | 回的是哪一筆 | `FEEDBACK_COMMENT` 時是 `feedback_responses.id`，**必須是這位病人寫了字的那一份**；`FLOWER_GIFT` 時是 `flower_gifts.id`，必須是這位病人送的（服務層檢查，刻意不設外鍵：來源種類會變多）。同一筆只回一次（服務層，409） | 一般 |
 | `reply_code` | `TEXT` | 回了什麼 | 合法值見 `NURSE_REPLY_PRESETS`：貼圖 `STICKER_HEART` / `STICKER_THUMBS_UP` / `STICKER_SUN` / `STICKER_HAND_HEART`、預設回覆 `TEXT_HEARD` / `TEXT_THANKS` / `TEXT_WILL_CARE`；送花只能回 `TEXT_THANKS_FLOWER`（「謝謝你的花」，`NURSE_REPLY_CODES_BY_SOURCE`）。**沒有自由文字欄** | 一般 |
 | `nurse_id` | `TEXT` → `nurses` | 哪位護理師回的 | `ON DELETE NO ACTION`。只給護理端看（誰回的），**平板拿不到**。這不是績效資料：不計分、不統計誰回了幾則 | 一般 |
-| `created_at` | `TS` | 什麼時候回的 | 平板只收 `created_at` **早於這次透析開始**（`treatment_sessions.started_at`，沒有就是綁定時間）的——這次透析裡才寫的，等下一次 | 一般 |
+| `created_at` | `TS` | 什麼時候回的 | 1205 迭代 46（稽核 DATA-O2）起有索引，成效儀表板依期間查。平板只收 `created_at` **早於這次透析開始**（`treatment_sessions.started_at`，沒有就是綁定時間）的——這次透析裡才寫的，等下一次 | 一般 |
 | `seen_at` | `TS?` | 病人在平板上看到的時間 | 平板一出現就回報；只動這位病人自己的、還沒看過的。**護理端不據此做任何未讀數或提醒**（H-13） | 一般 |
 
 **稽核**：`NURSE_REPLY_SENT`（誰、對哪一份、回了什麼）。
