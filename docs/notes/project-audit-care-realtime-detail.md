@@ -122,6 +122,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 影響：需要求助與綁定結束落在同一小段時間，機率低；但取消的是「還沒有人看過」的求助，方向不安全。
 - 建議修法：`closeOutBinding` 區分兩種：ACKNOWLEDGED（有人接手）的照舊取消；PENDING（沒人接手）的不要靜默取消——逾時與自動下機時保留在清單上並標示「平板已收回」，由護理師結案或取消；手動下機時在下機確認框列出未處理的求助。要動 `binding.service.ts`、`help-request.repository.ts`，`realtime-state.service.ts` 的 `composeState` 目前以療程為鍵收求助，不依賴綁定，不必改。工作量：中。風險：求助留在清單上之後，結案要能在沒有有效綁定時進行（`resolve` 本身不查綁定，可以）。
 - 驗證方式：`verify-iteration` 綁定逾時那一支（迭代 1 的逾時案例）加一段：綁定到期前建立一則 PENDING 求助，觸發逾時後斷言 `GET /overview` 的 `pendingHelpRequests` 仍有這一則。
+- **1209 使用者定**：照建議修法，沒人接手的求助留到有人處理、不由系統取消；使用者補充透析機 4 小時會自己結束，綁定 6 小時逾時實務上碰不到，主要是手動與院方同步下機兩條。排進 G2（母文件第 4 節），還沒做
 
 ### CARE-05 低收縮壓規則的門檻可以互相矛盾，規則存得進去、標得了生效，卻永遠不會符合
 
@@ -135,6 +136,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 建議修法：(1) `validateRuleParameters` 加交叉檢查：`invalidBelowMmhg < nadirLowMmhg`、`invalidBelowMmhg < nadirHighMmhg`、`nadirLowMmhg <= nadirHighMmhg`；(2) `evaluatePatient` 在 `evaluateRule` 之前對這一版再跑一次 `validateRuleParameters`，不通過就把規則代號放進 `skippedNoActiveVersion`（或新增一類「門檻不完整」）並寫一筆稽核，不要算。要動 `packages/shared/src/rules.ts`、`rules.service.ts`，護理端系統管理的表單共用同一支驗證。工作量：小。風險：已經存在的草稿若違反新檢查，`upgradeDefaults` 與合成資料模式要能看到明確的訊息。
 - 驗證方式：`apps/api/scripts/verify-iteration18.ts` 加兩段：建立 `invalidBelowMmhg = 100、nadirLowMmhg = 90` 的版本應回 400；直接在資料庫刪掉生效版本的一列參數後按「立即比對」，斷言沒有新增「未符合」紀錄且稽核有一筆略過。
 - **修正（1205，迭代 47）**：規則參數驗證加「不採計值要低於兩個門檻」兩條；比對前再驗一次門檻，不通過的列入跳過清單並寫稽核（定時比對同一版同一天記一次），標生效前也再驗（400）。建議修法另一條「低門檻不高於高門檻」照樣算得出來、屬臨床門檻取捨，待決定、沒做。驗收：`verify-iteration47-S`。細節在實作規格書 4.47
+- **1209 使用者定**：加「低門檻 ≤ 高門檻」的檢查（迭代 47 沒加的那一條），存檔、標生效、評估前一起驗。排進 G2，還沒做
 
 ### CARE-06 題庫版本不符一律拒收：伺服器手上有舊版題庫，卻不拿來驗離線暫存的問卷
 
@@ -198,6 +200,7 @@ await Promise.all([ this.audit.recordByDevice(...), this.contentLabels.snapshot(
 - 影響：護理站沒人盯著畫面的每一段時間（交班、晚班人少、電腦重開機後還沒登入）。這是這套系統「取代呼叫鈴」這個用途的單點。
 - 建議修法：(1) `RealtimeController.stream` 訂閱與退訂時在 `RealtimeStateService` 記連線數（`finalize` 運算子退訂時減一）；(2) `raise` 的回應加一欄「護理端目前有沒有人在線」，為 0 時平板改顯示「護理站目前沒有人在看系統，請按床邊呼叫鈴」；(3) 加一支每 15～30 秒的掃描，以資料庫的 `raisedAt`／`receivedAt` 找出 PENDING 超過門檻（做成營運參數）的求助，重新發一次 `HELP_REQUEST`（帶 `reminder: true`），並讓 `/device/help-requests/mine` 帶出「還沒有人接手」讓平板提示呼叫鈴。計時以資料庫時間為準，API 重新啟動後第一輪掃描自然補上。要動 `realtime-state.service.ts`、`realtime.controller.ts`、`help-requests.service.ts`、共用型別與兩個前端。工作量：中～大。風險：再次示警的頻率要與護理部確認，免得變成噪音；要升級給誰（護理長、另一個護理站）屬流程決定，建議列入待確認事項。
 - 驗證方式：新增一支驗收腳本：不開任何串流時送求助，斷言回應標示沒有人在線；開一條串流、建立求助後不接手，等超過門檻，斷言收到第二則帶提醒旗標的事件；重新啟動 API 後同樣收得到。
+- **1209 使用者定門檻**：使用者要求以掉針推算（靜脈端掉針時血照血流速外流，以每分鐘 300 mL 算，90 秒約 450 mL；靜脈壓警報常偵測不到），改成依求助類別的預設嚴重度分兩段——緊急類一送出就提示同時按床邊呼叫鈴，其他類維持營運參數（預設 90 秒）。排進 G2，還沒做；伺服器端的計時與升級照舊等清冊 Q-19
 
 ### CARE-11 護理端串流的身分重新驗證
 
