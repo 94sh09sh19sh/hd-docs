@@ -15325,7 +15325,7 @@
         ↓  npm run docs:sync           讀者看得到進行中的內容
         ↓
 週三  寫 docs/weekly/2026-09-16.md，首頁最近三週插一段
-      npm run docs:pending 列出的文件補版本歷程一列   ← 只有這天做
+      npm run docs:pending -- --apply 把週中 commit 的歷程行套成版本歷程   ← 只有這天做
       npm run docs:readership 產生這週的閱讀統計頁    ← 只有這天做
         ↓  npm run docs:gen            修訂中拿掉、日期換 0916、側欄補週報
         ↓  npm run docs:sync           先把內容推上去
@@ -15461,6 +15461,7 @@ npm<span class="w"> </span>run<span class="w"> </span>docs:sync
 <li>以前這一步是手改，1018 與 1021 之後都漏標過；程式比對不會漏，所以這些值<strong>不要再手改</strong></li>
 <li>進度多的時候，該週週報可以<strong>週中就先建起來當草稿維護</strong>，不必等到週三一次補寫。檔名照樣用該週的星期三，檔頭狀態寫「進行中（…週中草稿，MMDD 定版時收尾）」，首頁「最近三週」插一段；那段標題的 <code>· 修訂中</code> 與側欄的那一列由 <code>docs:gen</code> 補。<strong>版本歷程與 <code>docs:freeze</code> 一樣不能碰。</strong></li>
 <li><code>npm run docs:check</code>，有 ✗ 就修到通過</li>
+<li>commit 時訊息本文每份改到的文件寫一行 <code>歷程: &lt;docs 底下的路徑&gt; | &lt;一句摘要&gt;</code>（2026-12-11 起），摘要就是定版日要進版本歷程的那句話；只做格式整理寫 <code>| -</code>。改的當下最清楚改了什麼，定版日就不必回頭讀整週的差異（1209 定版補 79 列，重讀差異花了約 450 萬 token）。漏寫的 commit 會被 commit-msg hook 擋下（新 clone 先跑一次 <code>node scripts/docs-tool.mjs install-hook</code>）</li>
 <li><code>npm run docs:sync</code>（開頭會先確認 <code>docs:gen</code> 跑過，沒跑就擋下）</li>
 </ol>
 <blockquote>
@@ -15500,11 +15501,12 @@ cp<span class="w"> </span>docs/weekly/_template-detail.md<span class="w"> </span
 <p>站台側欄的列序寫在 <code>docs-site/mkdocs.yml</code> 的 <code>nav</code>，它也是「有哪些文件」的唯一清單。<strong>週報與測試分冊由 <code>docs:gen</code> 自動加；其他新文件要手動加一列</strong>，否則站上點不到（頁面仍會建出來，但沒有入口），<code>docs:check</code> 會抓出漏掉的。列序照首頁那兩張表的讀者思考順序，不要重排。</p>
 <p>這一步取代了 HackMD 時代「在對應表裡加一行網址」。差別是：現在忘了加只是側欄少一列，不會像以前那樣整篇連結失效。</p>
 <h4 id="4-改過的文件補版本歷程">4. 改過的文件補版本歷程<a class="headerlink" href="#4-改過的文件補版本歷程" title="Permanent link">&para;</a></h4>
-<p><code>npm run docs:pending</code> 列出上次定版之後改過、還沒補的文件。逐份在末尾「版本歷程」表的<strong>最上面</strong>加一列（只做格式整理的不補）：</p>
+<p><code>npm run docs:pending -- --apply</code> 把週中 commit 帶的歷程行收起來，在每份改過的文件末尾「版本歷程」表的<strong>最上面</strong>套一列（同一份有幾行就用「；」串起來；只做格式整理的不補）。少數沒有歷程行的，它會列出是哪幾個 commit，只讀那幾個差異手寫。一列長這樣：</p>
 <div class="highlight"><pre><span></span><code>| 0916 | 2026-09-16 | 補上 FR-N08 的離線重送規則 |
 </code></pre></div>
 <p>第一欄只寫四位數週次，<strong>不要寫網址</strong>——同步時會自動換成該週凍結版的連結。第二欄的日期一定要寫，<code>docs:gen</code> 靠它比新舊。異動摘要寫「改了什麼」，不是「改了哪一節」，這一欄是給半年後的人看的。</p>
-<p>補完跑 <code>npm run docs:gen</code>：頂部變成 <code>**本週定版**：0916</code>，有補列的那幾份定版欄換成 0916，修訂中拿掉。外殼契約的版本歷程記的是契約版本、沒有週次，它若這週改過，首頁那一欄手改成 0916。</p>
+<p>補完跑 <code>npm run docs:gen</code>：頂部變成 <code>**本週定版**：0916</code>，有補列的那幾份定版欄換成 0916，修訂中拿掉。外殼契約的版本歷程記的是契約版本、沒有週次，它若這週改過，首頁那一欄也由 <code>docs:gen</code> 換成 0916（2026-12-11 起，以前手改）。</p>
+<p>定版日只做定版：核對時發現的內容不一致只列清單，定版前或定版後另開對話（或交給子代理）修，不在定版那次順手改（2026-12-11 起）。</p>
 <h4 id="5-這週的閱讀統計">5. 這週的閱讀統計<a class="headerlink" href="#5-這週的閱讀統計" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>docs:readership<span class="w">           </span><span class="c1"># 定版日是星期三就統計上週三 00:00 到今天 00:00</span>
 npm<span class="w"> </span>run<span class="w"> </span>docs:readership<span class="w"> </span>--<span class="w"> </span><span class="m">0916</span><span class="w">   </span><span class="c1"># 定版日不是星期三，指定週次</span>
@@ -15685,7 +15687,7 @@ npm<span class="w"> </span>run<span class="w"> </span>docs:freeze<span class="w"
 <h2 id="什麼時候不只是加一篇週報">什麼時候不只是加一篇週報<a class="headerlink" href="#什麼時候不只是加一篇週報" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>週中改了需求文件或進度報告</strong> → <code>docs:gen</code>（首頁那一列自動標修訂中）→ <code>docs:sync</code>。<strong>不要碰版本歷程與 <code>docs:freeze</code></strong></li>
-<li><strong>週三定版</strong> → 版本歷程加一列 → <code>docs:gen</code>（拿掉修訂中、換週次）→ <code>docs:sync</code> → <code>docs:freeze</code>，缺一步凍結版就不會出現</li>
+<li><strong>週三定版</strong> → <code>docs:pending -- --apply</code> 套版本歷程 → <code>docs:gen</code>（拿掉修訂中、換週次）→ <code>docs:sync</code> → <code>docs:freeze</code>，缺一步凍結版就不會出現</li>
 <li><strong>新增一種文件</strong>（不是週報）→ 建檔（文末要有「版本歷程」表）→ 首頁表格加一列（<strong>照下面的列序放進去，不要一律加在最後</strong>；定版欄由 <code>docs:gen</code> 填 <code>新增 · 修訂中</code>） → <code>docs-site/mkdocs.yml</code> 的 <code>nav</code> 加一列 → <code>docs:check</code> → <code>docs:sync</code></li>
 <li><strong>新增一份「其他文件」</strong>（不屬於需求、報告、參考、測試、部署五類的單篇方案評估、決策紀錄或修正紀錄，放 <code>docs/notes/</code>） → <strong>掛到《其他文件總表》（<code>docs/notes/index.md</code>），不動首頁</strong>（2026-10-07 起）。總表分兩張：<strong>一般文件</strong>、<strong>小迭代文件</strong>（9.1、14.1、17.2 這類非整數迭代的修正紀錄） → <code>nav</code>「其他文件」底下對應的那一組加一列，順序與總表相同 → <code>docs:gen</code>（首頁的份數、定版欄）→ <code>docs:check</code> → <code>docs:sync</code>。<strong>維護指南不必跟著改</strong>（2026-10-26 起清單只在 nav 與總表）</li>
 <li><strong>某份文件有一大段在條列</strong>（2026-10-15 起）→ 收進子文件、掛在原處，母文件留連結，連結上方或下方寫明收入方式與怎麼維護。收入分兩種：<strong>永久收入</strong>是那張表一直往下長、新的一筆也寫進子文件（測試手冊的路由表、實作規格書 1.1 的改動紀錄）； <strong>一次性收入</strong>是做完的階段搬走、新的階段照舊寫在母文件（實作規格書的迭代 3～23、兩份進度報告的已完成部分）。搬的時候節號與標題一律不動，別處寫的「實作規格書 4.21」才找得到。子文件有版本歷程、不上首頁、<code>nav</code> 裡和母文件收成一組。細節與目前五份的清單在 skill <code>hd-docs</code> 的 <code>references/new-doc.md</code></li>
