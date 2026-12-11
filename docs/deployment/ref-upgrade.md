@@ -289,6 +289,7 @@ curl.exe -s -i -H "Origin: http://<IP>:18080" http://<IP>:13000/api/health | Sel
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
+| 1209 | 2026-12-09 | 下一次換版改寫：`v0.5.0` 之後有 14 個新遷移，迭代 45 建唯一索引前先清重複、迭代 49 外鍵那支重建 5 張表要多備份一次；下一個 tag 帶進來的變動搬到子文件之一（1.4～1.8：迭代 45～52 的遷移、全部映像重建與 `JWT_SECRET` 至少 32 位元組、AI 閘道金鑰、帳號停用、護理端改 HTTPS，1209 補換版後填意見表單網址並到護理站點一次）；W-19 加選填 `HD_GIT_COMMIT` 與 `git describe --exact-match` 檢查、基底映像改從 `Dockerfile` 讀釘住的版本再下載；迭代 48 起 `api` 要等到 healthy、版本欄改寫 tag，迭代 52 起放行檢查改打 1.7 節三行、護理端改開 `https://`；錯誤表補套件雜湊不符與 `api` 停在 unhealthy |
 | [1202](https://94sh09sh19sh.github.io/hd-docs/1202/deployment/ref-upgrade/) | 2026-12-02 | W-19 換版時停後端改用 `rm --stop --force api`，`restart: always` 下 Docker Desktop 更新期間重新啟動也不會把舊版後端帶回來（迭代 41）；遷移跑到一半失敗或留有沒做完的遷移時，不重跑、不只換回舊 tag，一律照 W-20 用更新前的備份退回；只有寫「資料庫沒有被改動」的中止才可重跑 |
 | [1125](https://94sh09sh19sh.github.io/hd-docs/1125/deployment/ref-upgrade/) | 2026-11-25 | `[4]` 會印的原文分成 `v0.5.0` 以前與之後兩種（迭代 32.3 起分開印能登入的帳號與系統帳號） |
 | [1118](https://94sh09sh19sh.github.io/hd-docs/1118/deployment/ref-upgrade/) | 2026-11-18 | 首次定版。1117 部署手冊整套重寫時由舊冊改寫而成（舊冊號見目錄最後的對照），步驟編號不變；1118 照每份約 300 行的上限拆檔，後段移到同一套的下一份 |

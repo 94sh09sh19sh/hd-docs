@@ -308,6 +308,7 @@
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
+| 1209 | 2026-12-09 | TEST-01～17 與 TEST-O3～O5 補上修正紀錄：迭代 43 做完共用 harness、`verify:all` 分層與 `npm run gate`、`loadShared()` 擋過期 dist、API 驗收擋非本機與正式環境、台北日期與刪資料夾防呆；迭代 50 做完 CI（GitHub Actions 跑 gate）、恆真斷言與截取改 `mustMatch`、`auditFor()` 綁本次資料、越權表與競態兩支新驗收（找到五個產品問題同迭代修好）、`npm run test:unit` 80 項、文件工具敏感資料掃描與 `docs:sync`／`docs:freeze` 防呆、產生腳本先驗證再寫檔；TEST-01 剩下定為碰到才換，Playwright 與 `metric-calc` 路線待決定 |
 | [1202](https://94sh09sh19sh.github.io/hd-docs/1202/notes/project-audit-arch-testing-detail/) | 2026-12-02 | 首次定版。1201 建立：稽核之六之二（驗收腳本、測試架構與工具腳本）完整版，共 17 則（中 11、低 6）與最佳化 5 則，沒有重大或高；沒有單元測試、CI 與一鍵全跑，靜態驗收比對原始碼文字而非行為，API 驗收沒有擋誤連正式環境；文件工具三則牽涉安全細節，只列主題 |
 
 [← 回上層文件](project-audit-arch.md)　[← 回系列入口](project-audit.md)　[← 回其他文件總表](index.md)

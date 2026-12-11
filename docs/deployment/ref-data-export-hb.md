@@ -86,6 +86,7 @@ docker compose --env-file $cfg --profile export run --rm data-export --tables pa
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
+| 1209 | 2026-12-09 | Hb 相容取出不能加 `--keep-free-text`（迭代 45 起擋，自由文字裡的病歷號能反推金鑰）；不合規則的名單改放假名化對照目錄；輸出包留在主機上等同金鑰存在，取完盡快移走或刪掉 |
 | [1202](https://94sh09sh19sh.github.io/hd-docs/1202/deployment/ref-data-export-hb/) | 2026-12-02 | 首次定版。1201 建立（迭代 38）：U-10 取出時加 `--hb-compatible`，病人表的病歷號換成和實驗室既有 Hb 假名化資料相同的代號，研究端才合併得起來；只給假名化級，金鑰由保管人當場輸入、不存主機，以金鑰指紋核對，病歷號格式不合就整次不取 |
 
 [← 回上層文件](ref-data-export.md)　[← 回部署手冊目錄](index.md)

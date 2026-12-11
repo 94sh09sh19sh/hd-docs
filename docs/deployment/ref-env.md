@@ -299,6 +299,7 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
+| 1209 | 2026-12-09 | 補新設定值：`HD_GIT_COMMIT`（迭代 48）、`HD_EXPORT_KEY_DIR` 金鑰與對照表位置（迭代 45）、資料庫連線三格與 AI 工作四格（迭代 45、46，院內用預設，迭代 48 以前的 tag 寫了不生效）、登入與閒置五格、新增 1.13 語音閘道與 1.14 容器記憶體上限（迭代 48）；正式環境 `JWT_SECRET` 至少 32 位元組、磁碟下限改量資料庫與備份兩處取較小者（迭代 48）；AI 閘道要驗呼叫端，`LLM_API_KEY` 與閘道 `caller_token` 填同一組（迭代 49）；下一個 tag 起後端埠只綁主機本機、護理端改走 HTTPS 同源轉送，`HD_PUBLIC_API_URL` 不再使用、`CORS_ORIGINS` 留空、新增選填 `HD_TLS_EXTRA_NAMES`，每台護理站電腦要先信任院內 CA（迭代 52） |
 | [1202](https://94sh09sh19sh.github.io/hd-docs/1202/deployment/ref-env/) | 2026-12-02 | `LLM_TIMEOUT_SECONDS` 改 330（含迭代 37 的 tag 起，`v0.5.0` 的範本是 150，照用的 tag 範本填）；接閘道時說明迭代 37 起思考開到最高，範本是閘道 300 秒、後端 330 秒 |
 | [1118](https://94sh09sh19sh.github.io/hd-docs/1118/deployment/ref-env/) | 2026-11-18 | 首次定版。1117 部署手冊整套重寫時由舊冊改寫而成（舊冊號見目錄最後的對照），步驟編號不變；1118 照每份約 300 行的上限拆檔，後段移到同一套的下一份 |
 

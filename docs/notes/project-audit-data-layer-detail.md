@@ -245,6 +245,7 @@
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
+| 1209 | 2026-12-09 | DATA 各則補上修正紀錄：迭代 45 做完 DATA-04（同 CARE-03）、05、10、11，DATA-12 只做綁定解除一處；迭代 46 做完 DATA-02 與 DATA-O1～O3（互動式交易等待 10 秒、逾時 15 秒，28 支純讀取搬唯讀連線，加 11 個索引）；迭代 49 做完 DATA-09 備份逾期旗標、DATA-12 剩下的結算等三處、DATA-O6 七處連鎖刪除改 Restrict，DATA-O4 共用 `NURSE_BRIEF` 只換掉 17 支 repository |
 | [1202](https://94sh09sh19sh.github.io/hd-docs/1202/notes/project-audit-data-layer-detail/) | 2026-12-02 | 首次定版。1201 建立：稽核之四之一（資料層與遷移）完整版，共 12 則（中 6、低 6）與最佳化 6 則，沒有重大或高；38 份遷移與 schema 零漂移，問題集中在升級與還原腳本（資料庫超過 2 GiB 失敗、遷移前用新版讀寫、還原不檢查殘留檔）與求助狀態先讀後寫 |
 
 [← 回上層文件](project-audit-data.md)　[← 回系列入口](project-audit.md)　[← 回其他文件總表](index.md)
