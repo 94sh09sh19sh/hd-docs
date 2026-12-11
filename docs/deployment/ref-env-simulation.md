@@ -218,7 +218,7 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
-| 1209 | 2026-12-09 | 模擬環境的最高權限帳號初始密碼不再寫固定範例值，改成自己產生 |
+| [1209](https://94sh09sh19sh.github.io/hd-docs/1209/deployment/ref-env-simulation/) | 2026-12-09 | 模擬環境的最高權限帳號初始密碼不再寫固定範例值，改成自己產生 |
 | [1202](https://94sh09sh19sh.github.io/hd-docs/1202/deployment/ref-env-simulation/) | 2026-12-02 | `LLM_TIMEOUT_SECONDS` 的建議值改 330（含迭代 37 的 tag 起，`v0.5.0` 的範本仍是 150），配合思考型模型的閘道逾時拉長 |
 | [1118](https://94sh09sh19sh.github.io/hd-docs/1118/deployment/ref-env-simulation/) | 2026-11-18 | 首次定版。1117 部署手冊整套重寫時由舊冊改寫而成（舊冊號見目錄最後的對照），步驟編號不變；1118 照每份約 300 行的上限拆檔，後段移到同一套的下一份 |
 

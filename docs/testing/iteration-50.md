@@ -74,6 +74,6 @@
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
-| 1209 | 2026-12-09 | 首次定版。迭代 50（全專案稽核 G8）的測試項：測試、工具與結構（`bj1`～`bj15`，自動化另跑 `test:unit`、`verify:iteration50`、`verify:iteration50-docs` 與 `verify:iteration50:api`）；`npm run gate` 總表失敗 0、GitHub 上跑 gate、`typecheck:scripts` 入口；壞掉的 JSON 本文回中文並帶識別碼；護理端輸入框與顯示照伺服器時區、與護理站電腦時區無關；換人時四款遊戲先補送再清；文件工具的截圖登記、未 commit 提示、閱讀統計收集端重新部署。還沒人工實測 |
+| [1209](https://94sh09sh19sh.github.io/hd-docs/1209/testing/iteration-50/) | 2026-12-09 | 首次定版。迭代 50（全專案稽核 G8）的測試項：測試、工具與結構（`bj1`～`bj15`，自動化另跑 `test:unit`、`verify:iteration50`、`verify:iteration50-docs` 與 `verify:iteration50:api`）；`npm run gate` 總表失敗 0、GitHub 上跑 gate、`typecheck:scripts` 入口；壞掉的 JSON 本文回中文並帶識別碼；護理端輸入框與顯示照伺服器時區、與護理站電腦時區無關；換人時四款遊戲先補送再清；文件工具的截圖登記、未 commit 提示、閱讀統計收集端重新部署。還沒人工實測 |
 
 [← 回完整手動測試手冊](manual-test-guide.md)

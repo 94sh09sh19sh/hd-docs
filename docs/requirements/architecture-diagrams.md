@@ -171,7 +171,7 @@ chrome --headless=new --disable-gpu --hide-scrollbars \
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
-| 1209 | 2026-12-09 | 迭代 52 護理端改 HTTPS，兩張圖都不必改：圖二護理站那條線原本就標 HTTPS，現在名實相符；後端讀憑證到期日與外殼核對值都在同一台主機的容器之間，沒有新元件或對外連線 |
+| [1209](https://94sh09sh19sh.github.io/hd-docs/1209/requirements/architecture-diagrams/) | 2026-12-09 | 迭代 52 護理端改 HTTPS，兩張圖都不必改：圖二護理站那條線原本就標 HTTPS，現在名實相符；後端讀憑證到期日與外殼核對值都在同一台主機的容器之間，沒有新元件或對外連線 |
 | [1125](https://94sh09sh19sh.github.io/hd-docs/1125/requirements/architecture-diagrams/) | 2026-11-25 | 兩張圖補畫語音閘道與虛線外框的院內辨識端點（迭代 34、35），分區與既有連線不變；圖例的晶片與虛線外框說明跟著改 |
 | [1118](https://94sh09sh19sh.github.io/hd-docs/1118/requirements/architecture-diagrams/) | 2026-11-18 | 註明迭代 32 圖二院方資料那條線還沒重繪、迭代 32.1 兩張圖不必改 |
 | [1111](https://94sh09sh19sh.github.io/hd-docs/1111/requirements/architecture-diagrams/) | 2026-11-11 | 註明圖二院方資料那條線還沒照迭代 32 重繪 |

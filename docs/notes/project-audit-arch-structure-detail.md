@@ -240,7 +240,7 @@
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
-| 1209 | 2026-12-09 | ARCH-01～10 補上修正紀錄：迭代 43 做完 DTO 綁 shared 型別加鍵集合比對（ARCH-02）、全域例外過濾器與請求日誌（ARCH-03）、`npm run typecheck` 串進 gate（ARCH-10）；迭代 46 做完唯讀連線改 3 條（ARCH-01）、平板改推送為主（ARCH-04）、四款遊戲共用 `createGameSync`（ARCH-05）、shared 標無副作用（ARCH-06）、「當地今天」統一成 `local-day.ts`（ARCH-08），ARCH-07 刪 37 個死匯出、搬 85 個到 `@hd/shared/server`；迭代 50 補完壞 JSON 本文回中文 400、換人補送收成 `game-flush.ts`、護理端輸入框與顯示照伺服器時區、README 縮成開發入口、`typecheck:scripts` 入口（剩 23 個錯沒接 gate），ARCH-07 其餘 266 個另排 |
+| [1209](https://94sh09sh19sh.github.io/hd-docs/1209/notes/project-audit-arch-structure-detail/) | 2026-12-09 | ARCH-01～10 補上修正紀錄：迭代 43 做完 DTO 綁 shared 型別加鍵集合比對（ARCH-02）、全域例外過濾器與請求日誌（ARCH-03）、`npm run typecheck` 串進 gate（ARCH-10）；迭代 46 做完唯讀連線改 3 條（ARCH-01）、平板改推送為主（ARCH-04）、四款遊戲共用 `createGameSync`（ARCH-05）、shared 標無副作用（ARCH-06）、「當地今天」統一成 `local-day.ts`（ARCH-08），ARCH-07 刪 37 個死匯出、搬 85 個到 `@hd/shared/server`；迭代 50 補完壞 JSON 本文回中文 400、換人補送收成 `game-flush.ts`、護理端輸入框與顯示照伺服器時區、README 縮成開發入口、`typecheck:scripts` 入口（剩 23 個錯沒接 gate），ARCH-07 其餘 266 個另排 |
 | [1202](https://94sh09sh19sh.github.io/hd-docs/1202/notes/project-audit-arch-structure-detail/) | 2026-12-02 | 首次定版。1201 建立：稽核之六之一（架構與跨切面效能）完整版，共 10 則（中 5、低 5）與最佳化 6 則，沒有重大或高；重點是平板輪詢量、只有一條寫入連線、前後端契約沒有編譯期保護、沒有全域例外過濾器；請求數是讀程式推估、沒有實測 |
 
 [← 回上層文件](project-audit-arch.md)　[← 回系列入口](project-audit.md)　[← 回其他文件總表](index.md)
