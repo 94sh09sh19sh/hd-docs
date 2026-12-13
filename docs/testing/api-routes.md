@@ -9,19 +9,19 @@
 ## 摘要
 
 - 主手冊 §09 路由表的永久收入（1015 起），往後只在本頁維護
-- 目前 260 條，逐條對齊後端啟動時印出的清單（數 `Mapped {` 的行數）；迭代 53 加 1 條（院方已有結束體重時的「還在透析」）、迭代 52 加 2 條（伺服器憑證、外殼安裝檔核對值）、迭代 49 加 1 條（撤下衛教）、迭代 51 加 4 條（帳號清單、停用、恢復、重設密碼）；迭代 47 加 1 條（換班時選接手同事），迭代 48 沒有增減
+- 目前 262 條，逐條對齊後端啟動時印出的清單（數 `Mapped {` 的行數）；迭代 53.1 加 2 條（數值範圍的讀與改）、迭代 53 加 1 條（院方已有結束體重時的「還在透析」）、迭代 52 加 2 條（伺服器憑證、外殼安裝檔核對值）、迭代 49 加 1 條（撤下衛教）、迭代 51 加 4 條（帳號清單、停用、恢復、重設密碼）；迭代 47 加 1 條（換班時選接手同事），迭代 48 沒有增減
 - 每一列寫方法與路徑、需要的權限、說明；拿掉的端點加刪除線並註明哪個迭代拿掉
 - 新迭代加了端點就補列；數字一改，本頁說明、主手冊檔頭與 §09 第一段三處一起改
 - 怎麼帶憑證與 `h1`、`h2` 兩項仍在主手冊 §09
 
 ---
 
-> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 53](iteration-53.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-53-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 260 條；1213 迭代 53 加 1 條（`POST /treatment-sessions/:id/discharge-hold/overrule`），用全新的資料庫在行程內起一次後端重數（`Mapped {` 260 行），與上一次的 259 加 1 一致，迭代 50 之後沒有拿掉的端點；1205 迭代 52 加 2 條（`GET /ops/transport-security`、`GET /devices/shell-package`），照原始碼的路由裝飾器整份重數 259，迭代 50 沒有增減；1205 迭代 49 加 1 條（`POST /education/contents/:id/withdraw`）、迭代 51 加 4 條（`GET /nurses/accounts`、`POST /nurses/:id/suspend`、`/reactivate`、`/reset-password`），照原始碼的路由裝飾器整份重數：迭代 47、48 commit 之後是 252、迭代 49、51 改完是 257，差的就是這五條，沒有拿掉的端點；1205 迭代 47 加 1 條（`GET /shifts/colleagues`），迭代 48 沒有增減，照原始碼的路由裝飾器整份重數：`@Get／@Post／@Patch／@Put／@Delete／@Sse` 在迭代 46 收尾的版本是 251、在迭代 47、48 都 commit 之後是 252，差的就是這一條，沒有拿掉的端點；1205 迭代 46 加 1 條（`GET /carousel/items/history`），用全新的資料庫起一次後端重數（`Mapped {` 251 行），與上一次的 250 加 1 一致，沒有拿掉的端點；1204 迭代 45 加 1 條（`GET /sop/queries/:id`），照原始碼的路由裝飾器重數：`@Get／@Post／@Patch／@Put／@Delete` 從 247 變 248，加 2 支 `@Sse` 共 250，與上一次的 249 加 1 一致，沒有拿掉的端點；1204 迭代 44 加 1 條（`/devices/:id/rotate-key`），用全新的資料庫起一次後端重數（`Mapped {` 249 行），與表一致，迭代 37～43 沒有動到路由；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
+> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 53](iteration-53.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-53-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 262 條；1213 迭代 53.1 加 2 條（`GET`、`PUT /clinical-value-ranges`），照後端啟動清單重數 262；1213 迭代 53 加 1 條（`POST /treatment-sessions/:id/discharge-hold/overrule`），用全新的資料庫在行程內起一次後端重數（`Mapped {` 260 行），與上一次的 259 加 1 一致，迭代 50 之後沒有拿掉的端點；1205 迭代 52 加 2 條（`GET /ops/transport-security`、`GET /devices/shell-package`），照原始碼的路由裝飾器整份重數 259，迭代 50 沒有增減；1205 迭代 49 加 1 條（`POST /education/contents/:id/withdraw`）、迭代 51 加 4 條（`GET /nurses/accounts`、`POST /nurses/:id/suspend`、`/reactivate`、`/reset-password`），照原始碼的路由裝飾器整份重數：迭代 47、48 commit 之後是 252、迭代 49、51 改完是 257，差的就是這五條，沒有拿掉的端點；1205 迭代 47 加 1 條（`GET /shifts/colleagues`），迭代 48 沒有增減，照原始碼的路由裝飾器整份重數：`@Get／@Post／@Patch／@Put／@Delete／@Sse` 在迭代 46 收尾的版本是 251、在迭代 47、48 都 commit 之後是 252，差的就是這一條，沒有拿掉的端點；1205 迭代 46 加 1 條（`GET /carousel/items/history`），用全新的資料庫起一次後端重數（`Mapped {` 251 行），與上一次的 250 加 1 一致，沒有拿掉的端點；1204 迭代 45 加 1 條（`GET /sop/queries/:id`），照原始碼的路由裝飾器重數：`@Get／@Post／@Patch／@Put／@Delete` 從 247 變 248，加 2 支 `@Sse` 共 250，與上一次的 249 加 1 一致，沒有拿掉的端點；1204 迭代 44 加 1 條（`/devices/:id/rotate-key`），用全新的資料庫起一次後端重數（`Mapped {` 249 行），與表一致，迭代 37～43 沒有動到路由；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
 
 | 方法／路徑 | 需要的權限 | 說明 |
 |---|---|---|
 | `POST /api/auth/register` | 公開 | 護理師註冊申請 |
-| `POST /api/auth/login` | 公開 | 登入，回傳 JWT |
+| `POST /api/auth/login` | 公開 | 登入，回傳 JWT。1213 迭代 53.1 起主管重設的臨時密碼超過 7 天，帳密對了也回 401 `TEMPORARY_PASSWORD_EXPIRED`（不算連錯）；已用臨時密碼登入的那一段過期後，每個請求回同一個 401 |
 | `POST /api/auth/logout` | 登入態 | 撤銷本次權杖 |
 | `POST /api/auth/change-password` | 登入態 | 撤銷該帳號所有權杖 |
 | `GET /api/auth/me` | 登入態 | 取得自己的檔案與權限清單 |
@@ -33,7 +33,7 @@
 | `GET /api/nurses/accounts` | nurse:account-manage | （迭代 51）帳號清單，給停用、恢復、重設密碼用；護理長與護理站管理者有這個權限 |
 | `POST /api/nurses/:id/suspend` | nurse:account-manage | （迭代 51）停用（理由選填）：那個帳號所有登入立刻失效、之後登入被擋；不能對自己、系統帳號、最高權限（除非自己也是）與權限比自己大的帳號 |
 | `POST /api/nurses/:id/reactivate` | nurse:account-manage | （迭代 51）恢復停用的帳號，原密碼照用 |
-| `POST /api/nurses/:id/reset-password` | nurse:account-manage | （迭代 51）重設密碼：回臨時密碼一次、所有登入失效，本人登入後只能先改密碼 |
+| `POST /api/nurses/:id/reset-password` | nurse:account-manage | （迭代 51）重設密碼：回臨時密碼一次、所有登入失效，本人登入後只能先改密碼。1213 迭代 53.1 起臨時密碼 7 天內有效，帳號清單帶 `temporaryPasswordExpiresAt` |
 | `GET /api/patients` | 登入態 | 病人清單 |
 | `POST /api/patients` | patient:manage | 建立病人 |
 | `GET /api/devices` | 登入態 | 平板清單（指派時需要） |
@@ -127,6 +127,8 @@
 | `GET /api/help-resolution-options/all` | operational-setting:manage | （迭代 5）設定畫面用：含已停用者 |
 | `PUT /api/help-resolution-options` | operational-setting:manage | （迭代 5）新增或停用一個選項（代號限大寫英數與底線）。迭代 47 起修改時沒帶小字就沿用原本的，明確送 null 才清 |
 | `GET /api/operational-settings` | 登入態 | （迭代 5）營運參數現值（再發判定期間、勞動條件上下限、輪播門檻等） |
+| `GET /api/clinical-value-ranges` | 登入態 | （迭代 53.1，清冊 Q-43 第 4 題）院方數值的可能範圍（四個值）與人工輸入的允許範圍（十個值）：目前範圍、預設、改過沒有、最後變更的人與時間；所有護理端帳號都讀得到（人工輸入的錯誤訊息照新範圍寫） |
+| `PUT /api/clinical-value-ranges` | operational-setting:manage | （迭代 53.1）改一種數值的一組範圍：本文 `{ code, kind, min, max, reason }`，上下限是十進位字串、小數位數照數值定義、下限要小於上限、不能負數；理由 2～500 字；`min`、`max` 都給 null＝回到預設（刪掉那一列）。稽核 `CLINICAL_VALUE_RANGE_UPDATED` 寫前後範圍與理由；改完後端判斷與驗證馬上照新的 |
 | `PUT /api/operational-settings/:key` | operational-setting:manage | （迭代 5）調整某一項營運參數（**理由必填**）。迭代 47 起與相關參數互相矛盾（例如連點成畫標準版起晚於止）回 400 並寫出兩個值；不存在的鍵（含 `constructor` 這類名稱）回 404 |
 | `GET /api/operational-text-settings` | operational-setting:manage | （迭代 36）文字的營運參數（目前只有意見表單網址）：現值、依據、最後變更 |
 | `PUT /api/operational-text-settings/:key` | operational-setting:manage | （迭代 36）改意見表單網址（**理由必填**）；空白＝入口不出現；只收 `https://`、500 字以內、沒有空白與帳密；記稽核（新舊值） |
@@ -215,16 +217,16 @@
 | `GET /api/performance/brief?from=&to=` | performance:l1-read（L1） | （迭代 19）簡報模式：對照基準的、其他數字、未達成事項 |
 | `GET /api/performance/workload?from=&to=` | performance:l2-read（L2） | （迭代 19）各班工作量：依透析班別，沒有任何一位護理師 |
 | `POST /api/performance/snapshots` | system:configure | （迭代 19）手動補記每日指標快照（平常排程每小時看一次） |
-| `GET /api/rewards` | reward:self | （迭代 19）計分規則（含已停用）、計分期間、兩個績效開關的狀態。**迭代 26.3 起整組 `/rewards` 跟著「獎勵制度」開關**（關著時 404）；回應改帶開關開啟的那一天、建不建得出計分期與原因，每一期多事件數與未指名的比例 |
+| `GET /api/rewards` | reward:self | （迭代 19）計分規則（含已停用）、計分期間、兩個績效開關的狀態。**迭代 26.3 起整組 `/rewards` 跟著「獎勵制度」開關**（關著時 404）；回應改帶開關開啟的那一天、建不建得出計分期與原因，每一期多事件數與未指名的比例。1213 迭代 53.1 起已結算、有存件數的期間帶 `countsFrozen: true` |
 | `POST /api/rewards/rules` | reward:manage | （迭代 19）建立計分規則（草稿）；以舊版為底時沿用代號、版本加一 |
 | `POST /api/rewards/rules/:id/publish` | reward:manage | （迭代 19）公告草稿（要理由）；同代號原本公告中的那一版停用；已公告的回 409 |
 | `POST /api/rewards/rules/:id/retire` | reward:manage | （迭代 19）停用（要理由） |
-| `POST /api/rewards/periods` | reward:manage | （迭代 19）開始觀察期或計分期；與進行中的期間重疊回 409。迭代 26.3 起起日早於「獎勵制度」開啟的那一天回 400；計分期要至少結算過一個觀察期、至少一條已公告的規則（否則 409） |
+| `POST /api/rewards/periods` | reward:manage | （迭代 19）開始觀察期或計分期；與進行中的期間重疊回 409。迭代 26.3 起起日早於「獎勵制度」開啟的那一天回 400；計分期要至少結算過一個觀察期、至少一條已公告的規則（否則 409）。1213 迭代 53.1 起觀察期與已結算、已計分的期間重疊照舊放行，回應帶 `overlapsScoredPeriods`；之後建立的期間扣掉「獎勵制度」關著的時段（`exclude_paused_spans`） |
 | `POST /api/rewards/periods/:id/close` | reward:manage | （迭代 19）結算；過了訖日才能結算。迭代 26.3 起計分期一律寫計分，只計有帳號的人（名冊身分照記、不計分），事件讀處理者指名 |
-| `GET /api/rewards/me?periodId=` | reward:self（L3 限本人） | （迭代 19）自己的計分、每一筆原始事件（不含病人）、更正申請；每次查看寫稽核 |
+| `GET /api/rewards/me?periodId=` | reward:self（L3 限本人） | （迭代 19）自己的計分、每一筆原始事件（不含病人）、更正申請；每次查看寫稽核。1213 迭代 53.1 起帶 `pausedSpans`、`pausedNote`（獎勵制度關閉、不計分的那幾天） |
 | `POST /api/rewards/disputes` | reward:self | （迭代 19）更正申請：這一筆不該算（只能指自己的事件）、少算了一筆。迭代 26.3 起「少算了一筆」可帶一筆沒有指名的事件（認領）；指到有指名的回 400 |
 | `GET /api/rewards/disputes` | reward:manage | （迭代 19）全部更正申請 |
-| `POST /api/rewards/disputes/:id/decide` | reward:manage | （迭代 19）接受或不接受；不能處理自己的；已結算的計分期替那位護理師重算 |
+| `POST /api/rewards/disputes/:id/decide` | reward:manage | （迭代 19）接受或不接受；不能處理自己的；已結算的計分期替那位護理師重算。1213 迭代 53.1 起已結算的期間（觀察期也是）接受時，同一個交易一起重算存下的件數與沒有指名的件數 |
 | `GET /api/rewards/individual?periodId=&purpose=&purposeNote=` | performance:l3-read（L3） | （迭代 19）個人層級計分；個人層級總開關關著 403 並寫稽核，沒宣告用途 400；沒有總分與排名 |
 | `GET /api/staffing/skills` | shift:manage | （迭代 19）每位可排班護理師的技能標記；跟著「班表」的版位 |
 | `PUT /api/staffing/skills/:nurseId` | shift:manage | （迭代 19）整組換掉一位護理師的技能標記 |
