@@ -9,14 +9,14 @@
 ## 摘要
 
 - 主手冊 §09 路由表的永久收入（1015 起），往後只在本頁維護
-- 目前 259 條，逐條對齊後端啟動時印出的清單（數 `Mapped {` 的行數）；迭代 52 加 2 條（伺服器憑證、外殼安裝檔核對值）、迭代 49 加 1 條（撤下衛教）、迭代 51 加 4 條（帳號清單、停用、恢復、重設密碼）；迭代 47 加 1 條（換班時選接手同事），迭代 48 沒有增減
+- 目前 260 條，逐條對齊後端啟動時印出的清單（數 `Mapped {` 的行數）；迭代 53 加 1 條（院方已有結束體重時的「還在透析」）、迭代 52 加 2 條（伺服器憑證、外殼安裝檔核對值）、迭代 49 加 1 條（撤下衛教）、迭代 51 加 4 條（帳號清單、停用、恢復、重設密碼）；迭代 47 加 1 條（換班時選接手同事），迭代 48 沒有增減
 - 每一列寫方法與路徑、需要的權限、說明；拿掉的端點加刪除線並註明哪個迭代拿掉
 - 新迭代加了端點就補列；數字一改，本頁說明、主手冊檔頭與 §09 第一段三處一起改
 - 怎麼帶憑證與 `h1`、`h2` 兩項仍在主手冊 §09
 
 ---
 
-> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 52](iteration-52.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-52-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 259 條；1205 迭代 52 加 2 條（`GET /ops/transport-security`、`GET /devices/shell-package`），照原始碼的路由裝飾器整份重數 259，迭代 50 沒有增減；1205 迭代 49 加 1 條（`POST /education/contents/:id/withdraw`）、迭代 51 加 4 條（`GET /nurses/accounts`、`POST /nurses/:id/suspend`、`/reactivate`、`/reset-password`），照原始碼的路由裝飾器整份重數：迭代 47、48 commit 之後是 252、迭代 49、51 改完是 257，差的就是這五條，沒有拿掉的端點；1205 迭代 47 加 1 條（`GET /shifts/colleagues`），迭代 48 沒有增減，照原始碼的路由裝飾器整份重數：`@Get／@Post／@Patch／@Put／@Delete／@Sse` 在迭代 46 收尾的版本是 251、在迭代 47、48 都 commit 之後是 252，差的就是這一條，沒有拿掉的端點；1205 迭代 46 加 1 條（`GET /carousel/items/history`），用全新的資料庫起一次後端重數（`Mapped {` 251 行），與上一次的 250 加 1 一致，沒有拿掉的端點；1204 迭代 45 加 1 條（`GET /sop/queries/:id`），照原始碼的路由裝飾器重數：`@Get／@Post／@Patch／@Put／@Delete` 從 247 變 248，加 2 支 `@Sse` 共 250，與上一次的 249 加 1 一致，沒有拿掉的端點；1204 迭代 44 加 1 條（`/devices/:id/rotate-key`），用全新的資料庫起一次後端重數（`Mapped {` 249 行），與表一致，迭代 37～43 沒有動到路由；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
+> 表中各迭代的操作步驟分別在[迭代 3](iteration-3.md)～[迭代 53](iteration-53.md) 各分冊（索引見[主手冊 §13](manual-test-guide.md#13--迭代-3-53-分冊)）。本表逐條對齊後端啟動時印出的路由清單（目前 260 條；1213 迭代 53 加 1 條（`POST /treatment-sessions/:id/discharge-hold/overrule`），用全新的資料庫在行程內起一次後端重數（`Mapped {` 260 行），與上一次的 259 加 1 一致，迭代 50 之後沒有拿掉的端點；1205 迭代 52 加 2 條（`GET /ops/transport-security`、`GET /devices/shell-package`），照原始碼的路由裝飾器整份重數 259，迭代 50 沒有增減；1205 迭代 49 加 1 條（`POST /education/contents/:id/withdraw`）、迭代 51 加 4 條（`GET /nurses/accounts`、`POST /nurses/:id/suspend`、`/reactivate`、`/reset-password`），照原始碼的路由裝飾器整份重數：迭代 47、48 commit 之後是 252、迭代 49、51 改完是 257，差的就是這五條，沒有拿掉的端點；1205 迭代 47 加 1 條（`GET /shifts/colleagues`），迭代 48 沒有增減，照原始碼的路由裝飾器整份重數：`@Get／@Post／@Patch／@Put／@Delete／@Sse` 在迭代 46 收尾的版本是 251、在迭代 47、48 都 commit 之後是 252，差的就是這一條，沒有拿掉的端點；1205 迭代 46 加 1 條（`GET /carousel/items/history`），用全新的資料庫起一次後端重數（`Mapped {` 251 行），與上一次的 250 加 1 一致，沒有拿掉的端點；1204 迭代 45 加 1 條（`GET /sop/queries/:id`），照原始碼的路由裝飾器重數：`@Get／@Post／@Patch／@Put／@Delete` 從 247 變 248，加 2 支 `@Sse` 共 250，與上一次的 249 加 1 一致，沒有拿掉的端點；1204 迭代 44 加 1 條（`/devices/:id/rotate-key`），用全新的資料庫起一次後端重數（`Mapped {` 249 行），與表一致，迭代 37～43 沒有動到路由；1125 迭代 36 加 3 條（`/operational-text-settings` 兩支、`/nurse-feedback-link`），用開發機的資料庫起一次後端重數（`Mapped {` 248 行），與表一致；1125 迭代 35 加 9 條（`/device/help-requests/:id/bedside` 四支、`/help-requests/:id/bedside-transcript`、`/bedside-suggestions/:id/added`、`/staff-speech-consents` 三支），用全新的資料庫起一次後端重數（`Mapped {` 245 行），與表一致；1124 迭代 34 加 6 條（`/device/help-requests/:id/voice` 三支、`/speech-consents` 三支），照 `demo:patient` 後端啟動時印出的清單重數（`Mapped {` 236 行），與表一致；1124 迭代 33 加 2 條（`PATCH /device/help-requests/:id`、`POST /device/help-requests/dismissed`），照原始碼的路由裝飾器整份重數 230（同一個數法在迭代 33 之前是 228，與上一次的清單一致），同日迭代 32.2、32.3 沒有動到路由；1111 迭代 32 加 2 條（`/hospital-sync/lab-runs`、`/hospital-sync/lab-run`），同日迭代 32.1 沒有動到路由；1028 迭代 31 加 2 條（`/rules/norm-profile/:patientId`），照清單重數過（`Mapped {` 226 行），與表一致；1028 迭代 30 沒有動到路由；1027 迭代 29 加 2 條（`/device/games/connect-dots`），照清單重數過（`Mapped {` 224 行），與表一致；1027 迭代 28 加 1 條（`/ops/exports`），照清單重數過（`Mapped {` 222 行），與表一致；1018 迭代 27 沒有動到後端的路由，沒有增減；1018 迭代 26.3 加 6 條（`/handlers`）、26.2 加 1 條（可列印版），照清單重數過（`Mapped {` 221 行），與表一致；1018 迭代 25 加 4 條、照清單重數過（`Mapped {` 214 行），與表一致；1018 迭代 24.4 加 1 條、照清單重數過（`Mapped {` 210 行），與表一致；1011 迭代 23 加 6 條、照清單重數過（`Mapped {` 209 行），與表一致；1011 迭代 22 加 6 條、照清單重數過（`Mapped {` 203 行），與表一致；1010 迭代 21 加 8 條、照清單重數過（`Mapped {` 197 行），與表一致；迭代 20 加 8 條；迭代 19 加 23 條；迭代 18.1 加一條、迭代 18 加九條、迭代 17.8 加兩條；**1010 迭代 18.1 收尾時照清單重數一次**：之前寫的 146 條少算了 11 條，表裡也漏列迭代 15 的「確認下機」，已補上；1005 補齊迭代 10～17 新增的 22 條，1006 迭代 17.1 拿掉一條）；日後新增端點時，以那份清單為準回頭補這張表。
 
 | 方法／路徑 | 需要的權限 | 說明 |
 |---|---|---|
@@ -49,14 +49,14 @@
 | `POST /api/treatment-sessions/:id/cancel` | schedule:manage | **取消排班（UI 未提供）** |
 | `GET /api/bindings` | 登入態 | 近期綁定紀錄 |
 | `POST /api/bindings` | binding:manage | 指派平板 |
-| `POST /api/bindings/:id/release` | binding:manage | 解除（reason: MANUAL_RELEASE ／ NORMAL_DISCHARGE） |
+| `POST /api/bindings/:id/release` | binding:manage | 解除（reason: MANUAL_RELEASE ／ NORMAL_DISCHARGE）。1213 迭代 53 起這次綁定還沒人接手的求助不取消（記 `bindingReleasedAt`、留在清單上標「平板已收回」），已接手的照舊取消；院方已有結束體重待確認時，這一支就是「確認下機」、會清掉待確認 |
 | `GET /api/device/session` | 裝置金鑰 | 平板輪詢綁定狀態 |
 | `GET /api/device/session/context` | 裝置＋Token | 取得本次綁定病人資料 |
 | `POST /api/device/session/cleared` | 裝置金鑰 | 回報本地資料已清除 |
 | `POST /api/device/symptom-reports` | 裝置＋Token | 送出症狀問卷 |
 | `GET /api/device/symptom-reports/mine` | 裝置＋Token | 本次綁定已送出的回報 |
-| `POST /api/device/help-requests` | 裝置＋Token | 送出求助。迭代 45 起同一次綁定、還沒人接手、類別與急迫度相同、沒帶說明或說明相同的，併進原本那一則（回 `duplicate`、`merged` 都是 true，護理端再響一次） |
-| `GET /api/device/help-requests/mine` | 裝置＋Token | 本次綁定的求助狀態 |
+| `POST /api/device/help-requests` | 裝置＋Token | 送出求助。迭代 45 起同一次綁定、還沒人接手、類別與急迫度相同、沒帶說明或說明相同的，併進原本那一則（回 `duplicate`、`merged` 都是 true，護理端再響一次）。1213 迭代 53 起同類別還沒人接手的一律併：急迫度較高就往上調（只升不降，回 `severityRaised`）、附註不同接在後面，接起來超過 300 字另建；回應帶 `nurseOnline`（目前有沒有護理端開著） |
+| `GET /api/device/help-requests/mine` | 裝置＋Token | 本次綁定的求助狀態。1213 迭代 53 起每一則帶 `nurseOnline` |
 | `PATCH /api/device/help-requests/:id` | 裝置＋Token | 迭代 33：送出之後改同一則（類別、急迫度、說明）；只改這次綁定、還沒結案的 |
 | `POST /api/device/help-requests/dismissed` | 裝置＋Token | 迭代 33：倒數期間按回首頁（開了又關），只記一筆稽核、回 204 |
 | `POST /api/device/help-requests/:id/voice` | 裝置＋Token | 迭代 34：按下「按住說話」（`clientId` 重送不重複）；擋開關、倒數、錄音同意、「其他」、這次綁定沒結案的、三次用完 |
@@ -178,9 +178,10 @@
 | `GET /api/devices/shell-package` | device:manage | （迭代 52）外殼安裝檔的核對值：後端讀病人端下載頁旁的 `shell.json`，三個 SHA-256 要是 64 碼十六進位，不對整份不收；護理端「新增裝置」顯示，佈建平板時以這裡為準 |
 | `POST /api/devices/:id/rotate-key` | device:manage | （迭代 44）重發平板金鑰：新金鑰只回一次、舊金鑰立即失效、寫稽核（`DEVICE_KEY_ROTATED`）；綁著病人時綁定保留、那次綁定的 Session Token 一起作廢，平板重新掃佈建 QR code 後恢復；報廢的回 400 |
 | `PUT /api/carousel/items/:id/targets` | carousel-content:manage | （迭代 14）指定在哪幾床播 |
-| `POST /api/help-requests/:id/outcome` | help-request:handle | （迭代 14）結案後補改處理結果。1018 迭代 25.3 起還沒簽核、沒改套範本的求助處置草稿跟著重組 |
+| `POST /api/help-requests/:id/outcome` | help-request:handle | （迭代 14）結案後補改處理結果。1018 迭代 25.3 起還沒簽核、沒改套範本的求助處置草稿跟著重組。1213 迭代 53 起改成需要草稿的結果時沒有草稿就補建、作廢過的恢復；改成「病人自行取消」時護理師沒動過的草稿作廢（內容不刪） |
 | `POST /api/treatment-sessions/:id/reopen` | schedule:manage | （迭代 14.2）重新開啟今天已下機或取消的排班，沿用同一筆 |
 | `POST /api/treatment-sessions/:id/complete` | binding:manage | （迭代 15）確認下機：沒有綁定平板的療程（待確認下機）；簡易版與專業版共用。1010 才補進這張表 |
+| `POST /api/treatment-sessions/:id/discharge-hold/overrule` | binding:manage | （迭代 53，稽核 HOSP-07）院方已有結束體重、平板先不解除（待確認下機）時按「還在透析」：本文 `{ weightPostX10 }` 帶畫面上看到的那個值，記成被否決的值、清掉待確認，之後院方給同一個值不再觸發；值已換或已處理回 409；稽核 `HOSPITAL_DISCHARGE_OVERRULED`。「確認下機」走原本的解除綁定。簡易版與專業版排班主控台共用 |
 | `GET /api/hospital-sync/status` | patient:monitor | （迭代 15）院方資料最後一次更新、是否超過提示時間。迭代 49 起快取到下一輪結束或 10 秒；迭代 51 起總覽螢幕顯示用帳號也讀得到 |
 | `GET /api/hospital-sync/runs` | operational-setting:manage | （迭代 15）最近幾次抓取的結果（不含回應內容） |
 | `POST /api/hospital-sync/run` | ~~operational-setting:manage~~ patient:monitor | （迭代 15）手動再抓一次。**迭代 17.2 起一般護理師也能按**：簡易版病人框的重新整理就是這一支。迭代 32 起讀檔模式下就是馬上重讀一次檔 |
