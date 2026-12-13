@@ -16604,7 +16604,7 @@
 <li>起因：醫師 1213 表示現在這台原是他個人使用的主機、不夠乾淨，希望本系統改部署到另一台 Linux 主機；新主機是現場三台中間那台，學長跑院方資料抓取（IDH、Hb、藥品）的那台（1213 使用者確認）</li>
 <li><strong>1213 使用者定四件</strong>：下一個 tag 直接部署到新主機，現在這台不換版、停在 <code>v0.5.0</code> 當退路；資料不搬，新主機從零部署（DEP-48）；院內主機現階段不裝 Claude Code（DEP-04）；抓取腳本 <code>hd-hospital-fetch</code> 跟著搬到新主機，仍由開發端負責</li>
 <li>新主機的規格、作業系統、Docker 版本、帳號權限與網路都還沒看過，第六次進院只蒐集、不部署；2.1 的新主機事實與第 11 章對新主機的判定，蒐集回來再填</li>
-<li>規則分兩組：Windows 主機特有的（DEP-21 舊表、DEP-23 的理由）<strong>適用到舊主機撤除</strong>；Linux 主機特有的（DEP-21 新表、DEP-37 第 6 項、DEP-38 的暫行做法）從新主機部署起適用。照 Linux 的行為推出來、還沒在開發機實測的標「待驗」，驗過才寫進部署手冊</li>
+<li>規則分兩組：Windows 主機特有的（DEP-21 舊表、DEP-23 的理由）<strong>適用到舊主機撤除</strong>；Linux 主機特有的（DEP-21 新表、DEP-37 第 6 項、DEP-38 的暫行做法）從新主機部署起適用。照 Linux 的行為推出來、還沒在開發機實測的標「待驗」，驗過才寫進部署手冊；<strong>1214 迭代 54A 在開發機的 Linux 環境驗過 DEP-37 第 6 項與 DEP-38 的暫行做法，「待驗」拿掉</strong>，部署手冊的 Linux 版另寫</li>
 <li>規劃、六個閘門、切換與退回的順序見《<a href="../../notes/linux-host-migration/">改部署到 Linux 主機：遷移規劃</a>》；本文件只收規則</li>
 </ul>
 <p><strong>DEP 條款異動</strong>：DEP-04、DEP-21、DEP-22、DEP-23、DEP-35、DEP-37、DEP-38、DEP-43 補 1213 段落；新增 DEP-48；第 1、2、11、12 章補新主機。</p>
@@ -16744,7 +16744,7 @@
 </tr>
 <tr>
 <td>3</td>
-<td><strong>只繫結掛載兩個主機目錄：備份輸出目錄與設定目錄</strong>，兩者都在本系統自己的路徑底下。<strong>1111 迭代 32 加一個例外</strong>：院方資料資料夾（透析清單資料夾、檢驗資料資料夾），<strong>唯讀</strong>掛載、不在本系統路徑底下、沒填就不掛（<code>docker-compose.dialysis-files.yml</code>、<code>docker-compose.lab-files.yml</code>，由設定目錄 <code>.env</code> 的 <code>COMPOSE_FILE</code> 帶進來）。<strong>1213（新主機）</strong>：<code>COMPOSE_FILE</code> 在 Linux 以冒號分隔（舊主機是分號）；院方資料夾不存在時 Docker Engine 不會代建、<code>api</code> 起不來，所以先讓抓取腳本跑過一輪、資料夾出現了再啟用讀檔（待驗）</td>
+<td><strong>只繫結掛載兩個主機目錄：備份輸出目錄與設定目錄</strong>，兩者都在本系統自己的路徑底下。<strong>1111 迭代 32 加一個例外</strong>：院方資料資料夾（透析清單資料夾、檢驗資料資料夾），<strong>唯讀</strong>掛載、不在本系統路徑底下、沒填就不掛（<code>docker-compose.dialysis-files.yml</code>、<code>docker-compose.lab-files.yml</code>，由設定目錄 <code>.env</code> 的 <code>COMPOSE_FILE</code> 帶進來）。<strong>1213（新主機）</strong>：<code>COMPOSE_FILE</code> 在 Linux 以冒號分隔（舊主機是分號）；院方資料夾不存在時 Docker Engine 不會代建、<code>api</code> 起不來，所以先讓抓取腳本跑過一輪、資料夾出現了再啟用讀檔（1214 迭代 54A 在開發機的 Linux 環境驗過：分號被當成一個檔名、資料夾不存在時 <code>api</code> 起不來；兩個讀檔附加檔另加附加群組 <code>HD_HOSPITAL_FILES_GID</code>，見第 6 項）</td>
 <td>0922 的 <code>-v /c:/app</code> 把整顆 C 槽掛進容器——容器裡任何一個程式都讀寫得到主機上別的專案與系統檔案（部署手冊第一次進院紀錄 F-02）</td>
 </tr>
 <tr>
@@ -16759,8 +16759,8 @@
 </tr>
 <tr>
 <td>6</td>
-<td><strong>（1213 新增，新主機適用，待驗）主機目錄的擁有者對得上容器裡的執行身分，又不讓主機上同編號的人讀到。</strong> 容器以編號 1000 寫備份與匯出、讀院方資料夾，AI 與語音閘道以 10001 讀設定。本系統根目錄（建議 <code>/srv/hd-tablet-care</code>，<code>LQ-04</code>）擁有者是部署帳號、權限 750；底下的 <code>backups</code>、<code>export</code> 擁有者設 1000、權限 700。建目錄那一次要 <code>sudo</code> 或由主機管理者代做。<strong>本系統目錄不放家目錄的桌面、文件、下載底下</strong>（資料取出的位置檢查會擋）</td>
-<td>擁有者不對，備份寫不進去、設定讀不到；1000 在多數發行版是第一個建立的一般帳號，照字面把 <code>backups</code> 給 1000 又不鎖上層，那個人就讀得到整個資料庫的備份（<code>LH-04</code>）</td>
+<td><strong>（1213 新增，新主機適用；1214 開發機驗過）主機目錄的擁有者對得上容器裡的執行身分，又不讓主機上同編號的人讀到。</strong> 容器以編號 1000 寫備份與匯出、讀院方資料夾，AI 與語音閘道以 10001 讀設定。本系統根目錄（建議 <code>/srv/hd-tablet-care</code>，<code>LQ-04</code>）擁有者是部署帳號、權限 750；底下的 <code>backups</code>、<code>export</code> 擁有者設 1000、權限 700。建目錄那一次要 <code>sudo</code> 或由主機管理者代做。<strong>本系統目錄不放家目錄的桌面、文件、下載底下</strong>（資料取出的位置檢查會擋）。<strong>院方資料夾（1214 迭代 54 定）</strong>：抓取腳本以部署帳號寫、權限 640，<code>.env</code> 填 <code>HD_HOSPITAL_FILES_GID</code>（部署帳號的群組編號），<code>api</code> 多一個附加群組唯讀讀它；部署帳號本身是 1000 時留空。不用存取控制清單給 1000</td>
+<td>擁有者不對，備份寫不進去、設定讀不到；1000 在多數發行版是第一個建立的一般帳號，照字面把 <code>backups</code> 給 1000 又不鎖上層，那個人就讀得到整個資料庫的備份（<code>LH-04</code>）。1214 在開發機的 Linux 環境實測：照這樣設備份寫得進去、編號 1000 讀不到，上層放寬成 755 就讀得到；部署帳號也讀不到 <code>backups</code>。存取控制清單一樣讓容器讀得到，但上層被放寬時那個人也讀得到，附加群組不會（迭代 54 A9）</td>
 </tr>
 </tbody>
 </table>
@@ -16788,7 +16788,7 @@
 </tbody>
 </table>
 <p><strong>這個前提要寫進交接文件</strong>：日後院方若改變帳號政策（例如開始有外包人員能登入），這張表要重新評估。本系統自己的護理端帳號、權限矩陣與稽核軌跡（SRS 第 4 章）不受這一條影響，照舊。</p>
-<p><strong>1213：新主機要重新評估這一條。</strong> 上表的前提是院方對舊主機的帳號政策；新主機是學長在用的另一台，能登入的有誰、誰在 <code>docker</code> 與 <code>sudo</code> 群組都待蒐集（<code>LH-02</code>、<code>LH-04</code>）。在 Linux 上 <code>docker</code> 群組的成員等於管理員，起一個容器就讀得到任何資料卷。評估完之前，新主機先照下面做（暫行，待驗）：</p>
+<p><strong>1213：新主機要重新評估這一條。</strong> 上表的前提是院方對舊主機的帳號政策；新主機是學長在用的另一台，能登入的有誰、誰在 <code>docker</code> 與 <code>sudo</code> 群組都待蒐集（<code>LH-02</code>、<code>LH-04</code>）。在 Linux 上 <code>docker</code> 群組的成員等於管理員，起一個容器就讀得到任何資料卷。評估完之前，新主機先照下面做（暫行；1214 在開發機的 Linux 環境驗過，迭代 54 A9）：</p>
 <table>
 <thead>
 <tr>
@@ -16799,7 +16799,7 @@
 <tbody>
 <tr>
 <td>部署用的帳號</td>
-<td>建議另開專用帳號，能下 <code>docker</code> 指令、建目錄那天能用一次 <code>sudo</code>，不混進任何人的個人帳號（<code>LQ-02</code> 待學長答）；抓取腳本也以這個帳號跑，不用 root</td>
+<td>建議另開專用帳號，能下 <code>docker</code> 指令、建目錄那天能用一次 <code>sudo</code>，不混進任何人的個人帳號（<code>LQ-02</code> 待學長答）；抓取腳本也以這個帳號跑，不用 root（<code>install-systemd.sh</code> 拒絕 root）</td>
 </tr>
 <tr>
 <td><code>.env</code></td>
@@ -16807,7 +16807,7 @@
 </tr>
 <tr>
 <td>備份與匯出目錄</td>
-<td>照 DEP-37 第 6 項；金鑰備份 <code>keys/</code> 由 root 寫、權限 600，送往另一台機器的人要有 root</td>
+<td>照 DEP-37 第 6 項；金鑰備份 <code>keys/</code> 由 root 寫、權限 600。<strong>部署帳號也讀不到 <code>backups</code></strong>（擁有者 1000、權限 700，1214 實測），把備份送往另一台機器（DEP-06）的人要有 root 或 <code>sudo</code></td>
 </tr>
 <tr>
 <td><code>docker</code> 群組</td>
@@ -17539,7 +17539,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>1213（新主機）</strong>：要部署到新主機的那一個 tag，這一輪改在開發機的 <strong>Linux＋Docker Engine</strong> 環境從零走一次（不是 Docker Desktop），盡量用新主機的發行版與 Docker 版本，連同 DEP-37 第 6 項與 DEP-21 新表的待驗項一起驗，通過才打 tag。之後每個 tag 是不是都改在 Linux 環境做，待新主機狀態回來一併定。</p>
+<p><strong>1213（新主機）</strong>：要部署到新主機的那一個 tag，這一輪改在開發機的 <strong>Linux＋Docker Engine</strong> 環境從零走一次（不是 Docker Desktop），盡量用新主機的發行版與 Docker 版本，連同 DEP-37 第 6 項與 DEP-21 新表一起驗，通過才打 tag（1214 迭代 54A 已在開發機 WSL2 的 Ubuntu 26.04＋Docker Engine 29.1.3 先驗過 DEP-37 第 6 項、<code>COMPOSE_FILE</code> 與抓取腳本的 systemd timer；從零整套演練是 54B 的 B6，等新主機的發行版與 Docker 版本）。之後每個 tag 是不是都改在 Linux 環境做，待新主機狀態回來一併定。</p>
 <p><strong>這一輪取代 v2.0 的「乾淨 Windows 機器」</strong>：v2.0 要乾淨機器，是因為安裝包要證明它不依賴開發機上的東西；容器本身就是那個乾淨環境，要證明的變成「院內那一套指令真的走得完」。</p>
 <hr />
 <h2 id="10-第一次部署的範圍">10. 第一次部署的範圍<a class="headerlink" href="#10-第一次部署的範圍" title="Permanent link">&para;</a></h2>
@@ -17811,7 +17811,7 @@
 </tr>
 <tr>
 <td>Q-44</td>
-<td>正式環境改部署到 Linux 主機（1213 新增）。<strong>1213 使用者定的四件已寫進本文件</strong>（0.1.3、DEP-04、DEP-48）；Linux 主機的規則（DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法）已寫，標「待驗」的等開發機演練。<strong>還沒定的</strong>：新主機的事實表（2.1）、第 11 章對新主機的逐條判定、部署帳號（<code>LQ-02</code>）、目錄位置（<code>LQ-04</code>）、觀察期（<code>LQ-07</code>）、位址與網路（<code>LQ-10</code>），等第六次進院蒐集與答覆。舊主機撤除前，Windows 那幾條照舊適用於舊主機。規劃見《<a href="../../notes/linux-host-migration/">改部署到 Linux 主機：遷移規劃</a>》</td>
+<td>正式環境改部署到 Linux 主機（1213 新增）。<strong>1213 使用者定的四件已寫進本文件</strong>（0.1.3、DEP-04、DEP-48）；Linux 主機的規則（DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法）已寫，1214 迭代 54A 在開發機的 Linux 環境驗過（院方資料夾以附加群組讀，<code>HD_HOSPITAL_FILES_GID</code>）。<strong>還沒定的</strong>：新主機的事實表（2.1）、第 11 章對新主機的逐條判定、部署帳號（<code>LQ-02</code>）、目錄位置（<code>LQ-04</code>）、觀察期（<code>LQ-07</code>）、位址與網路（<code>LQ-10</code>），等第六次進院蒐集與答覆。舊主機撤除前，Windows 那幾條照舊適用於舊主機。規劃見《<a href="../../notes/linux-host-migration/">改部署到 Linux 主機：遷移規劃</a>》</td>
 </tr>
 </tbody>
 </table>

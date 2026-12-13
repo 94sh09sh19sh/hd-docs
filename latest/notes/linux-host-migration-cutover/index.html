@@ -15768,7 +15768,7 @@
 <li>兩台之間不傳任何檔：病人資料與私鑰都留在舊主機到撤除（第 3 節）</li>
 <li>退回：舊主機的資料卷與設定都沒動，重新啟動服務與排程就回到原狀（第 4 節）</li>
 <li>舊主機撤除在觀察期之後，刪資料卷與備份當天要醫師確認（第 5 節）</li>
-<li>四個假設還沒驗過，進院前在開發機驗（第 6 節）</li>
+<li>進院前在開發機驗的假設：1214 迭代 54A 驗了三個加「容器怎麼讀留底」，都成立；不是 x86-64 時的外殼建置等 <code>LH-01</code>（第 6 節）</li>
 </ul>
 <h2 id="1-搬什麼不搬什麼">1. 搬什麼、不搬什麼<a class="headerlink" href="#1-搬什麼不搬什麼" title="Permanent link">&para;</a></h2>
 <table>
@@ -16039,39 +16039,50 @@
 </table>
 <p>做完寫進離院紀錄：每一列誰做的、幾點、醫師確認的那一句話。</p>
 <h2 id="6-進院前要在開發機驗的">6. 進院前要在開發機驗的<a class="headerlink" href="#6-進院前要在開發機驗的" title="Permanent link">&para;</a></h2>
-<p>都是照程式與 Docker 的行為推出來的，還沒實際跑過：</p>
+<p>原本是照程式與 Docker 的行為推出來的。<strong>1214 迭代 54A 在開發機 WSL2 的 Ubuntu 26.04＋Docker Engine 29.1.3 驗了前三個與「容器怎麼讀留底」</strong>（《<a href="../../requirements/implementation-spec/iterations/4-54-iteration-54/">實作規格書 4.54</a>》A9；完整輸出在私人 repo 的 <code>deploy/records/1214-linux-drill/</code>）：</p>
 <table>
 <thead>
 <tr>
 <th>#</th>
 <th>假設</th>
 <th>怎麼驗</th>
+<th>1214 結果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
 <td>主機目錄照之一第 2 節設擁有者，備份寫得進去、主機上編號 1000 的帳號讀不到</td>
-<td>開發機的 Linux 環境另建一個編號 1000 的帳號試</td>
+<td>開發機的 Linux 環境以既有的編號 1000 帳號當「那個人」、另開部署帳號</td>
+<td><strong>成立</strong>。換版腳本的更新前備份寫得進去、編號 1000 讀不到；上層放寬成 755 就讀得到，上層 750 是關鍵。另外發現部署帳號也讀不到 <code>backups</code>，送往另一台機器要 root 或 <code>sudo</code></td>
 </tr>
 <tr>
 <td>2</td>
 <td><code>COMPOSE_FILE</code> 用冒號、院方資料夾不存在時 <code>api</code> 起不來</td>
 <td>兩種情況各起一次</td>
+<td><strong>成立</strong>。冒號兩個檔都讀到；分號被當成一個檔名、結束碼 1；資料夾不存在 <code>bind source path does not exist</code>、結束碼 1，建好之後唯讀掛上</td>
 </tr>
 <tr>
 <td>3</td>
 <td>抓取腳本以 systemd timer 跑三輪，時段外跳過、鎖檔正常</td>
 <td>對模擬院方 API</td>
+<td><strong>成立</strong>（演練用每 1 分鐘）。三輪成功、時段外跳過且不寫狀態檔、鎖檔在時跳過、拿掉後恢復</td>
 </tr>
 <tr>
 <td>4</td>
 <td>新主機若不是 x86-64：外殼建得出來</td>
 <td>看 <code>LH-01</code> 的結果才知道要不要驗</td>
+<td>還沒驗，等 <code>LH-01</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>（1214 加）<code>api</code> 讀得到部署帳號寫的留底</td>
+<td>三種做法各試一次</td>
+<td>三種都讀得到，<strong>選 compose 加附加群組</strong>（<code>HD_HOSPITAL_FILES_GID</code>）；之二第 2 節</td>
 </tr>
 </tbody>
 </table>
-<p>從零部署本身（A1～A5）照主文件階段 2 在開發機的 Linux 環境整套演練一次，不另列假設。</p>
+<p>從零部署本身（A1～A5）照主文件階段 2 在開發機的 Linux 環境整套演練一次，不另列假設（迭代 54 的 B6，等新主機的發行版與 Docker 版本）。</p>
 <h2 id="版本歷程">版本歷程<a class="headerlink" href="#版本歷程" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

@@ -15711,7 +15711,7 @@
 <li>Linux 上變好的：Docker 是系統服務，開機自己起來、不必有人登入；資料卷在實體磁碟上，磁碟剩多少量得準</li>
 <li>Linux 上多出來的：自動更新可能在透析班中重新啟動 Docker；Docker 開的埠會繞過 ufw；多人共用時 <code>docker</code> 群組等於管理員</li>
 <li>《部署規範》要改寫第 1、2 章與 DEP-21、DEP-37、DEP-38、第 11 章（第 4 節）；部署手冊十份常備參考要出 Linux 版（第 5 節）</li>
-<li>程式 repo 要改的只有註解、範本的例子與兩支寫死比對範本的驗收腳本（第 6 節），<strong>動之前先問使用者</strong></li>
+<li>程式 repo 要改的只有註解、範本的例子與兩支寫死比對範本的驗收腳本（第 6 節）；<strong>1214 迭代 54A 做完</strong>，第 2 節的目錄擁有者也在開發機的 Linux 環境驗過</li>
 </ul>
 <h2 id="1-一定要處理的">1. 一定要處理的<a class="headerlink" href="#1-一定要處理的" title="Permanent link">&para;</a></h2>
 <table>
@@ -15861,7 +15861,7 @@
 <li>容器直接掛到 <code>backups</code>，不受上層目錄的權限影響；主機上編號 1000 的那個人進不了上層目錄，也就到不了 <code>backups</code></li>
 <li>把擁有者設成別人的編號要 <code>sudo</code>，所以建目錄那一次要有 <code>sudo</code>，或請主機管理者代做（G2）</li>
 </ul>
-<p>這是照 Linux 的權限規則推出來的做法，<strong>還沒實測</strong>；階段 2 在開發機的 Linux 環境驗過才寫進手冊。</p>
+<p>這原本是照 Linux 的權限規則推出來的做法；<strong>1214 迭代 54A 在開發機的 Linux 環境驗過</strong>：備份寫得進去、主機上編號 1000 的人讀不到，上層目錄放寬成 755 就讀得到（上層 750 是關鍵）；部署帳號也讀不到 <code>backups</code>，送往另一台機器要 root 或 <code>sudo</code>。透析清單資料夾由抓取腳本以部署帳號寫，<code>api</code> 以附加群組讀（<code>.env</code> 的 <code>HD_HOSPITAL_FILES_GID</code>，之二第 2 節）。寫進部署手冊的 Linux 版時照這樣寫。</p>
 <h2 id="3-不必改照搬的">3. 不必改、照搬的<a class="headerlink" href="#3-不必改照搬的" title="Permanent link">&para;</a></h2>
 <ul>
 <li>容器裡的路徑與服務之間的網址（<code>/data</code>、<code>/backups</code>、<code>/keys</code>、<code>/config</code>，以及用服務名稱的位址）</li>
@@ -15985,7 +15985,7 @@
 </table>
 <p>《取出資料》與《AI 閘道》現在都沒在院內用，等要用時再改。</p>
 <h2 id="6-程式-repo-要改的">6. 程式 repo 要改的<a class="headerlink" href="#6-程式-repo-要改的" title="Permanent link">&para;</a></h2>
-<p>都是註解、說明文字與例子，設定值與程式邏輯不動。<strong>1213 已排進迭代 54 的 A1～A4</strong>（《<a href="../../requirements/implementation-spec/iterations/4-54-iteration-54/">實作規格書 4.54</a>》），使用者開口才實作。</p>
+<p>都是註解、說明文字與例子，程式邏輯不動。<strong>1214 迭代 54A 做完</strong>（《<a href="../../requirements/implementation-spec/iterations/4-54-iteration-54/">實作規格書 4.54</a>》A1～A4）；做的時候多了一個設定值：兩個讀檔附加檔加附加群組 <code>HD_HOSPITAL_FILES_GID</code>（空白等於沒加），範本多一格。</p>
 <table>
 <thead>
 <tr>

@@ -15734,7 +15734,8 @@
 <li><strong>不取代學長的 IDH 抓取</strong>：學長的 Hb、藥品腳本從 IDH 的 <code>temp.csv</code> 找新病人，<code>hd-hospital-fetch</code> 只寫月份檔、不寫 <code>temp.csv</code>；取代了不會顯示任何錯誤，只是從此找不到新病人</li>
 <li>建議兩支並存、各寫各的資料夾（<code>LQ-03</code>）；院方 API 被問的總次數與現在一樣</li>
 <li>歷史月份檔與去重狀態都不必搬：本系統只讀當月檔裡當天的段落</li>
-<li>設定範本的 Windows 路徑照抄到 Linux 不會顯示錯誤，會在設定檔旁建出一個名字很怪的資料夾——切換步驟要檢查</li>
+<li>設定範本的 Windows 路徑照抄到 Linux 不會顯示錯誤，會在設定檔旁建出一個名字很怪的資料夾——<strong>1214 v0.4.0 起當設定錯誤（結束碼 2）</strong></li>
+<li><strong>1214 迭代 54A 做完</strong>（第 7 節）：v0.4.0 加 systemd 的兩個單元檔範本與安裝、移除腳本、Linux 設定範本；開發機的 Linux 環境以 systemd timer 跑過三輪；本系統的容器以附加群組讀留底（第 2 節）</li>
 </ul>
 <h2 id="1-舊主機與新主機對照">1. 舊主機與新主機對照<a class="headerlink" href="#1-舊主機與新主機對照" title="Permanent link">&para;</a></h2>
 <table>
@@ -15837,7 +15838,7 @@
 </tr>
 </tbody>
 </table>
-<p>本系統的容器要以編號 1000 讀留底資料夾，而檔案是部署帳號寫的。兩個帳號不同時有三種做法，階段 2 在開發機驗過再選：對資料夾設存取控制清單讓 1000 唯讀；或讓部署帳號就是 1000（看 <code>LH-04</code> 那個編號是不是空著）；或在 compose 加一個附加群組（要改程式 repo）。</p>
+<p>本系統的容器要以編號 1000 讀留底資料夾，而檔案是部署帳號寫的。兩個帳號不同時有三種做法：對資料夾設存取控制清單讓 1000 唯讀；或讓部署帳號就是 1000（看 <code>LH-04</code> 那個編號是不是空著）；或在 compose 加一個附加群組（要改程式 repo）。<strong>1214 迭代 54A 在開發機三種都試過、都讀得到，選附加群組</strong>：本系統 <code>.env</code> 填 <code>HD_HOSPITAL_FILES_GID</code>（<code>id -g &lt;部署帳號&gt;</code> 印出的數字），兩個讀檔附加檔把它加給 <code>api</code>；systemd 單元檔設 <code>UMask=0027</code>，留底是 640、資料夾 750。存取控制清單是給編號 1000，上層目錄哪天被放寬，主機上編號 1000 的那個人也讀得到；附加群組不會。部署帳號本身就是 1000 時留空。</p>
 <p>排程兩種，擇一：</p>
 <table>
 <thead>
@@ -15875,7 +15876,7 @@
 </tr>
 </tbody>
 </table>
-<p>systemd 的草稿（<strong>還沒實測</strong>，帳號與路徑是佔位）：</p>
+<p>systemd 的草稿（1213 寫的；<strong>1214 已做成 v0.4.0 的 <code>systemd/</code> 範本與 <code>install-systemd.sh</code>，開發機實測過</strong>，實際的單元檔多了 <code>UMask=0027</code>、<code>NoNewPrivileges</code> 等幾行，以 repo 為準）：</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># /etc/systemd/system/hd-hospital-fetch.service</span>
 <span class="k">[Unit]</span>
 <span class="na">Description</span><span class="o">=</span><span class="s">hd-hospital-fetch one round</span>
@@ -16018,7 +16019,7 @@
 </table>
 <p>出錯訊息總表的訊息原文來自腳本本身，不必改；只有「排程上看 <code>LastTaskResult</code>」那幾處換成 systemd 的說法。</p>
 <h2 id="7-抓取腳本的-repo-要改的">7. 抓取腳本的 repo 要改的<a class="headerlink" href="#7-抓取腳本的-repo-要改的" title="Permanent link">&para;</a></h2>
-<p><strong>1213 已排進迭代 54 的 A5～A7</strong>（《<a href="../../requirements/implementation-spec/iterations/4-54-iteration-54/">實作規格書 4.54</a>》），使用者開口才做。</p>
+<p><strong>1214 迭代 54A 做完</strong>（《<a href="../../requirements/implementation-spec/iterations/4-54-iteration-54/">實作規格書 4.54</a>》A5～A7）：<code>v0.4.0</code>，路徑防呆也做了；測試 83 項在 Linux 通過。</p>
 <table>
 <thead>
 <tr>
