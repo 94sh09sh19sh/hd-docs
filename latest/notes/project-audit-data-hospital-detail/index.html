@@ -3868,6 +3868,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-53-iteration-53/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.53 迭代 53：稽核 G2——臨床與制度規則（53 求助與院方同步、53.1 計分與設定、53.2 錄音與退出研究）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../requirements/implementation-spec/iterations/4-54-iteration-54/" class="md-nav__link">
         
   
@@ -3876,6 +3904,34 @@
     
   
     4.54 迭代 54：改部署到 Linux 主機——程式、抓取腳本與現場腳本跟上
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-55-iteration-55/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.55 迭代 55：收案名單——只蒐集收案者的研究資料
   
 
     
@@ -5255,6 +5311,34 @@
     
   
     Q-44 正式主機改為 Linux 主機：新主機的狀態與搬遷的決定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/open-questions/q-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q-45 收案名單：未收案病人的資料與平板
   
 
     
@@ -16239,6 +16323,7 @@
 <li>影響：被誤填的那位病人在透析中失去平板上的求助管道，直到護理師發現；發生頻率取決於院方輸入錯誤的頻率。</li>
 <li>建議修法：加一道合理性門檻再自動下機：開始後未滿某個分鐘數（營運參數，例如 120），或結束體重與透析前體重差距超出合理範圍時，不解除綁定，改標「待確認下機」讓護理師點一下。動 <code>hospital-sync.service.ts</code>、<code>realtime-state.service.ts</code> 的旗標、<code>operations.ts</code> 一個參數；工作量中。風險：提早結束的透析（病人不適提前下機）會多一次點選，門檻要跟護理長確認。</li>
 <li>驗證方式：擴充 <code>verify:iteration15:api</code>：開始後 30 分鐘的回應帶結束體重 → 綁定仍在、床位格出現待確認；開始後 230 分鐘 → 照舊自動下機。</li>
+<li><strong>1213 使用者定</strong>（剩下的兩項）：有綁平板時，開始後未滿 120 分鐘或結束體重與透析前體重差超過 15.0 kg（兩個都是營運參數）就不解除綁定、標待確認下機；護理師按「還在透析」後同一個值不再觸發。排成迭代 53（實作規格書 4.53 第 7 列），還沒做</li>
 </ul>
 <h3 id="hosp-08-開始時間在有紀錄之後被更正生命徵象整組重複開始時間來回跳">HOSP-08 開始時間在有紀錄之後被更正，生命徵象整組重複、開始時間來回跳<a class="headerlink" href="#hosp-08-開始時間在有紀錄之後被更正生命徵象整組重複開始時間來回跳" title="Permanent link">&para;</a></h3>
 <ul>
@@ -16277,6 +16362,7 @@
 <li>影響：開關開啟之後，大約三分之二的病人無法用院方檢驗值算 URR 與 spKt/V。</li>
 <li>建議修法：只有日期的檢驗值改以「同一個院內日期」判斷是否同一次療程（比對 <code>hospitalLocalDate</code>），或把檢驗值的資料時間記成當天療程的開始時間。動 <code>adequacy.service.ts</code>；工作量小。風險：人工輸入的值仍要保留原本的 12 小時檢查。</li>
 <li>驗證方式：擴充適足性的驗收腳本：BUN 資料時間 00:00、結束體重 17:00 同一天 → 算得出來；隔天 → 仍被擋。</li>
+<li><strong>1213 使用者定</strong>：照建議修法，只有採檢日的院方檢驗值改比同一院內日，人工輸入照舊 12 小時。排成迭代 53（實作規格書 4.53 第 8 列），還沒做</li>
 </ul>
 <h3 id="hosp-11-平板跟著換床被擋時沒有任何標示有平板的療程床位問題一律不標">HOSP-11 平板跟著換床被擋時沒有任何標示，有平板的療程床位問題一律不標<a class="headerlink" href="#hosp-11-平板跟著換床被擋時沒有任何標示有平板的療程床位問題一律不標" title="Permanent link">&para;</a></h3>
 <ul>
@@ -16289,6 +16375,7 @@
 <li>影響：平板格上的床號與病人實際所在的床不一致；求助提示若顯示平板的床號，護理師會走到舊床。</li>
 <li>建議修法：被擋時設一個標示（沿用 <code>TABLET_BUSY</code> 或新增「平板床位與院方資料不一致」）並寫一筆稽核；兩台互為對方目的床時直接對調。<code>noteIssue</code> 不要因為有綁定就清掉床位問題。動 <code>hospital-sync.service.ts</code>；工作量小到中。</li>
 <li>驗證方式：<code>verify:iteration15:api</code> 加「兩位有平板的病人對調床位」：兩台平板床號對調，或兩筆療程都帶標示。</li>
+<li><strong>1213 使用者定</strong>：照建議修法，被擋時標示並寫稽核，兩台互為對方目的床時自動對調床號。排成迭代 53（實作規格書 4.53 第 9 列），還沒做</li>
 </ul>
 <h3 id="hosp-12-讀檔模式內容沒變就整輪跳過上一輪寫入失敗的與剛配平板的都不補">HOSP-12 讀檔模式內容沒變就整輪跳過，上一輪寫入失敗的與剛配平板的都不補<a class="headerlink" href="#hosp-12-讀檔模式內容沒變就整輪跳過上一輪寫入失敗的與剛配平板的都不補" title="Permanent link">&para;</a></h3>
 <ul>

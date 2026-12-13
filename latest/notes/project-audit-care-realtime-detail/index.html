@@ -3868,6 +3868,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-53-iteration-53/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.53 迭代 53：稽核 G2——臨床與制度規則（53 求助與院方同步、53.1 計分與設定、53.2 錄音與退出研究）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../requirements/implementation-spec/iterations/4-54-iteration-54/" class="md-nav__link">
         
   
@@ -3876,6 +3904,34 @@
     
   
     4.54 迭代 54：改部署到 Linux 主機——程式、抓取腳本與現場腳本跟上
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/implementation-spec/iterations/4-55-iteration-55/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.55 迭代 55：收案名單——只蒐集收案者的研究資料
   
 
     
@@ -5255,6 +5311,34 @@
     
   
     Q-44 正式主機改為 Linux 主機：新主機的狀態與搬遷的決定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/open-questions/q-45/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q-45 收案名單：未收案病人的資料與平板
   
 
     
@@ -16254,6 +16338,7 @@
 <li>建議修法：<code>closeOutBinding</code> 區分兩種：ACKNOWLEDGED（有人接手）的照舊取消；PENDING（沒人接手）的不要靜默取消——逾時與自動下機時保留在清單上並標示「平板已收回」，由護理師結案或取消；手動下機時在下機確認框列出未處理的求助。要動 <code>binding.service.ts</code>、<code>help-request.repository.ts</code>，<code>realtime-state.service.ts</code> 的 <code>composeState</code> 目前以療程為鍵收求助，不依賴綁定，不必改。工作量：中。風險：求助留在清單上之後，結案要能在沒有有效綁定時進行（<code>resolve</code> 本身不查綁定，可以）。</li>
 <li>驗證方式：<code>verify-iteration</code> 綁定逾時那一支（迭代 1 的逾時案例）加一段：綁定到期前建立一則 PENDING 求助，觸發逾時後斷言 <code>GET /overview</code> 的 <code>pendingHelpRequests</code> 仍有這一則。</li>
 <li><strong>1209 使用者定</strong>：照建議修法，沒人接手的求助留到有人處理、不由系統取消；使用者補充透析機 4 小時會自己結束，綁定 6 小時逾時實務上碰不到，主要是手動與院方同步下機兩條。排進 G2（母文件第 4 節），還沒做</li>
+<li><strong>1213</strong>：排成迭代 53（實作規格書 4.53 第 1 列），還沒做</li>
 </ul>
 <h3 id="care-05-低收縮壓規則的門檻可以互相矛盾規則存得進去標得了生效卻永遠不會符合">CARE-05 低收縮壓規則的門檻可以互相矛盾，規則存得進去、標得了生效，卻永遠不會符合<a class="headerlink" href="#care-05-低收縮壓規則的門檻可以互相矛盾規則存得進去標得了生效卻永遠不會符合" title="Permanent link">&para;</a></h3>
 <ul>
@@ -16268,6 +16353,7 @@
 <li>驗證方式：<code>apps/api/scripts/verify-iteration18.ts</code> 加兩段：建立 <code>invalidBelowMmhg = 100、nadirLowMmhg = 90</code> 的版本應回 400；直接在資料庫刪掉生效版本的一列參數後按「立即比對」，斷言沒有新增「未符合」紀錄且稽核有一筆略過。</li>
 <li><strong>修正（1205，迭代 47）</strong>：規則參數驗證加「不採計值要低於兩個門檻」兩條；比對前再驗一次門檻，不通過的列入跳過清單並寫稽核（定時比對同一版同一天記一次），標生效前也再驗（400）。建議修法另一條「低門檻不高於高門檻」照樣算得出來、屬臨床門檻取捨，待決定、沒做。驗收：<code>verify-iteration47-S</code>。細節在實作規格書 4.47</li>
 <li><strong>1209 使用者定</strong>：加「低門檻 ≤ 高門檻」的檢查（迭代 47 沒加的那一條），存檔、標生效、評估前一起驗。排進 G2，還沒做</li>
+<li><strong>1213</strong>：排成迭代 53（實作規格書 4.53 第 4 列），還沒做</li>
 </ul>
 <h3 id="care-06-題庫版本不符一律拒收伺服器手上有舊版題庫卻不拿來驗離線暫存的問卷">CARE-06 題庫版本不符一律拒收：伺服器手上有舊版題庫，卻不拿來驗離線暫存的問卷<a class="headerlink" href="#care-06-題庫版本不符一律拒收伺服器手上有舊版題庫卻不拿來驗離線暫存的問卷" title="Permanent link">&para;</a></h3>
 <ul>
@@ -16292,6 +16378,7 @@
 <li>影響：迭代 39「建立就排」之後，簡易版補改結果是常見操作；護理師要自己再按一次產生初稿。</li>
 <li>建議修法：<code>amendOutcome</code> 在 <code>regenerate</code> 回傳非 null 時呼叫 <code>drafts.notifyAutoCreated</code>（與 AI-02 的「初稿綁預填版本」一起做，舊的一件回來時才會被丟棄）；結果跨過「病人自行取消」時補建或作廢草稿。要動 <code>help-requests.service.ts</code>、<code>help-response-draft.service.ts</code>。工作量：小。</li>
 <li>驗證方式：<code>verify-iteration39</code> 加一段：結案後補改結果，斷言 AI 工作佇列多一件、舊的一件完成後 <code>aiDraftText</code> 是新結果的內容。</li>
+<li><strong>1213 使用者定</strong>：補改成需要草稿的結果就補建並排 AI 初稿；改成「病人自行取消」時草稿作廢、內容不刪，護理師改過或複製過的不作廢只提示。排成迭代 53（實作規格書 4.53 第 6 列），還沒做</li>
 </ul>
 <h3 id="care-08-求助類別可以從臨床組改到非臨床組稽核不記這項變更分派草稿規則跟著靜默改變">CARE-08 求助類別可以從臨床組改到非臨床組，稽核不記這項變更，分派、草稿、規則跟著靜默改變<a class="headerlink" href="#care-08-求助類別可以從臨床組改到非臨床組稽核不記這項變更分派草稿規則跟著靜默改變" title="Permanent link">&para;</a></h3>
 <ul>
@@ -16332,6 +16419,7 @@
 <li>建議修法：(1) <code>RealtimeController.stream</code> 訂閱與退訂時在 <code>RealtimeStateService</code> 記連線數（<code>finalize</code> 運算子退訂時減一）；(2) <code>raise</code> 的回應加一欄「護理端目前有沒有人在線」，為 0 時平板改顯示「護理站目前沒有人在看系統，請按床邊呼叫鈴」；(3) 加一支每 15～30 秒的掃描，以資料庫的 <code>raisedAt</code>／<code>receivedAt</code> 找出 PENDING 超過門檻（做成營運參數）的求助，重新發一次 <code>HELP_REQUEST</code>（帶 <code>reminder: true</code>），並讓 <code>/device/help-requests/mine</code> 帶出「還沒有人接手」讓平板提示呼叫鈴。計時以資料庫時間為準，API 重新啟動後第一輪掃描自然補上。要動 <code>realtime-state.service.ts</code>、<code>realtime.controller.ts</code>、<code>help-requests.service.ts</code>、共用型別與兩個前端。工作量：中～大。風險：再次示警的頻率要與護理部確認，免得變成噪音；要升級給誰（護理長、另一個護理站）屬流程決定，建議列入待確認事項。</li>
 <li>驗證方式：新增一支驗收腳本：不開任何串流時送求助，斷言回應標示沒有人在線；開一條串流、建立求助後不接手，等超過門檻，斷言收到第二則帶提醒旗標的事件；重新啟動 API 後同樣收得到。</li>
 <li><strong>1209 使用者定門檻</strong>：使用者要求以掉針推算（靜脈端掉針時血照血流速外流，以每分鐘 300 mL 算，90 秒約 450 mL；靜脈壓警報常偵測不到），改成依求助類別的預設嚴重度分兩段——緊急類一送出就提示同時按床邊呼叫鈴，其他類維持營運參數（預設 90 秒）。排進 G2，還沒做；伺服器端的計時與升級照舊等清冊 Q-19</li>
+<li><strong>1213 使用者定伺服器那一半</strong>：記錄護理端有沒有人在線，沒人在線時平板直接請病人按呼叫鈴；沒人接手超過營運參數（預設 90 秒）重送一次提醒，每則一次；不升級、不通知特定的人（等 Q-19）。連同 1209 的平板那一半排成迭代 53（實作規格書 4.53 第 2、3 列），還沒做</li>
 </ul>
 <h3 id="care-11-護理端串流的身分重新驗證">CARE-11 護理端串流的身分重新驗證<a class="headerlink" href="#care-11-護理端串流的身分重新驗證" title="Permanent link">&para;</a></h3>
 <ul>
@@ -16382,6 +16470,7 @@
 <li>建議修法：<code>raise</code> 在建立前查這次綁定是否有同類別的 PENDING 求助：有就不新增，在那一則上記「病人又按了一次」（次數與最後時間兩欄），並重發一次 <code>HELP_REQUEST</code> 讓護理端再響（這本身就是合理的升級訊號，與 CARE-10 的提醒共用）；不同類別照舊新增。另外對同一個綁定加每分鐘上限。清單查詢改成 PENDING 一律全取、以 <code>raisedAt</code> 由舊到新。要動 <code>help-requests.service.ts</code>、<code>help-request.repository.ts</code>、schema（兩個欄位）。工作量：中。風險：倒數模式「還沒選」與之後點類別本來就是同一則，不受影響；合併規則要讓護理部確認。</li>
 <li>驗證方式：求助驗收腳本加：同一綁定以不同 <code>clientRequestId</code> 連送三次同類別，斷言資料庫只有一則、串流收到三次事件、<code>pendingHelpRequestCount</code> 為 1。</li>
 <li><strong>修正（1204，迭代 45）</strong>：同一次綁定還沒人接手、類別與急迫度相同、這次沒帶附註或附註相同的求助，併進原本那一則：記次數與最後時間（<code>repeat_count</code>、<code>last_repeated_at</code>）、寫稽核、推播讓護理端再響一次，回應帶 <code>merged</code>；其餘照舊另建一則。未接手清單一律全取，不受 100 筆上限。合併規則待護理部確認；同一綁定每分鐘上限沒做（會擋掉求助，屬臨床決定）；被併入那次的識別碼沒存，平板重送同一個識別碼時會多算一次「又按了一次」（多響一次，不會多一則）。細節在實作規格書 4.45</li>
+<li><strong>1213 使用者定</strong>：同一次綁定、同類別、還沒人接手的一律併入；急迫度較高就把原本那一則往上調（只升不降、再響一次），附註不同就接在後面；每分鐘上限不做。排成迭代 53（實作規格書 4.53 第 5 列），還沒做</li>
 </ul>
 <h3 id="care-15-幾個端點對壞輸入回-500-而不是-400-或-404">CARE-15 幾個端點對壞輸入回 500 而不是 400 或 404<a class="headerlink" href="#care-15-幾個端點對壞輸入回-500-而不是-400-或-404" title="Permanent link">&para;</a></h3>
 <ul>

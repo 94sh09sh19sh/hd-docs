@@ -233,6 +233,7 @@ ______________________________________________________________________
 - 位置：`ai_invocations.content_expires_at`（`ai-gateway.service.ts:189` 寫入，整個 `apps/api/src` 沒有任何依它清除 `prompt_text`、`output_text` 的程式）、`carousel_view_events`（只增不刪，病人端目前是否仍在送待查證）、`hospital_api_fetch_runs`（每 3 分鐘一列，一年約 17 萬列）、`nurse_sessions`（過期的不清）
 - 依據：`device_connection_gaps` 有 365 天留存（`performance.repository.ts:475`），其餘沒有；遊戲與原音見 GAME-O3、AI-09。
 - 做法：留存期限定案（Q-05）後，比照連線紀錄加每日清除；`content_expires_at` 到期就把兩個文字欄清空、保留其餘欄位。工作量：小。預期效益：主檔成長可預期，也讓「內容到期」這個欄位名實相符。
+- **1213 使用者定**：IRB 送審稿 v3 定研究資料留到 2045-12-31，這幾張表不做時間型清除（抓取紀錄與連線狀態屬 IRB 的系統運作紀錄）；受試者要求的刪除（單則錄音、退出研究選刪除）排成迭代 53.2。`content_expires_at` 的清除照舊等 Q-05 第 3 題
 
 ### DATA-O6 外鍵的刪除行為混用
 
