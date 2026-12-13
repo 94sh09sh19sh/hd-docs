@@ -15550,7 +15550,7 @@
 
 
 <h1 id="改部署到-linux-主機遷移規劃">改部署到 Linux 主機：遷移規劃<a class="headerlink" href="#改部署到-linux-主機遷移規劃" title="Permanent link">&para;</a></h1>
-<p>狀態：規劃（2026-12-13 開立）。新主機的狀態還沒看過，標「待蒐集」的等第六次進院回來再定案。<strong>不是需求文件</strong>；《部署規範》與部署手冊要等定案後才改。</p>
+<p>狀態：規劃（2026-12-13 開立）。新主機的狀態還沒看過，標「待蒐集」的等第六次進院回來再定案。<strong>不是需求文件</strong>；《部署規範》與部署手冊要等定案後才改。<strong>1213 使用者定三件</strong>：下一個 tag 直接上新主機、院內主機現階段不裝 Claude Code、新主機就是現場三台中間那台。</p>
 <p>子文件：</p>
 <ul>
 <li>《<a href="../linux-host-migration-differences/">之一：本系統從 Windows 換到 Linux 要改什麼</a>》</li>
@@ -15562,13 +15562,13 @@
 </ul>
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
-<li>起因（1213 使用者轉達）：醫師說現在這台原本是他個人使用的主機、不夠乾淨，希望本系統改部署到另一台 Linux 主機；學長說本系統移過去，原本由開發端部署的抓取腳本 <code>hd-hospital-fetch</code> 照舊由開發端負責</li>
-<li><strong>下一次進院（第六次）不部署，只蒐集</strong>：新主機 47 條只看不改的指令（之四 <code>LH-01</code>～<code>LH-47</code>）、舊主機搬遷前要抄的 9 項（<code>WH-01</code>～<code>WH-09</code>）、要問的 11 題（之五）</li>
+<li>起因（1213 使用者轉達）：醫師說現在這台原本是他個人使用的主機、不夠乾淨，希望本系統改部署到另一台 Linux 主機（使用者確認是現場三台中間那台，學長跑 IDH、Hb、藥品抓取的那台）；學長說本系統移過去，原本由開發端部署的抓取腳本 <code>hd-hospital-fetch</code> 照舊由開發端負責</li>
+<li><strong>下一次進院（第六次）不部署，只蒐集</strong>：新主機 47 條只看不改的指令（之四 <code>LH-01</code>～<code>LH-47</code>）、舊主機搬遷前要抄的 9 項（<code>WH-01</code>～<code>WH-09</code>）、要問的 11 題（之五；<code>LQ-01</code> 1213 已答）</li>
 <li>程式幾乎不必改：執行期本來就在 Linux 容器裡。要動的是設定寫法、主機目錄的擁有者、排程方式，以及整套以 PowerShell 寫的手冊（之一、之二）</li>
-<li>建議一：<strong>不在舊主機換版</strong>。下一個 tag 直接裝在新主機，舊主機停在 <code>v0.5.0</code> 當退路</li>
+<li>建議一（<strong>1213 已定</strong>）：<strong>不在舊主機換版</strong>。下一個 tag 直接裝在新主機，舊主機停在 <code>v0.5.0</code> 當退路</li>
 <li>建議二：資料庫與金鑰用既有的「備份 → 還原」搬；<code>.env</code> 照新範本重填；歷史月份檔本系統用不到，不必搬</li>
 <li>建議三：抓取腳本在新主機用自己的資料夾，<strong>不取代學長的 IDH 抓取</strong>——學長的 Hb、藥品腳本靠 IDH 的 <code>temp.csv</code> 找新病人，<code>hd-hospital-fetch</code> 不產生這個檔（之二第 3 節）</li>
-<li>建議四：<strong>院內主機現階段不裝 Claude Code</strong>。要讓它能部署就得給 Docker 權限，等於讀得到同機所有病人資料；擋住它的工夫比省下的多。改用「步驟收成腳本＋開發機的 Linux 演練環境」達到同一個目的（之三）</li>
+<li>建議四（<strong>1213 已定</strong>）：<strong>院內主機現階段不裝 Claude Code</strong>。要讓它能部署就得給 Docker 權限，等於讀得到同機所有病人資料；擋住它的工夫比省下的多。改用「步驟收成腳本＋開發機的 Linux 演練環境」達到同一個目的（之三）</li>
 <li>建議五：交接教學與平板到床，等搬完在新主機做，免得交接紙與平板佈建重做一次</li>
 <li>能不能照這份走，看六個閘門（第 4 節）：架構、權限、對外連線、護理站與平板連不連得到、磁碟、院方 API</li>
 <li>時程：至少再進院兩次（蒐集一次、部署與切換一次），舊主機撤除另計</li>
@@ -15594,14 +15594,14 @@
 <td>1213 使用者轉達（學長）</td>
 </tr>
 <tr>
-<td>新主機</td>
-<td>一台 Linux 主機；<strong>是哪一台、規格、誰在用都還不知道</strong></td>
-<td>待蒐集（<code>LH-01</code>）</td>
+<td>新主機是哪一台</td>
+<td>現場三台中間那台，學長跑 IDH、Hb、藥品抓取的那台；學長的路徑說明寫它在家目錄桌面放 <code>IDH_interface</code>、<code>Hb_API_Fetch</code>、<code>CKD_Hb_Fetch</code>、藥品抓取四個資料夾</td>
+<td><strong>1213 使用者確認</strong>（<code>LQ-01</code> 已答）；學長的路徑說明（私人紀錄）</td>
 </tr>
 <tr>
-<td>可能是哪一台</td>
-<td>現場三台中間那台：學長的路徑說明寫它在家目錄桌面放 <code>IDH_interface</code>、<code>Hb_API_Fetch</code>、<code>CKD_Hb_Fetch</code>、藥品抓取四個資料夾。<strong>推測，未確認</strong>（<code>LQ-01</code>）</td>
-<td>學長的路徑說明（私人紀錄）</td>
+<td>新主機的狀態</td>
+<td>規格、作業系統、Docker、權限、網路、誰在用，<strong>都還不知道</strong></td>
+<td>待蒐集（<code>LH-01</code> 起）</td>
 </tr>
 <tr>
 <td>舊主機</td>
@@ -15652,7 +15652,7 @@
 </tr>
 <tr>
 <td>學長的 IDH、Hb、藥品腳本</td>
-<td>新主機（推測）</td>
+<td>新主機</td>
 <td>不動</td>
 <td>學長</td>
 </tr>
@@ -15701,9 +15701,9 @@
 <tbody>
 <tr>
 <td>0 進院前</td>
-<td>先問得到的先問（之五標「進院前」的 3 題）；進院日期</td>
+<td>先問得到的先問（之五標「進院前」的 3 題，<code>LQ-01</code> 已答，剩 <code>LQ-02</code>、<code>LQ-11</code>）；進院日期</td>
 <td>院外</td>
-<td>知道是哪一台、誰陪同</td>
+<td>知道用誰的帳號看、誰陪同、要不要排教學</td>
 </tr>
 <tr>
 <td>1 第六次進院</td>
@@ -15811,7 +15811,7 @@
 <td>不在舊主機換版，新 tag 直接上新主機</td>
 <td>舊主機原封不動就是最完整的退路；換版要做的事（整套重建、護理站匯入 CA、外鍵遷移前多備份）不必在一台要撤的主機上做一次</td>
 <td>迭代 36～52 的修正晚一點到院內（院內還沒人用，影響小）</td>
-<td>使用者</td>
+<td><strong>已定 1213</strong>（使用者）</td>
 </tr>
 <tr>
 <td>二</td>
@@ -15832,7 +15832,7 @@
 <td>院內主機不裝 Claude Code</td>
 <td>之三</td>
 <td>現場出錯照舊拍照傳回</td>
-<td>使用者</td>
+<td><strong>已定 1213</strong>（使用者）：現階段不裝</td>
 </tr>
 <tr>
 <td>五</td>
@@ -15911,7 +15911,7 @@
 <tbody>
 <tr>
 <td>迭代 36～52 跟下一個 tag 進院，在舊主機換版</td>
-<td>改成直接上新主機（建議一）</td>
+<td><strong>1213 定</strong>：直接上新主機，舊主機不換版、停在 <code>v0.5.0</code>（建議一）</td>
 </tr>
 <tr>
 <td>ST-19、ST-05、ST-14：再進院現場交接與教學</td>
