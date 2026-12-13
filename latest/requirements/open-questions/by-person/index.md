@@ -51,7 +51,7 @@
 | [Q-40](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-40/index.md) 的第 1、3 題 | **C**  | TMT-A 的常模用哪一份（書面提供）、遊戲資料和常模對照的病人告知怎麼做（1026 新增，可與 Q-38 同一場）                                                                                         |
 | [Q-41](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-41/index.md) 的第 2～4 題 | B      | 求助錄音的同意怎麼取得、病人常用的台語說法、按不完三下的人說不說得出話（1123 新增）                                                                                                         |
 | [Q-42](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-42/index.md) 的第 3、6 題 | **C**  | ~~管道、聯絡人、跟班~~（1125 答）；~~護理站電腦開不開得了表單、紙卡誰收~~（1209 使用者定）；回饋哪些要用在論文（1209 使用者轉達醫師說問卷不入研究，範圍待確認）、送審要不要與 Q-41 併成一次 |
-| [Q-44](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-44/index.md) 問醫師的兩題 | **C**  | 交接教學與平板到床要不要等搬到 Linux 主機再做；現在這台上本系統的資料搬完後留多久再刪（1213 新增；學長與 APP 組的題目在那一題的表裡）                                                       |
+| [Q-44](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-44/index.md) 問醫師的兩題 | **C**  | 交接教學與平板到床要不要等搬到 Linux 主機再做；切換到新主機後，現在這台上本系統的資料留多久再刪（資料不搬，1213 定）（1213 新增；學長與 APP 組的題目在那一題的表裡）                        |
 
 **建議談法**：Q-03 需要醫師在場，其餘護理部主管即可；Q-26 的公式也順便問醫師。**Q-38 只問醫師、排在 1102 那週**，帶之五第 5 節的偏差表去問最快。**Q-03 與 Q-04 是 B 級，其餘是 D 級**，若時間有限先談前兩項。Q-19 從 0909 就在等，可以順便催；~~Q-28 最有效的問法是開著平板的輪播畫面問「這裡要放什麼」。~~ **1007 起** Q-28 只剩多語言；Q-36 最有效的問法是開著病人平板與「結束與離院衛教」頁，三種各給看一次再問。
 

@@ -15642,7 +15642,7 @@
 <p>狀態：現行，第六次進院（日期未定）照這一份做。這一趟<strong>不部署</strong>：不裝東西、不改設定、不建帳號、不 clone。</p>
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
-<li>新主機 47 條（<code>LH-01</code>～<code>LH-47</code>，bash）、舊主機 9 項（<code>WH-01</code>～<code>WH-09</code>，PowerShell）；全部只看不改</li>
+<li>新主機 47 條（<code>LH-01</code>～<code>LH-47</code>，bash）、舊主機 9 項（<code>WH-01</code>～<code>WH-09</code>，PowerShell；<code>WH-07</code> 1213 定資料不搬後不必做）；全部只看不改</li>
 <li>要先徵得同意的只有兩條，標 🔶：<code>LH-27</code>（對院方 API 問一次，學長同意才做）、<code>LH-28</code>（暫時開一個埠讓護理站與平板連連看，主機管理者同意才做）</li>
 <li>帶回方式：手機拍螢幕（外接儲存媒體不准）。每一條先印編號，一個畫面拍一張</li>
 <li>不印病人資料：留底檔只看檔名、大小、時間與每行字數；排程與行程清單裡像金鑰的值先遮掉</li>
@@ -15925,7 +15925,7 @@ h<span class="w"> </span>LH-29<span class="p">;</span><span class="w"> </span>sy
 <tr>
 <td>LH-29</td>
 <td>這台有沒有開 SSH</td>
-<td>兩台主機之間傳備份檔的路（<code>WH-07</code>）</td>
+<td>留底；1213 定資料不搬，兩台之間不傳檔，不再當閘門看</td>
 </tr>
 </tbody>
 </table>
@@ -16099,10 +16099,9 @@ h<span class="w"> </span>LH-47<span class="p">;</span><span class="w"> </span>cu
 <span class="nb">Get-Content</span> <span class="nv">$cfg</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-match</span> <span class="s1">'^[A-Z_]+='</span> <span class="p">}</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$k</span><span class="p">,</span> <span class="nv">$v</span> <span class="p">=</span> <span class="nv">$_</span> <span class="n">-split</span> <span class="s1">'='</span><span class="p">,</span> <span class="n">2</span><span class="p">;</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$v</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"$k=（有填）"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s2">"$k="</span> <span class="p">}</span> <span class="p">}</span>
 <span class="nb">Get-ChildItem</span> <span class="n">C</span><span class="p">:\</span><span class="n">API_Fetch</span><span class="p">\</span><span class="n">IDH_interface</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">txt</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">Length</span> <span class="n">-Sum</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Count</span><span class="p">,</span> <span class="n">Sum</span>
 <span class="nb">Get-ScheduledTaskInfo</span> <span class="n">-TaskName</span> <span class="n">hd-hospital-fetch</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">LastRunTime</span><span class="p">,</span> <span class="n">LastTaskResult</span><span class="p">,</span> <span class="n">NextRunTime</span>
-<span class="nb">Get-Command</span> <span class="n">ssh</span><span class="p">,</span> <span class="n">scp</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Source</span><span class="p">;</span> <span class="nb">Test-NetConnection</span> <span class="p">(</span><span class="nb">Read-Host</span> <span class="s1">'新主機的位址'</span><span class="p">)</span> <span class="n">-Port</span> <span class="n">22</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TcpTestSucceeded</span>
 <span class="nb">Get-ChildItem</span> <span class="n">C</span><span class="p">:\</span><span class="n">hd</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">API_Fetch</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">FullName</span><span class="p">;</span> <span class="nb">Get-ChildItem</span> <span class="nv">$env:USERPROFILE</span><span class="p">\.</span><span class="n">ssh</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">;</span> <span class="n">docker</span> <span class="nb">ps </span><span class="n">-a</span> <span class="p">-</span><span class="n">-format</span> <span class="s1">'{{.Names}}  {{.Image}}  {{.Status}}'</span><span class="p">;</span> <span class="n">docker</span> <span class="n">volume</span> <span class="nb">ls</span>
 </code></pre></div>
-<p>第 2 行起依序是 <code>WH-01</code>～<code>WH-07</code>、<code>WH-09</code>；<code>WH-08</code> 是看設定畫面，沒有指令。</p>
+<p>第 2 行起依序是 <code>WH-01</code>～<code>WH-06</code>、<code>WH-09</code>；<code>WH-07</code> 1213 起不必做（資料不搬），<code>WH-08</code> 是看設定畫面，沒有指令。</p>
 <table>
 <thead>
 <tr>
@@ -16120,12 +16119,12 @@ h<span class="w"> </span>LH-47<span class="p">;</span><span class="w"> </span>cu
 <tr>
 <td>WH-02</td>
 <td>備份幾份、共多大；最新兩份的檔名與時間；金鑰備份幾份</td>
-<td>要傳多少、傳多久</td>
+<td>撤除清單（之六第 5 節）；資料不搬，不必傳</td>
 </tr>
 <tr>
 <td>WH-03</td>
 <td>兩個資料卷各多大</td>
-<td>資料庫從 1116 讀檔到現在長了多少</td>
+<td>資料庫從 1116 讀檔到現在長了多少，估新主機一年要留多少空間（G5）</td>
 </tr>
 <tr>
 <td>WH-04</td>
@@ -16144,8 +16143,8 @@ h<span class="w"> </span>LH-47<span class="p">;</span><span class="w"> </span>cu
 </tr>
 <tr>
 <td>WH-07</td>
-<td>舊主機有沒有 <code>ssh</code>、<code>scp</code>；到新主機的 SSH 埠通不通</td>
-<td>之六第 3 節：備份檔怎麼傳</td>
+<td><strong>不必做</strong>（1213 定資料不搬，兩台之間不傳檔；原本看舊主機有沒有 <code>scp</code>、到新主機的 SSH 埠通不通）</td>
+<td>—</td>
 </tr>
 <tr>
 <td>WH-08</td>
