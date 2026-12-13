@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1216 — 求助不會因為下機而消失、院方結束體重太早先問護理師、病人可以退出研究；改部署到 Linux 主機的規劃
+    1216 — 求助不會因為下機而消失、院方結束體重太早先問護理師、病人可以退出研究、收案名單做好先關著；改部署到 Linux 主機的規劃
   
 
     
@@ -15574,7 +15574,7 @@
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
 <li>主手冊 §09 路由表的永久收入（1015 起），往後只在本頁維護</li>
-<li>目前 267 條，逐條對齊後端啟動時印出的清單（數 <code>Mapped {</code> 的行數）；迭代 53.2 加 5 條（錄音那一列與刪單則、研究參與、退出研究、取消刪除）、迭代 53.1 加 2 條（數值範圍的讀與改）、迭代 53 加 1 條（院方已有結束體重時的「還在透析」）、迭代 52 加 2 條（伺服器憑證、外殼安裝檔核對值）、迭代 49 加 1 條（撤下衛教）、迭代 51 加 4 條（帳號清單、停用、恢復、重設密碼）；迭代 47 加 1 條（換班時選接手同事），迭代 48 沒有增減</li>
+<li>目前 269 條，逐條對齊後端啟動時印出的清單（數 <code>Mapped {</code> 的行數；1214 照原始碼路由裝飾器重數也是 269）；迭代 55 加 2 條（收案名單、登記收案）、迭代 53.2 加 5 條（錄音那一列與刪單則、研究參與、退出研究、取消刪除）、迭代 53.1 加 2 條（數值範圍的讀與改）、迭代 53 加 1 條（院方已有結束體重時的「還在透析」）、迭代 52 加 2 條（伺服器憑證、外殼安裝檔核對值）、迭代 49 加 1 條（撤下衛教）、迭代 51 加 4 條（帳號清單、停用、恢復、重設密碼）；迭代 47 加 1 條（換班時選接手同事），迭代 48 沒有增減</li>
 <li>每一列寫方法與路徑、需要的權限、說明；拿掉的端點加刪除線並註明哪個迭代拿掉</li>
 <li>新迭代加了端點就補列；數字一改，本頁說明、主手冊檔頭與 §09 第一段三處一起改</li>
 <li>怎麼帶憑證與 <code>h1</code>、<code>h2</code> 兩項仍在主手冊 §09</li>
@@ -16795,7 +16795,7 @@
 <tr>
 <td><code>GET /api/patients/:id/research</code></td>
 <td>patient-detail:read</td>
-<td>（迭代 53.2）研究參與：參與中或已退出、退出時間、選擇、誰登記、預定刪除時間</td>
+<td>（迭代 53.2）研究參與：參與中或已退出、退出時間、選擇、誰登記、預定刪除時間；迭代 55 多未收案、收案時間與登記者、同意書版本與簽署日、現在有沒有在蒐集（<code>collecting</code>）</td>
 </tr>
 <tr>
 <td><code>POST /api/patients/:id/research/withdrawal</code></td>
@@ -16806,6 +16806,16 @@
 <td><code>POST /api/patients/:id/research/cancel-erasure</code></td>
 <td>research:withdraw</td>
 <td>（迭代 53.2）24 小時內取消刪除：不刪、改成保留，仍是已退出；沒有等待中的刪除或已到時間回 409</td>
+</tr>
+<tr>
+<td><code>POST /api/patients/:id/research/enrollment</code></td>
+<td>research:enroll</td>
+<td>（迭代 55，護理長與管理者）登記收案：本文 <code>{ consentVersion, consentSignedOn }</code>（版本 1～40 字、簽署日 YYYY-MM-DD 不晚於今天）。未收案 → 參與中；參與中沒有收案登記 → 補登；已退出選保留 → 重新收案（移出排除名單）；已收案、選刪除還在等 409</td>
+</tr>
+<tr>
+<td><code>GET /api/research/enrollment</code></td>
+<td>research:enroll</td>
+<td>（迭代 55）收案名單：兩個營運參數現在的值、每位病人的研究參與（未收案在前）；只是名單，不寫稽核</td>
 </tr>
 <tr>
 <td><code>GET /api/help-requests/:id/bedside-transcript</code></td>

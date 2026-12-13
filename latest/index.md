@@ -8,7 +8,7 @@ ______________________________________________________________________
 
 ## 最近三週
 
-### [1216 — 求助不會因為下機而消失、院方結束體重太早先問護理師、病人可以退出研究；改部署到 Linux 主機的規劃](https://94sh09sh19sh.github.io/hd-docs/latest/weekly/2026-12-16/index.md) · 修訂中
+### [1216 — 求助不會因為下機而消失、院方結束體重太早先問護理師、病人可以退出研究、收案名單做好先關著；改部署到 Linux 主機的規劃](https://94sh09sh19sh.github.io/hd-docs/latest/weekly/2026-12-16/index.md) · 修訂中
 
 進度：
 
@@ -53,7 +53,7 @@ ______________________________________________________________________
 | 要查資料庫蒐集了哪些資料           | [資料字典](https://94sh09sh19sh.github.io/hd-docs/latest/reference/data-dictionary/index.md) — 117 張表 1275 個欄位逐欄說明                                                                                                                                                                                                                                                                                        | 1209 · 修訂中 |
 | 沒有技術背景，想聽懂會議上那些詞   | [這套系統是用什麼蓋的](https://94sh09sh19sh.github.io/hd-docs/latest/reference/tech-stack-explained/index.md)                                                                                                                                                                                                                                                                                                      | 1209 · 修訂中 |
 | 要改外殼 App，或查它與系統怎麼對接 | [病人端外殼 App 契約](https://94sh09sh19sh.github.io/hd-docs/latest/reference/kiosk-shell-contract/index.md) — 外殼在另一個私人 repo，兩邊只靠這一份帶版本號的契約對齊                                                                                                                                                                                                                                             | 1209          |
-| 要動手驗收                         | [完整手動測試手冊](https://94sh09sh19sh.github.io/hd-docs/latest/testing/manual-test-guide/index.md) — 主手冊加迭代 3～53 六十七本分冊，2004 項逐條驗證                                                                                                                                                                                                                                                            | 1209 · 修訂中 |
+| 要動手驗收                         | [完整手動測試手冊](https://94sh09sh19sh.github.io/hd-docs/latest/testing/manual-test-guide/index.md) — 主手冊加迭代 3～53 六十七本分冊，2007 項逐條驗證                                                                                                                                                                                                                                                            | 1209 · 修訂中 |
 | 要進醫院部署                       | [部署手冊](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/index.md) — 目錄分三類：**演練並進院**（一次進院一個任務一冊，主文件簡易版只寫做什麼與怎樣算成功、子文件詳細版；開發機演練與院內正式主機的差異逐步標出）、**離院紀錄**（一次進院一冊，0922 失敗到 1116 讀檔上線五次）、**常備參考**（按未來參考價值排；院內主機現況與未完成事項排第一，安裝包路線排最後）；1117 整套重寫，舊冊號對照在目錄最後 | 1209 · 修訂中 |
 
 ## 需求文件
