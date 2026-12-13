@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1216 — 求助不會因為下機而消失、院方結束體重太早先問護理師；改部署到 Linux 主機的規劃
+    1216 — 求助不會因為下機而消失、院方結束體重太早先問護理師、病人可以退出研究；改部署到 Linux 主機的規劃
   
 
     
@@ -16968,6 +16968,7 @@
 <li><code>HD_EXPORT_DIR</code> 只放設定目錄的 <code>.env</code>，<strong>與備份目錄分開</strong>；啟動時沿用備份目錄的檢查（不在 clone 目錄、網路磁碟或雲端同步資料夾）</li>
 <li>後端與護理端<strong>不得</strong>為取出開任何端點或按鈕；「只能在主機上操作」靠的就是網路上沒有任何地方叫得動它，能登入主機的人一律可信任（DEP-38）</li>
 <li>取出紀錄不由 <code>data-export</code> 寫進資料庫（後端仍是唯一寫入者，DEP-10），寫到<strong>備份目錄</strong>的 <code>export-log.jsonl</code> 由 <code>api</code> 收（1027 實作時由匯出目錄改過來：<code>api</code> 本來就掛備份目錄，它的主機目錄仍只有兩個）</li>
+<li><strong>1214 迭代 53.2 補</strong>：<code>api</code> 另掛假名化對照目錄（<code>${HD_EXPORT_KEY_DIR:-hd-export-keys}:/export-keys</code>，只有這一個，不含匯出目錄），放退出研究排除名單的雜湊金鑰、整人刪除時刪對照表裡那位病人的列。<code>api</code> 本來就握有資料庫全部原值，多看得到對照表不增加風險；HOSP-18 要防的「整個匯出目錄搬走時金鑰跟著走」照舊成立。<code>check:container</code> 准 <code>api</code> 多掛這一個；這個目錄要跟資料庫一起備份（金鑰不見了排除名單就失效）</li>
 <li>映像檔、git repo、文件都不得包含匯出檔、假名化金鑰或對照表（DEP-13）；匯出目錄的實際路徑、核准文號、經手人只在主機上</li>
 <li>步驟寫在部署手冊<a href="../../deployment/ref-data-export/">《取出資料》</a>，同樣內容另見指令的 <code>--help</code> 與每一個輸出包的 <code>讀我.txt</code></li>
 </ul>

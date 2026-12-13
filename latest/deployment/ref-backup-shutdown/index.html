@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    1216 — 求助不會因為下機而消失、院方結束體重太早先問護理師；改部署到 Linux 主機的規劃
+    1216 — 求助不會因為下機而消失、院方結束體重太早先問護理師、病人可以退出研究；改部署到 Linux 主機的規劃
   
 
     
@@ -13775,6 +13775,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#15-研究用的金鑰目錄與原音總量迭代-532-起" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 研究用的金鑰目錄與原音總量（迭代 53.2 起）
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -15775,6 +15786,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#15-研究用的金鑰目錄與原音總量迭代-532-起" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 研究用的金鑰目錄與原音總量（迭代 53.2 起）
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -16051,6 +16073,11 @@
 </ul>
 <h3 id="14-金鑰備份">1.4 金鑰備份<a class="headerlink" href="#14-金鑰備份" title="Permanent link">&para;</a></h3>
 <p>院內 CA、伺服器憑證、APK 簽章金鑰在資料卷 <code>hd-tablet-care-keys</code>，遺失即無法補救（DEP-35）。備份與驗證照《<a href="../ref-tablet/">平板與外殼 App</a>》Y-06，遺失時的還原在同一份第 7 節；1116 時 <code>backups\keys</code> 有兩份（1001、1029）。金鑰備份裡有私鑰，<strong>不得出院、不得寄給開發端</strong>。</p>
+<h3 id="15-研究用的金鑰目錄與原音總量迭代-532-起">1.5 研究用的金鑰目錄與原音總量（迭代 53.2 起）<a class="headerlink" href="#15-研究用的金鑰目錄與原音總量迭代-532-起" title="Permanent link">&para;</a></h3>
+<ul>
+<li>迭代 53.2 起後端也掛研究資料取出的假名化對照目錄（<code>.env</code> 有設 <code>HD_EXPORT_KEY_DIR</code> 就是那個主機目錄，沒設是資料卷 <code>hd-tablet-care-export-keys</code>），裡面多一個 <code>research-exclusion.key</code>：退出研究排除名單的雜湊金鑰。<strong>這個檔不見了，排除名單就失效</strong>（退出的病人會被院方同步又建回來）。這個目錄要跟資料庫一起備份；沒設 <code>HD_EXPORT_KEY_DIR</code> 時不要 <code>docker compose down -v</code></li>
+<li>每週看一次系統管理「資料庫」的「原音總量」「原音近 7 天增加」「原音無損壓縮」三列，記進現況。原音留到 2045-12-31、不做時間型清除；近 7 天增加明顯變大或「排隊」一直不降，告訴開發端</li>
+</ul>
 <h2 id="2-關之前">2. 關之前<a class="headerlink" href="#2-關之前" title="Permanent link">&para;</a></h2>
 <h3 id="s-01-先告訴病房">S-01 先告訴病房<a class="headerlink" href="#s-01-先告訴病房" title="Permanent link">&para;</a></h3>
 <p><strong>做什麼</strong>：找護理長或當班的負責護理師，講清楚四件事：</p>

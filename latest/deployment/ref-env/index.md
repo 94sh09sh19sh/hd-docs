@@ -113,6 +113,7 @@ ______________________________________________________________________
 - 不准放在雲端同步資料夾、網路磁碟機、RAM 磁碟（院內主機的 E 槽就是）、`C:\Users\<帳號>\` 底下的桌面／文件／下載（DEP-21、DEP-37）。
 - `HD_CONFIG_DIR` **不能是 `repo` 底下**：某一次「整個刪掉重新 clone」會把設定一起刪掉（DEP-08）。AI 閘道的 `config.yaml` 放在它底下的 `ai-gateway\`。
 - `HD_EXPORT_DIR` **與備份資料夾分開**：不能是同一個、也不能一個在另一個裡面（備份會送往院內另一台機器，取出檔不該跟著走）；不准放的地方與上面相同，也不在 clone 目錄裡。只掛給一次性的 `data-export`，`api` 碰不到。資料夾不必先建，第一次取出時自動建立；**沒有填的話，每一個 `docker compose` 指令都會停在「請設定 HD_EXPORT_DIR」**。怎麼取資料見《[取出資料](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-data-export/index.md)》。
+- 迭代 53.2 起後端也掛這個目錄（放退出研究排除名單的金鑰），不必另填設定；金鑰檔不見了排除名單就失效，備份與 `down -v` 的注意見《[備份與關機](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-backup-shutdown/index.md)》1.5。
 - `HD_EXPORT_KEY_DIR` 空著不會擋任何指令，換版也不必補；但資料卷會被 `docker compose down -v` 一起刪掉，對照表要長留就填一個主機目錄（院方決定，與 Q-39 一起問）。要填的話不能在匯出目錄裡、不能包著它、不能在備份目錄裡，不准放的地方與上面相同。
 
 ### 1.3 連接埠
