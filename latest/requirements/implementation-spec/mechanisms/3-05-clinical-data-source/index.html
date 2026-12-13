@@ -395,6 +395,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../../weekly/2026-12-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1216 — 求助不會因為下機而消失、院方結束體重太早先問護理師；改部署到 Linux 主機的規劃
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../../weekly/2026-12-09/" class="md-nav__link">
         
   
@@ -823,10 +851,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_16" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_17" >
         
           
-          <label class="md-nav__link" for="__nav_2_16" id="__nav_2_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_17" id="__nav_2_17_label" tabindex="0">
             
   
   
@@ -844,8 +872,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -854,6 +882,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../weekly/2026-12-16-detail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1216 週報之一：細節與過程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -10839,6 +10895,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../testing/iteration-53/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代 53 分冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15579,7 +15663,7 @@
 <tr>
 <td>第 20 欄結束體重</td>
 <td>下機判定</td>
-<td><strong>大於 0 即判定下機</strong>。過了預計結束時間（1007 迭代 17.5 起一律開始後四小時）再加 <code>HOSPITAL_END_CONFIRM_AFTER_MINUTES</code>（預設 60）仍未出現，床位格標示「待確認下機」</td>
+<td><strong>大於 0 即判定下機</strong>。過了預計結束時間（1007 迭代 17.5 起一律開始後四小時）再加 <code>HOSPITAL_END_CONFIRM_AFTER_MINUTES</code>（預設 60）仍未出現，床位格標示「待確認下機」。<strong>1213 迭代 53 起</strong>有綁平板時再判兩條（開始後未滿 <code>DISCHARGE_MIN_MINUTES_AFTER_START</code>、與透析前體重差超過 <code>DISCHARGE_MAX_WEIGHT_DIFF_KG</code>），任一條成立不下機、標「院方已有結束體重，待確認下機」（下表「結束體重的兩道檢查」）</td>
 </tr>
 <tr>
 <td>第 14、15、20、21 欄</td>
@@ -15694,7 +15778,7 @@
 </tbody>
 </table>
 <p>腳本本身不屬於本系統（DEP-04：本系統不得要求主機裝 Python），由使用者照學長的要求改寫、放在主機上。讀檔模式排成新的迭代，<strong>迭代編號與驗收開工時定</strong>（<strong>1110 排成迭代 32，1111 完成</strong>，透析清單與檢驗資料兩支一起，見 4.32；上表與 4.32 不同的以 4.32 為準：讀當天所有段落合起來、資料多舊看狀態檔的 <code>last_success_at</code>、模擬資料靠標記檔擋、立即同步就是馬上重讀一次檔）；開工前要先有答案的：留底的格式、編碼與加不加密、指定資料夾會不會被雲端同步、舊腳本會不會寫同一個檔、腳本寫不寫狀態檔（1108 起腳本與本系統確定在同一台主機）；對本系統各功能的影響與要問的題目見《<a href="../../../../notes/hospital-api-fetch-methods-status/">院方 API 介接之一</a>》第 3、7 節與《<a href="../../../../notes/hospital-api-fetch-methods-questions/">之二</a>》。在那之前迭代 15 的 HTTP 抓取保留不動，院內主機的位址維持空白。</p>
-<p><strong>1205 現況（迭代 40、42、45、46 疊上去的規則）</strong>：</p>
+<p><strong>1205 現況（迭代 40、42、45、46 疊上去的規則；1213 加迭代 53）</strong>：</p>
 <table>
 <thead>
 <tr>
@@ -15743,6 +15827,21 @@
 <td>查詢範圍</td>
 <td><code>GET /clinical-values</code> 加選填 <code>codes</code>、<code>since</code>；趨勢頁只取血色素與適足性，臨床數值頁預設最近 90 天</td>
 <td>4.46</td>
+</tr>
+<tr>
+<td>結束體重的兩道檢查</td>
+<td>有綁平板時，開始後未滿 120 分鐘或與透析前體重差超過 15 公斤（兩個營運參數，體重差只收整數）不解除綁定，療程記待確認的值與原因；護理師「確認下機」或「還在透析」（否決的同一個值不再觸發）；已在等確認的值滿時間也不會自己下機，院方值清掉或改掉時待確認跟著清；沒綁平板的照舊直接完成</td>
+<td>4.53</td>
+</tr>
+<tr>
+<td>平板跟著換床被擋</td>
+<td>兩台平板互為對方目的床就同一交易對調床號；其餘標「平板床號與院方資料不一致」（<code>TABLET_BED_MISMATCH</code>）並寫稽核；有平板時床位問題照標，總覽多帶院方床號</td>
+<td>4.53</td>
+</tr>
+<tr>
+<td>下機時的求助</td>
+<td>同步下機（與手動、逾時兩條路相同）時還沒人接手的求助不取消，標「平板已收回」</td>
+<td>4.53</td>
 </tr>
 </tbody>
 </table>
