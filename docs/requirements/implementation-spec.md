@@ -233,7 +233,9 @@ request to https://binaries.prisma.sh/... failed, reason: getaddrinfo ENOTFOUND 
 | 4.50 | [迭代 50：稽核 G8——測試、工具與結構（1205 新增，1205 完成）](implementation-spec/iterations/4-50-iteration-50.md) |
 | 4.51 | [迭代 51：稽核 G1 帳號那一半——停用與重設、登出清乾淨、總覽螢幕顯示用帳號（1205 新增，1205 程式完成）](implementation-spec/iterations/4-51-iteration-51.md) |
 | 4.52 | [迭代 52：稽核 G1 傳輸加密那一半——護理端改加密傳輸、伺服器憑證到期警示、外殼來源核對（1205 新增，1205 完成）](implementation-spec/iterations/4-52-iteration-52.md) |
+| 4.53 | [迭代 53：稽核 G2——臨床與制度規則（53 求助與院方同步、53.1 計分與設定、53.2 錄音與退出研究；1213 新增，規劃）](implementation-spec/iterations/4-53-iteration-53.md) |
 | 4.54 | [迭代 54：改部署到 Linux 主機——程式、抓取腳本與現場腳本跟上（1213 新增，規劃）](implementation-spec/iterations/4-54-iteration-54.md) |
+| 4.55 | [迭代 55：收案名單——只蒐集收案者的研究資料（1213 新增，規劃，擋在清冊 Q-45）](implementation-spec/iterations/4-55-iteration-55.md) |
 
 ## 5. 每次迭代開始前，Agent 應自我檢查
 
