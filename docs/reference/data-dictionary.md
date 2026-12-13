@@ -1,6 +1,6 @@
 # 血液透析平板照護輔助系統 — 資料字典
 
-**範圍**：目前資料庫實際蒐集的全部資料 — 114 張表、1237 個欄位、50 個 migration（`init`、`iteration3_closed_network`、`iteration4_ai_content`、`iteration5_help_resolution_shifts_baseline`、`iteration6_carousel_file_import`、`iteration7_update_runs`、`iteration9_navigation_content`、`iteration9_help_category_label`、`iteration10_kiosk_foreground`、`iteration12_kiosk_shell_version`、`iteration14_beds`、`iteration15_hospital_api`、`iteration17_marquee_approval`、`iteration17_7_device_targets`、`iteration17_8_nursing_record_format`、`iteration18_rule_engine`、`iteration18_1_rule_gate`、`iteration19_performance_rewards_external`、`iteration20_gamification_existing`、`iteration21_garden_gifts_shared`、`iteration22_mahjong_trends`、`iteration23_memory_album`、`iteration24_seed_bag_visitors`、`iteration25_emergency_quick_view`、`iteration26_1_dashboard_data`、`iteration26_3_handler_declarations`、`iteration27_1_patient_task_timing`、`iteration28_export_runs`、`iteration29_connect_dots`、`iteration30_4_connect_dots_part_b`、`iteration31_connect_dots_norm`、`iteration32_hospital_files`、`iteration32_1_stale_alert_hours`、`iteration33_help_countdown`、`iteration34_push_to_talk`、`iteration35_bedside_transcript`、`iteration36_feedback_form_url`、`iteration38_export_hb_compatible`、`iteration44_nurse_session_activity`、`iteration45_data_guard`、`iteration45_hospital_sync`、`iteration45_ai_game`、`iteration46_query_indexes`、`iteration46_reward_period_counts`、`iteration49_ai_content`、`iteration49_clinical_restrict`、`iteration51_nurse_password_reset`、`iteration53_help_sync`、`iteration53_1_scoring`、`iteration53_1_value_ranges`）
+**範圍**：目前資料庫實際蒐集的全部資料 — 117 張表、1275 個欄位、51 個 migration（`init`、`iteration3_closed_network`、`iteration4_ai_content`、`iteration5_help_resolution_shifts_baseline`、`iteration6_carousel_file_import`、`iteration7_update_runs`、`iteration9_navigation_content`、`iteration9_help_category_label`、`iteration10_kiosk_foreground`、`iteration12_kiosk_shell_version`、`iteration14_beds`、`iteration15_hospital_api`、`iteration17_marquee_approval`、`iteration17_7_device_targets`、`iteration17_8_nursing_record_format`、`iteration18_rule_engine`、`iteration18_1_rule_gate`、`iteration19_performance_rewards_external`、`iteration20_gamification_existing`、`iteration21_garden_gifts_shared`、`iteration22_mahjong_trends`、`iteration23_memory_album`、`iteration24_seed_bag_visitors`、`iteration25_emergency_quick_view`、`iteration26_1_dashboard_data`、`iteration26_3_handler_declarations`、`iteration27_1_patient_task_timing`、`iteration28_export_runs`、`iteration29_connect_dots`、`iteration30_4_connect_dots_part_b`、`iteration31_connect_dots_norm`、`iteration32_hospital_files`、`iteration32_1_stale_alert_hours`、`iteration33_help_countdown`、`iteration34_push_to_talk`、`iteration35_bedside_transcript`、`iteration36_feedback_form_url`、`iteration38_export_hb_compatible`、`iteration44_nurse_session_activity`、`iteration45_data_guard`、`iteration45_hospital_sync`、`iteration45_ai_game`、`iteration46_query_indexes`、`iteration46_reward_period_counts`、`iteration49_ai_content`、`iteration49_clinical_restrict`、`iteration51_nurse_password_reset`、`iteration53_help_sync`、`iteration53_1_scoring`、`iteration53_1_value_ranges`）
 
 **來源**：`apps/api/prisma/schema.prisma`、`apps/api/prisma/migrations/`、`packages/shared/src/constants.ts`、`packages/shared/src/platform.ts`、`packages/shared/src/education.ts`、`packages/shared/src/nursing.ts`、`packages/shared/src/operations.ts`、`packages/shared/src/carousel.ts`、`packages/shared/src/rules.ts`、`packages/shared/src/gamification.ts`、`packages/shared/src/mahjong.ts`、`packages/shared/src/patient-detail.ts`、`packages/shared/src/album.ts`、`packages/shared/src/connect-dots.ts`、`packages/shared/src/performance.ts`、`packages/shared/src/bedside.ts`、`packages/shared/src/data-export.ts`（匯出分類）；1205 迭代 46 起只有後端用的值搬到 `packages/shared/src/server/` 底下的同名檔（`performance.ts`、`rules.ts`、`operations.ts`、`platform.ts`，由 `@hd/shared/server` 匯入），只給舊紀錄還原用的版本字串在 `apps/api/src/modules/content/content-defaults.ts`
 
@@ -8,7 +8,7 @@
 
 ## 摘要
 
-- 目前資料庫實際蒐集的全部資料：114 張表、1237 個欄位、50 個遷移（迭代 27.1 與 32.1 的兩個只改兩個營運參數的值，不動欄位；迭代 36 只在 `operational_settings` 加一欄；迭代 38 只在 `export_runs` 加兩欄；迭代 44 只在 `nurse_sessions` 加一欄；迭代 45 加一張 `dialysis_vital_revisions`、在五張表加七欄、加三個唯一索引，其中兩個是只寫在遷移裡的部分唯一索引；迭代 46 在九張表加 11 個查詢用索引、在 `reward_periods` 加兩欄；迭代 49 在 `education_contents` 加兩欄、`ai_invocations` 加一欄，並把七處臨床紀錄對上層的外鍵由級聯改 `RESTRICT`（重建 5 張表、資料不動）；迭代 51 在 `nurses` 加一欄，另多一個角色 `WALL_DISPLAY`；迭代 53 在 `help_requests` 加兩欄與一個索引、`treatment_sessions` 加四欄、`nursing_records` 加一欄；迭代 53.1 加 `mahjong_table_summaries`、`clinical_value_ranges` 兩張表、在 `reward_periods` 加一欄）；寫的是現況，與 `schema.prisma` 不一致時以後者為準
+- 目前資料庫實際蒐集的全部資料：117 張表、1275 個欄位、51 個遷移（迭代 27.1 與 32.1 的兩個只改兩個營運參數的值，不動欄位；迭代 36 只在 `operational_settings` 加一欄；迭代 38 只在 `export_runs` 加兩欄；迭代 44 只在 `nurse_sessions` 加一欄；迭代 45 加一張 `dialysis_vital_revisions`、在五張表加七欄、加三個唯一索引，其中兩個是只寫在遷移裡的部分唯一索引；迭代 46 在九張表加 11 個查詢用索引、在 `reward_periods` 加兩欄；迭代 49 在 `education_contents` 加兩欄、`ai_invocations` 加一欄，並把七處臨床紀錄對上層的外鍵由級聯改 `RESTRICT`（重建 5 張表、資料不動）；迭代 51 在 `nurses` 加一欄，另多一個角色 `WALL_DISPLAY`；迭代 53 在 `help_requests` 加兩欄與一個索引、`treatment_sessions` 加四欄、`nursing_records` 加一欄；迭代 53.1 加 `mahjong_table_summaries`、`clinical_value_ranges` 兩張表、在 `reward_periods` 加一欄）；寫的是現況，與 `schema.prisma` 不一致時以後者為準
 - 每個欄位兩欄說明：給人看的（在真實世界是什麼、為什麼蒐集）、給 Agent 的（合法值、誰填、動了會踩到什麼）；1027 起每欄多一格「匯出分類」（研究用資料取出時怎麼處理，第三十一章）
 - 第一～五章是核心：帳號與憑證、主檔、排班與綁定、病人自述內容、稽核軌跡
 - 第六章起依迭代分章，從迭代 3 的系統治理一路到第三十四章迭代 35 的床邊對話記錄與護理人員錄音同意，第三十五章是迭代 53.1 的麻將每桌彙總與數值範圍（之後各迭代只加欄位的寫在原表）；迭代 31 的常模對照寫在第二十一章（規則引擎）與第二章（病人的教育年數）
@@ -166,7 +166,7 @@ SQLite 沒有嚴格型別（未使用 STRICT 表），欄位可以塞進任何�
 
 ## 二、主檔
 
-### `patients` — 病人（13 欄）
+### `patients` — 病人（19 欄；1214 迭代 53.2 加六欄）
 
 **蒐集的意義**：綁定、排班、症狀回報、求助全部要指向一個明確的病人。這張表刻意**只存識別與基本人口學資料，不存臨床數值**。院方提供的少數臨床數值（理想體重、Kt/V 等）另存於第七類的 `clinical_values`，每一筆都帶資料時間與來源批次。
 
@@ -185,6 +185,12 @@ SQLite 沒有嚴格型別（未使用 STRICT 表），欄位可以塞進任何�
 | `education_years` | `INT?` | （1028 迭代 31）**教育年數**。連點成畫常模對照依年齡與教育程度分組，院方資料沒有這一欄，由護理端在病人趨勢「判斷輔助」那張卡登記 | 0～30 的整數，空值＝沒填。只有常模對照讀它（`RulesService.loadContext`）；沒填時，分教育程度的年齡組不比對。院方資料同步不碰這一欄。每一次登記寫 `PATIENT_EDUCATION_UPDATED`（前後的值）；已經比對過的那一則不改（比對時的值留在 `rule_evaluation_inputs`） | 準識別 |
 | `education_updated_by_id` | `TEXT?` → `nurses` | （迭代 31）最近一次登記教育年數的人 | `ON DELETE NO ACTION`。以 `ADD COLUMN … REFERENCES` 加上，不重建表 | 一般 |
 | `education_updated_at` | `TS?` | （迭代 31）最近一次登記教育年數的時間 | 清掉教育年數也會更新這兩欄 | 一般 |
+| `research_status` | `TEXT` | （1214 迭代 53.2，IRB 送審稿 v3）研究參與：參與中或已退出 | `ResearchStatus`：`ACTIVE`（預設）／`WITHDRAWN`。已退出的平板配不上、錄音同意登記不了、人工輸入與檔案匯入擋，院方同步看排除名單跳過 | 一般 |
+| `research_withdrawn_at` | `TS?` | （迭代 53.2）退出研究的時間 | | 一般 |
+| `research_withdrawal_choice` | `TEXT?` | （迭代 53.2）退出時選的：保留供分析或刪除可識別資料 | `ResearchWithdrawalChoice`：`RETAIN`／`DELETE`；選刪除後 24 小時內取消會改成 `RETAIN` | 一般 |
+| `research_withdrawn_by_id` | `TEXT?` | （迭代 53.2）誰登記退出的 | 護理端帳號的識別碼（`research:withdraw` 權限）；**不設外鍵** | 一般 |
+| `research_withdrawal_reason` | `TEXT?` | （迭代 53.2）退出的原因或依據 | 護理端填，2～500 字 | 自由文字 |
+| `erasure_due_at` | `TS?` | （迭代 53.2）選刪除、預定執行整人刪除的時間 | 登記後 24 小時；取消就清掉；有索引，排程 `patient-erasure` 每分鐘找到期的。執行時這一列連同所有關聯一起刪（見第三十六章墓碑） | 一般 |
 | `created_at` | `TS` | 建檔時間 | 見共通欄位 | 一般 |
 | `updated_at` | `TS` | 最後修改時間 | 見共通欄位 | 一般 |
 
@@ -410,7 +416,7 @@ SQLite 沒有嚴格型別（未使用 STRICT 表），欄位可以塞進任何�
 | `actor_type` | `TEXT` | 動作是誰做的類型：護理人員、系統自動、平板，或（迭代 15）院方資料同步 | 合法值 `NURSE` / `SYSTEM` / `DEVICE` / `HOSPITAL_SYNC`（`AuditActorType`）。逾時自動失效、每日排程備份這類事件是 `SYSTEM`；院方 API 自動建立病人、排班、開始療程、接上平板、下機、寫入數值是 `HOSPITAL_SYNC`，`actor_label` 為「院方資料同步」——**同一件事不論誰做都是同一個動作代號，靠這一欄分辨人與同步**（SRS FR-S15） | 一般 |
 | `actor_nurse_id` | `TEXT?` | 若是護理人員操作，是哪一位 | 外鍵 → `nurses.id`，`ON DELETE NO ACTION`，有索引。`actor_type` 非 `NURSE` 時為 NULL | 一般 |
 | `actor_label` | `TEXT` | **操作者當下的識別字串**，例如「N001（王小明）」。即使這個帳號日後改名或停用，軌跡上仍看得到當時是誰 | **必填**，冗餘欄位。實際格式：護理師 `工作ID（顯示名稱）`、系統 `SYSTEM`、平板 `平板 序號`（見 `audit.service.ts`）。⛔ 不要改成從 `nurses` join 出來 — 冗餘正是重點 | 直接識別 |
-| `action` | `TEXT` | 做了什麼動作，例如「裝置綁定」「登入失敗」「開啟功能開關」「資料庫線上備份」 | 合法值 1213（迭代 53.1）時 **191 個**，全部定義在 `AuditAction`，中文對照在 `AUDIT_ACTION_LABELS`；下面只列部分迭代新增的，其餘寫在各章，完整清單以 `AuditAction` 為準。迭代 53.1 新增 1 個：`CLINICAL_VALUE_RANGE_UPDATED`（調整數值範圍，內文寫數值、哪一組、前後範圍與理由，清掉設定時加「清掉設定，回到預設」；清冊 Q-43 第 4 題）；另外迭代 53.1 的臨時密碼過期照舊寫 `NURSE_LOGIN_FAILED`、建立與已計分期間重疊的觀察期照舊寫 `REWARD_PERIOD_OPENED`（內文加重疊的期名）。迭代 53 新增 6 個：`HELP_REQUEST_BINDING_RELEASED`（求助沒人接手時平板已收回，留在清單上，稽核 CARE-04）、`HELP_REQUEST_REMINDED`（沒人接手太久、伺服器重送一次提醒，內文寫等了幾秒、門檻與當時的護理端串流條數，稽核 CARE-10）、`NURSING_RECORD_VOIDED`、`NURSING_RECORD_RESTORED`（求助結果補改時草稿作廢與恢復，稽核 CARE-07）、`HOSPITAL_DISCHARGE_HELD`（院方已有結束體重、先不下機等確認）、`HOSPITAL_DISCHARGE_OVERRULED`（護理師按「還在透析」否決那個值），後兩個是稽核 HOSP-07；另外迭代 53 的平板對調床號照舊寫 `DEVICE_BED_CHANGED`、床號不一致照舊寫 `HOSPITAL_AUTO_BIND_SKIPPED`（稽核 HOSP-11）。迭代 49 新增 2 個：`EDUCATION_CONTENT_WITHDRAWN`（撤下衛教內容（病人端不再顯示），稽核 AI-07）、`PATIENT_MRN_LOOKALIKE`（病歷號寫法不同但可能是同一位病人，稽核 HOSP-15：病歷號正規化——去空白、轉大寫、純數字去前導零——後與另一位病人相同而原字串不同，建病人主檔時發現或院方資料因此對不到唯一一位；只寫病人識別碼與情形，不寫病歷號）。迭代 51 新增 3 個：`NURSE_SUSPENDED`（停用帳號）、`NURSE_REACTIVATED`（恢復停用的帳號）、`NURSE_PASSWORD_RESET_BY_MANAGER`（替他人重設密碼，不記密碼），稽核 SEC-03。另外迭代 49 的對外報表核准時跨報表比對擋下，照舊寫 `EXTERNAL_REPORT_APPROVED`、`outcome` 為 `FAILURE`（稽核 GAME-10）。迭代 48 新增 2 個：`ACCESS_DENIED`（存取被拒（權限不足或唯讀角色））、`DEVICE_AUTH_FAILED`（平板身分驗證失敗），記的是被守衛擋下的嘗試、`outcome` 為 `FAILURE`，有節流（不是每一次都一筆），`target` 不記實際網址。迭代 3 新增 8 個：`FEATURE_FLAG_ENABLED` `FEATURE_FLAG_DISABLED` `FEATURE_FLAG_CHANGE_REJECTED` `DATABASE_BACKUP_CREATED` `CLINICAL_VALUES_IMPORTED` `CLINICAL_VALUES_IMPORT_REJECTED` `AI_INVOKED` `AI_INVOCATION_BLOCKED`。迭代 4 新增 12 個：`EDUCATION_CONTENT_REQUESTED` `EDUCATION_CONTENT_APPROVED` `EDUCATION_CONTENT_REJECTED` `EDUCATION_CONTENT_COMPLETED` `QUIZ_SUBMITTED` `FEEDBACK_SUBMITTED` `NURSING_RECORD_CREATED` `NURSING_RECORD_DRAFT_REQUESTED` `NURSING_RECORD_SIGNED` `ADEQUACY_CALCULATED` `SOP_QUERIED` `AI_JOB_FAILED`。迭代 5 新增 14 個：`HELP_REQUEST_ARRIVED` `HELP_FOLLOW_UP_CREATED` `HELP_FOLLOW_UP_CLOSED` `HELP_RESOLUTION_OPTION_UPDATED` `OPERATIONAL_SETTING_UPDATED` `NURSE_SHIFT_CREATED` `NURSE_SHIFT_CANCELLED` `NURSE_SHIFT_REJECTED_LABOUR_RULE` `NURSE_SHIFTS_IMPORTED` `NURSE_SHIFTS_IMPORT_REJECTED` `SHIFT_BEDS_ASSIGNED` `SHIFT_CHANGE_REQUESTED` `SHIFT_CHANGE_DECIDED` `BASELINE_MEASUREMENT_RECORDED`。其中 `NURSE_SHIFT_REJECTED_LABOUR_RULE` 與 `NURSE_SHIFTS_IMPORT_REJECTED` 記的是**被擋下的嘗試**，`outcome` 為 `FAILURE`——事後檢討「那週的班為什麼排不出來」時，看得到系統擋了幾次、擋的是哪一條。有索引。⛔ 新增功能時**必須**在 `@hd/shared` 補上識別字與中文標籤，不可直接寫死字串 | 一般 |
+| `action` | `TEXT` | 做了什麼動作，例如「裝置綁定」「登入失敗」「開啟功能開關」「資料庫線上備份」 | 合法值 1214（迭代 53.2）時 **196 個**，全部定義在 `AuditAction`，中文對照在 `AUDIT_ACTION_LABELS`；下面只列部分迭代新增的，其餘寫在各章，完整清單以 `AuditAction` 為準。迭代 53.1 新增 1 個：`CLINICAL_VALUE_RANGE_UPDATED`（調整數值範圍，內文寫數值、哪一組、前後範圍與理由，清掉設定時加「清掉設定，回到預設」；清冊 Q-43 第 4 題）；另外迭代 53.1 的臨時密碼過期照舊寫 `NURSE_LOGIN_FAILED`、建立與已計分期間重疊的觀察期照舊寫 `REWARD_PERIOD_OPENED`（內文加重疊的期名）。迭代 53 新增 6 個：`HELP_REQUEST_BINDING_RELEASED`（求助沒人接手時平板已收回，留在清單上，稽核 CARE-04）、`HELP_REQUEST_REMINDED`（沒人接手太久、伺服器重送一次提醒，內文寫等了幾秒、門檻與當時的護理端串流條數，稽核 CARE-10）、`NURSING_RECORD_VOIDED`、`NURSING_RECORD_RESTORED`（求助結果補改時草稿作廢與恢復，稽核 CARE-07）、`HOSPITAL_DISCHARGE_HELD`（院方已有結束體重、先不下機等確認）、`HOSPITAL_DISCHARGE_OVERRULED`（護理師按「還在透析」否決那個值），後兩個是稽核 HOSP-07；另外迭代 53 的平板對調床號照舊寫 `DEVICE_BED_CHANGED`、床號不一致照舊寫 `HOSPITAL_AUTO_BIND_SKIPPED`（稽核 HOSP-11）。迭代 49 新增 2 個：`EDUCATION_CONTENT_WITHDRAWN`（撤下衛教內容（病人端不再顯示），稽核 AI-07）、`PATIENT_MRN_LOOKALIKE`（病歷號寫法不同但可能是同一位病人，稽核 HOSP-15：病歷號正規化——去空白、轉大寫、純數字去前導零——後與另一位病人相同而原字串不同，建病人主檔時發現或院方資料因此對不到唯一一位；只寫病人識別碼與情形，不寫病歷號）。迭代 51 新增 3 個：`NURSE_SUSPENDED`（停用帳號）、`NURSE_REACTIVATED`（恢復停用的帳號）、`NURSE_PASSWORD_RESET_BY_MANAGER`（替他人重設密碼，不記密碼），稽核 SEC-03。另外迭代 49 的對外報表核准時跨報表比對擋下，照舊寫 `EXTERNAL_REPORT_APPROVED`、`outcome` 為 `FAILURE`（稽核 GAME-10）。迭代 48 新增 2 個：`ACCESS_DENIED`（存取被拒（權限不足或唯讀角色））、`DEVICE_AUTH_FAILED`（平板身分驗證失敗），記的是被守衛擋下的嘗試、`outcome` 為 `FAILURE`，有節流（不是每一次都一筆），`target` 不記實際網址。迭代 3 新增 8 個：`FEATURE_FLAG_ENABLED` `FEATURE_FLAG_DISABLED` `FEATURE_FLAG_CHANGE_REJECTED` `DATABASE_BACKUP_CREATED` `CLINICAL_VALUES_IMPORTED` `CLINICAL_VALUES_IMPORT_REJECTED` `AI_INVOKED` `AI_INVOCATION_BLOCKED`。迭代 4 新增 12 個：`EDUCATION_CONTENT_REQUESTED` `EDUCATION_CONTENT_APPROVED` `EDUCATION_CONTENT_REJECTED` `EDUCATION_CONTENT_COMPLETED` `QUIZ_SUBMITTED` `FEEDBACK_SUBMITTED` `NURSING_RECORD_CREATED` `NURSING_RECORD_DRAFT_REQUESTED` `NURSING_RECORD_SIGNED` `ADEQUACY_CALCULATED` `SOP_QUERIED` `AI_JOB_FAILED`。迭代 5 新增 14 個：`HELP_REQUEST_ARRIVED` `HELP_FOLLOW_UP_CREATED` `HELP_FOLLOW_UP_CLOSED` `HELP_RESOLUTION_OPTION_UPDATED` `OPERATIONAL_SETTING_UPDATED` `NURSE_SHIFT_CREATED` `NURSE_SHIFT_CANCELLED` `NURSE_SHIFT_REJECTED_LABOUR_RULE` `NURSE_SHIFTS_IMPORTED` `NURSE_SHIFTS_IMPORT_REJECTED` `SHIFT_BEDS_ASSIGNED` `SHIFT_CHANGE_REQUESTED` `SHIFT_CHANGE_DECIDED` `BASELINE_MEASUREMENT_RECORDED`。其中 `NURSE_SHIFT_REJECTED_LABOUR_RULE` 與 `NURSE_SHIFTS_IMPORT_REJECTED` 記的是**被擋下的嘗試**，`outcome` 為 `FAILURE`——事後檢討「那週的班為什麼排不出來」時，看得到系統擋了幾次、擋的是哪一條。有索引。⛔ 新增功能時**必須**在 `@hd/shared` 補上識別字與中文標籤，不可直接寫死字串 | 一般 |
 | `target_type` | `TEXT?` | 這個動作作用在哪一種東西上，例如帳號、綁定紀錄、功能開關 | 實際使用的值：`'Nurse'`、`'DeviceBinding'`、`'FeatureFlag'`、`'BackupRun'`、`'ClinicalValueImport'`、`'AiInvocation'`，迭代 4 起另有 `'AiJob'`、`'EducationContent'`、`'QuizAttempt'`、`'FeedbackResponse'`、`'NursingRecord'`、`'AdequacyCalculation'`、`'SopQuery'`，迭代 5 起另有 `'HelpRequestFollowUp'`、`'HelpResolutionOption'`、`'OperationalSetting'`、`'NurseShift'`、`'NurseShiftImport'`、`'ShiftChangeRequest'`、`'BaselineMeasurement'` 等（模型名，PascalCase）。⚠️ **未以常數約束**，屬已知粗糙處 | 一般 |
 | `target_id` | `TEXT?` | 作用目標的識別碼 | 與 `target_type` 成對使用。刻意不設外鍵 — 目標可能跨多張表。功能開關的 `target_id` 是開關識別字（如 `AI_FEATURES`），不是 UUID；班表匯入被拒時是上傳的檔名。匯出登記為一般，但迭代 45（HOSP-04）起列在 `EXPORT_ID_OR_FREE_TEXT`：值是 UUID 照一般換代號，不是 UUID 時假名化級比照自由文字（第三十一章） | 一般 |
 | `patient_id` | `TEXT?` | **這個動作牽涉到哪一位病人**。SRS 4.1「為哪一位病人」對應的欄位 | 外鍵 → `patients.id`，`ON DELETE NO ACTION`，有索引。與病人無關的動作（如護理師登入）為 NULL | 一般 |
@@ -2320,7 +2326,7 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 
 **蒐集的意義**：1124 迭代 34（SRS FR-P20、FR-N22、FR-S20；實作規格書 4.34；《[緊急求助的語音說明](../notes/emergency-voice-help.md)》第 3.2、5、7 節）。「其他」兩類求助送出之後，病人可以按住說話，轉寫接進那一則的說明。**這是本系統第一次收可識別的聲音**：原音認得出是誰，屬個資法的特種個資範圍；錄音前要有病人的同意登記，**原音轉寫完不刪**（1110 醫師：之後訓練透析場景的台語語音模型），留存與研究用途照《資料庫使用規範》8.2 與清冊 Q-39。轉寫的字同時寫進 `help_requests.message`（說明），所以那一欄也可能是病人說的話。
 
-### `speech_consents` — 錄音同意登記（8 欄）
+### `speech_consents` — 錄音同意登記（9 欄；1214 迭代 53.2 加一欄）
 
 一位病人同時只有一份有效的（`withdrawn_at` 為空）；撤回後再簽是新的一列，舊的照留。**迭代 45（稽核 DATA-05）起由資料庫擋**：部分唯一索引 `speech_consents_one_active_per_patient`，`patient_id` 在 `withdrawn_at` 為空時唯一（Prisma 的 schema 寫不出 `WHERE`，只寫在遷移裡）；登記在交易內先查再寫，撞到索引當作已登記，撤回會撤掉全部有效列。遷移加索引前先清重複：留最新登記的那一列，較舊的標成撤回（撤回時間與撤回人取最新那一列的登記時間與登記人）。
 
@@ -2334,8 +2340,9 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | `registered_at` | `TS` | 登記的時間 | 預設現在 | 一般 |
 | `withdrawn_at` | `TS?` | 撤回的時間 | 撤回之後首頁不畫按鈕、錄音端點回 403；**已收的不刪**（照同意書寫的處理） | 一般 |
 | `withdrawn_by_id` | `TEXT?` → `nurses` | 誰登記撤回的 | | 一般 |
+| `withdraw_recordings` | `TEXT?` | （1214 迭代 53.2，清冊 Q-41）撤回時選的已錄錄音處理 | `RecordingDisposition`：`DELETE`（沒選就是這個）／`KEEP`；迭代 53.2 以前撤回的是空 | 一般 |
 
-### `help_voice_recordings` — 按住說話，每按一次一列（20 欄）
+### `help_voice_recordings` — 按住說話，每按一次一列（23 欄；1214 迭代 53.2 加三欄）
 
 | 欄位 | 型別 | 給人看的說明 | 給 Agent 的說明 | 匯出分類 |
 |---|---|---|---|---|
@@ -2358,6 +2365,9 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | `lexicon_hits` | `TEXT?` | 詞庫命中的詞 | JSON 陣列；沒有命中為空 | 一般 |
 | `transcribed_at` | `TS?` | 轉寫完成的時間 | `DONE`、`NO_SPEECH` 才有 | 一般 |
 | `failure_reason` | `TEXT?` | 失敗原因 | 給系統管理看，不含音訊與字（例如「語音閘道回 502」「平板沒有送出『放開』」） | 一般 |
+| `erased_at` | `TS?` | （1214 迭代 53.2）原音、逐字稿刪掉的時間 | 撤回錄音同意時選刪除、或病人事後要求刪這一則；有值時段落、句子、壓縮檔已刪，轉寫與模型那幾欄已清空，這一列只留誰、何時 | 一般 |
+| `erased_by_id` | `TEXT?` | （迭代 53.2）誰刪的 | 護理端帳號的識別碼；**不設外鍵**（只加欄，不重建這張表） | 一般 |
+| `erase_reason` | `TEXT?` | （迭代 53.2）為什麼刪 | `RecordingEraseReason`：`CONSENT_WITHDRAWN` 撤回同意時選刪除、`PATIENT_REQUEST` 病人要求刪這一則 | 一般 |
 | `updated_at` | `TS` | 最後更新 | | 一般 |
 
 ### `help_voice_chunks` — 原音，一秒一段（6 欄）
@@ -2413,7 +2423,7 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | `withdrawn_at` | `TS?` | 撤回的時間 | 撤回之後這位負責的床不再錄；**已收的不刪**（照同意書寫的處理） | 一般 |
 | `withdrawn_by_id` | `TEXT?` → `nurses` | 誰登記撤回的 | | 一般 |
 
-### `bedside_recordings` — 床邊對話記錄，每一則求助最多一列（26 欄）
+### `bedside_recordings` — 床邊對話記錄，每一則求助最多一列（29 欄；1214 迭代 53.2 加三欄）
 
 | 欄位 | 型別 | 給人看的說明 | 給 Agent 的說明 | 匯出分類 |
 |---|---|---|---|---|
@@ -2441,6 +2451,9 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | `processed_at` | `TS?` | 整段處理完的時間 | | 一般 |
 | `failure_reason` | `TEXT?` | 失敗原因 | 給系統管理看，不含音訊與字 | 一般 |
 | `discarded_at` | `TS?` | 病人按不要記錄的時間 | 有值時狀態一定是 `DISCARDED`，子表已清空 | 一般 |
+| `erased_at` | `TS?` | （1214 迭代 53.2）原音、逐字稿刪掉的時間 | 撤回錄音同意時選刪除、或病人事後要求刪這一則；有值時段落、句子、壓縮檔已刪，轉寫與模型那幾欄已清空，這一列只留誰、何時 | 一般 |
+| `erased_by_id` | `TEXT?` | （迭代 53.2）誰刪的 | 護理端帳號的識別碼；**不設外鍵**（只加欄，不重建這張表） | 一般 |
+| `erase_reason` | `TEXT?` | （迭代 53.2）為什麼刪 | `RecordingEraseReason`：`CONSENT_WITHDRAWN` 撤回同意時選刪除、`PATIENT_REQUEST` 病人要求刪這一則 | 一般 |
 | `created_at` | `TS` | 建立時間 | 預設現在 | 一般 |
 | `updated_at` | `TS` | 最後更新 | | 一般 |
 
@@ -2540,6 +2553,62 @@ FR-S11、SRS 附錄 C。**這一類的每一張表都是為了同一件事：讓
 | `created_at` | `TS` | 建立時間 | 預設現在 | 一般 |
 
 取出登記歸「系統設定」。
+
+## 三十六、原音壓縮、排除名單與整人刪除（迭代 53.2）
+
+**蒐集的意義**：三張表都是 1214 迭代 53.2（實作規格書 4.53.2，IRB 送審稿 v3）。研究資料留到 2045-12-31、不做時間型清除，所以原音改成無損壓縮省空間；病人可以退出研究，退出的病歷號以有金鑰雜湊記在排除名單、院方同步跳過；選刪除的整人刪除後只留一列無識別紀錄。整人刪除逐表照 `packages/shared/src/patient-erasure.ts` 的清單（`npm run check:erasure` 守門）。
+
+### `voice_audio_archives` — 原音無損壓縮檔（13 欄；1214 迭代 53.2，稽核 AI-09、DATA-O5）
+
+一則錄音（按住說話一次，或一則床邊對話）一列。背景工作把一秒一段合併成整段、壓成 FLAC，**解回來與原 PCM 逐位元組相同（SHA-256、MD5 也相同）才寫這一列並刪掉原本的段落**（同一個交易）；壓不成的記一列 `FAILED`、段落照留、不重試。組裝整段原音時先讀這裡、沒有才讀段落。
+
+| 欄位 | 型別 | 給人看的說明 | 給 Agent 的說明 | 匯出分類 |
+|---|---|---|---|---|
+| `id` | `TEXT` | 內部識別碼 | 主鍵 | 一般 |
+| `help_voice_recording_id` | `TEXT?` → `help_voice_recordings` | 哪一次按住說話 | 唯一；`ON DELETE CASCADE`；與 `bedside_recording_id` 只有一個有值 | 一般 |
+| `bedside_recording_id` | `TEXT?` → `bedside_recordings` | 哪一則床邊對話 | 唯一；`ON DELETE CASCADE` | 一般 |
+| `patient_id` | `TEXT` → `patients` | 哪一位病人 | `ON DELETE NO ACTION`，有索引 | 一般 |
+| `status` | `TEXT` | 壓好了或沒壓成 | `DONE`（段落已刪）／`FAILED`（段落照留） | 一般 |
+| `format` | `TEXT` | 格式 | `FLAC`（16 位元、單聲道、無損） | 一般 |
+| `sample_rate` | `INT` | 取樣率 | 16000；失敗的是 0 | 一般 |
+| `pcm_bytes` | `INT` | 壓縮前的大小（位元組） | 整段 PCM（床邊對話缺號的秒補靜音，同組裝） | 一般 |
+| `compressed_bytes` | `INT` | 壓縮後的大小 | `DEFAULT 0`；系統狀態的原音總量用它 | 一般 |
+| `pcm_sha256` | `TEXT?` | 整段 PCM 的雜湊 | 十六進位；解回來比對用 | 一般 |
+| `audio` | `BLOB?` | 壓縮後的原音 | **直接識別**（聲音認得出是誰）；失敗的是空 | 直接識別 |
+| `failure_reason` | `TEXT?` | 沒壓成的原因 | 給系統管理看，不含音訊 | 一般 |
+| `created_at` | `TS` | 建立時間 | 預設現在，有索引 | 一般 |
+
+取出登記歸「病人自述」（與段落同一類）。
+
+### `research_exclusions` — 退出研究的排除名單（4 欄；1214 迭代 53.2）
+
+**只有雜湊，沒有明文病歷號**。金鑰在研究用的金鑰目錄（容器裡 `/export-keys`），不在資料庫裡；金鑰檔不見了名單就失效，那個目錄要跟資料庫一起備份。
+
+| 欄位 | 型別 | 給人看的說明 | 給 Agent 的說明 | 匯出分類 |
+|---|---|---|---|---|
+| `id` | `TEXT` | 內部識別碼 | 主鍵 | 一般 |
+| `mrn_hash` | `TEXT` UNIQUE | 病歷號的有金鑰雜湊 | HMAC-SHA256（病歷號正規化後：去空白、轉大寫、純數字去前導零）；院方同步、檢驗讀檔、新增病人先比對 | 刻意不取 |
+| `key_fingerprint` | `TEXT` | 用哪一把金鑰算的 | 金鑰 SHA-256 的前 8 碼，算不回金鑰 | 一般 |
+| `created_at` | `TS` | 加進名單的時間 | 預設現在 | 一般 |
+
+取出登記歸「系統設定」；雜湊兩級都清空（有金鑰的人拿它對得回病歷號，對分析也沒有用）。
+
+### `patient_erasure_tombstones` — 整人刪除後的無識別紀錄（8 欄；1214 迭代 53.2）
+
+**沒有病人識別碼、病歷號、姓名**。退出研究選刪除、滿 24 小時執行完寫一列。
+
+| 欄位 | 型別 | 給人看的說明 | 給 Agent 的說明 | 匯出分類 |
+|---|---|---|---|---|
+| `id` | `TEXT` | 內部識別碼 | 主鍵 | 一般 |
+| `withdrawn_at` | `TS` | 退出研究的時間 | | 一般 |
+| `erased_at` | `TS` | 刪除執行的時間 | 有索引 | 一般 |
+| `registered_by_id` | `TEXT?` | 誰登記退出的 | 護理端帳號（護理師，不是病人）；不設外鍵 | 一般 |
+| `executed_by` | `TEXT` | 誰執行的 | `SYSTEM`（排程 `patient-erasure`） | 一般 |
+| `table_counts` | `TEXT` | 刪了哪幾張表各幾列 | JSON 物件（表名 → 列數）；`audit_logs` 是去識別的列數 | 一般 |
+| `mapping_rows_removed` | `INT?` | 研究資料取出的假名化對照表刪了幾列 | 沒有對照目錄時是空 | 一般 |
+| `mapping_note` | `TEXT?` | 對照表那一步的說明 | 例如「看了 N 份對照表」、出錯時寫要手動清 | 自由文字 |
+
+取出登記歸「稽核」。
 
 ## 附錄 A：資料不流向哪裡
 
