@@ -15995,7 +15995,7 @@ npm<span class="w"> </span>run<span class="w"> </span>docs:freeze<span class="w"
 </code></pre></div>
 <p><code>docs:freeze</code> 會掃過所有文件的版本歷程，找出鏡像上（以遠端的 tag 為準）還沒有同名 tag 的週次建出來。已經存在的一律不動，它只會印一行「凍結版已存在，不動」；上次推送失敗、只留在本機的 tag 會自動重推。2026-12-05 起，待建的超過一週、比最新凍結版還早、或 <code>docs/</code> 還沒同步到鏡像，都會中止並說明，照提示只建最新那一週。</p>
 <p>不確定會做什麼就先看：<code>npm run docs:freeze -- --dry-run</code>。只想處理某一週：<code>npm run docs:freeze -- 0916</code>。</p>
-<p>凍結版建好之後<strong>再跑一次 <code>npm run docs:sync</code></strong>：版本歷程第一欄的週次，要等該週凍結版真的存在，同步時才會換成連結；還不存在的維持純文字，不留死連結。</p>
+<p><strong>等凍結版建好</strong>（一兩分鐘，<code>…/hd-docs/&lt;週次&gt;/</code> 打得開）之後<strong>再跑一次 <code>npm run docs:sync</code></strong>，太早跑會把還在排隊的凍結版建站擠掉：版本歷程第一欄的週次，要等該週凍結版真的存在，同步時才會換成連結；還不存在的維持純文字，不留死連結。</p>
 <h4 id="7-commit">7. Commit<a class="headerlink" href="#7-commit" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>docs<span class="w"> </span>docs-site<span class="w"> </span>scripts<span class="w"> </span>package.json<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"docs: 週報 0916"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>push
 </code></pre></div>
@@ -16020,6 +16020,11 @@ npm<span class="w"> </span>run<span class="w"> </span>docs:freeze<span class="w"
 <td>凍結版的內容是舊的</td>
 <td>先跑了 <code>docs:freeze</code> 才跑 <code>docs:sync</code></td>
 <td>順序一律是先 sync 再 freeze。腳本會擋下沒同步就凍結的情況，但別靠它</td>
+</tr>
+<tr>
+<td>定版後凍結版打不開（404），但週次 tag 在</td>
+<td><code>docs:freeze</code> 之後馬上又 <code>docs:sync</code>。建站排隊只留最後一個，凍結版那次被取消</td>
+<td>照 tag 重建：<code>gh workflow run docs.yml -R 94sh09sh19sh/hd-docs --ref refs/tags/&lt;週次&gt;</code>，一次一週。2026-12-26 用這個做法補了 0923～1209 之間的 8 週</td>
 </tr>
 <tr>
 <td>週次 tag 打錯了</td>
