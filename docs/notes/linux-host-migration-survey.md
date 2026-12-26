@@ -242,6 +242,6 @@ Get-ChildItem C:\hd, C:\API_Fetch | Select-Object FullName; Get-ChildItem $env:U
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
-| 1223 | 2026-12-23 | 首次定版。1213 新增：第六次進院的主機狀態蒐集清單——新主機 47 條只看不改的指令（LH-01～LH-47）、舊主機搬遷前要抄的 9 項（WH-01～WH-09），不印病人資料、拍照帶回、兩條要先徵得同意；LH-37 改成對一下確實是學長那一台；LH-47 標不必做（已定不裝 Claude Code）；資料不搬：WH-07 不必做、LH-29 不當閘門，WH-02、WH-03 改用途 |
+| [1223](https://94sh09sh19sh.github.io/hd-docs/1223/notes/linux-host-migration-survey/) | 2026-12-23 | 首次定版。1213 新增：第六次進院的主機狀態蒐集清單——新主機 47 條只看不改的指令（LH-01～LH-47）、舊主機搬遷前要抄的 9 項（WH-01～WH-09），不印病人資料、拍照帶回、兩條要先徵得同意；LH-37 改成對一下確實是學長那一台；LH-47 標不必做（已定不裝 Claude Code）；資料不搬：WH-07 不必做、LH-29 不當閘門，WH-02、WH-03 改用途 |
 
 [← 回上層文件](linux-host-migration.md)　[← 回其他文件總表](index.md)　[← 回進度首頁](../index.md)
