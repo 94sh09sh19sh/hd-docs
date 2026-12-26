@@ -15890,7 +15890,7 @@
 <td><code>.env</code> 與備份誰讀得到</td>
 <td>能登入主機的人一律可信任（DEP-38）</td>
 <td>多人共用：<code>.env</code> 設成只有部署帳號讀得到；<code>docker</code> 群組的成員等於管理員，讀得到資料卷</td>
-<td><code>LH-04</code> 看誰在 <code>docker</code> 群組；DEP-38 重新評估（第 4 節）</td>
+<td><code>LH-04</code> 看有幾個帳號、誰在 <code>docker</code> 群組；1227 先當作跟舊主機一樣只有一個共用帳號，那就照舊「能登入的人一律可信任」；DEP-38 看過再定（第 4 節）</td>
 </tr>
 <tr>
 <td>9</td>
@@ -15973,6 +15973,7 @@
 <li>把擁有者設成別人的編號要 <code>sudo</code>，所以建目錄那一次要有 <code>sudo</code>，或請主機管理者代做（G2）</li>
 </ul>
 <p>這原本是照 Linux 的權限規則推出來的做法；<strong>1214 迭代 54A 在開發機的 Linux 環境驗過</strong>：備份寫得進去、主機上編號 1000 的人讀不到，上層目錄放寬成 755 就讀得到（上層 750 是關鍵）；部署帳號也讀不到 <code>backups</code>，送往另一台機器要 root 或 <code>sudo</code>。透析清單資料夾由抓取腳本以部署帳號寫，<code>api</code> 以附加群組讀（<code>.env</code> 的 <code>HD_HOSPITAL_FILES_GID</code>，之二第 2 節）。寫進部署手冊的 Linux 版時照這樣寫。</p>
+<p><strong>1227</strong>：新主機先當作只有一個共用帳號，部署帳號就是它（<code>LQ-02</code>）。它的編號多半就是 1000，這時上面防的「另一個編號 1000 的人」不存在，部署帳號自己也讀得到 <code>backups</code>，<code>HD_HOSPITAL_FILES_GID</code> 留空；目錄權限照樣設，日後多開帳號才擋得住。<code>LH-04</code> 看到不只一個帳號，就照本節原本的做法。</p>
 <h2 id="3-不必改照搬的">3. 不必改、照搬的<a class="headerlink" href="#3-不必改照搬的" title="Permanent link">&para;</a></h2>
 <ul>
 <li>容器裡的路徑與服務之間的網址（<code>/data</code>、<code>/backups</code>、<code>/keys</code>、<code>/config</code>，以及用服務名稱的位址）</li>

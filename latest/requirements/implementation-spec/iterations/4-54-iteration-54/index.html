@@ -15922,7 +15922,7 @@
 <li>程式邏輯與設定值不改：執行期本來就在 Linux 容器裡；沒有 schema、遷移、新路由</li>
 <li>動到兩個 repo：本 repo（註解、範本、兩支驗收腳本、現場腳本）、<code>hd-hospital-fetch</code>（systemd 範本與安裝腳本、設定範本、路徑防呆）</li>
 <li>舊主機停在 <code>v0.5.0</code>、不再換版（DEP-48），新 tag 不必再顧 Windows 主機的部署；開發機仍是 Windows，模擬部署照舊要能在 Docker Desktop 跑</li>
-<li>擋 54B 的是新主機狀態（六個閘門）與 <code>LQ-02</code>、<code>LQ-04</code>、<code>LQ-10</code>；54A 不擋</li>
+<li>擋 54B 的是新主機狀態（六個閘門）與 <code>LQ-04</code>、<code>LQ-10</code>；54A 不擋。<code>LQ-02</code> 1227 已定：部署用那台現有的共用帳號，現場確認</li>
 </ul>
 <h2 id="454-迭代-54改部署到-linux-主機程式抓取腳本與現場腳本跟上1213-新增54a-1214-完成54b-規劃">4.54 迭代 54：改部署到 Linux 主機——程式、抓取腳本與現場腳本跟上（1213 新增；54A 1214 完成，54B 規劃）<a class="headerlink" href="#454-迭代-54改部署到-linux-主機程式抓取腳本與現場腳本跟上1213-新增54a-1214-完成54b-規劃" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -16093,7 +16093,7 @@
 <ul>
 <li>部署手冊（PowerShell 寫的）還沒出 Linux 版：照「不在這個迭代」第一列另寫；寫的時候 <code>HD_HOSPITAL_FILES_GID</code>、<code>.env</code> 600、抓取腳本的 systemd 安裝要寫進去</li>
 <li>外殼建置沒在 A8 跑：留給 B6</li>
-<li>檢驗資料夾（<code>HD_LAB_DIR</code>）是學長的程式寫的，寫檔的帳號與群組看 <code>LH-37</code>～<code>LH-41</code>；群組對不上時由主機管理者另給讀取權限，B1 再定</li>
+<li>檢驗資料夾（<code>HD_LAB_DIR</code>）是學長的程式寫的，第六次進院不看它的資料夾（1227 定）；真的要讀檢驗資料時再問學長寫檔的帳號與群組</li>
 </ul>
 <h3 id="54b-等第六次進院回來主機狀態與閘門判過">54B 等第六次進院回來（主機狀態與閘門判過）<a class="headerlink" href="#54b-等第六次進院回來主機狀態與閘門判過" title="Permanent link">&para;</a></h3>
 <table>
@@ -16122,7 +16122,7 @@
 <td>B3</td>
 <td>從零部署腳本</td>
 <td>把《從零部署本系統》的主機步驟收成一支：建目錄與擁有者（DEP-37 第 6 項）、檢查 <code>.env</code>（冒號、<code>JWT_SECRET</code> 長度、權限 600）、建兩個資料卷、建置、套遷移、起服務、建外殼、金鑰備份與驗證、立即備份並驗證還原；每一步印結果，失敗就停在那一步並印處置</td>
-<td><code>LQ-02</code>（部署帳號）、<code>LQ-04</code>（目錄位置）</td>
+<td><code>LH-02</code>～<code>LH-04</code>（現有帳號的權限與編號）、<code>LQ-04</code>（目錄位置）</td>
 </tr>
 <tr>
 <td>B4</td>
@@ -16198,7 +16198,7 @@
 </tr>
 <tr>
 <td>54B</td>
-<td>第六次進院的主機狀態蒐集（遷移規劃之四）、六個閘門判定；<code>LQ-02</code>、<code>LQ-04</code>、<code>LQ-10</code></td>
+<td>第六次進院的主機狀態蒐集（遷移規劃之四）、六個閘門判定；<code>LQ-04</code>、<code>LQ-10</code></td>
 </tr>
 </tbody>
 </table>
@@ -16217,7 +16217,7 @@
 </tr>
 <tr>
 <td>抓取腳本排程用 systemd timer 還是 crontab</td>
-<td>有 <code>sudo</code> 用 systemd timer（之二第 2 節），看 <code>LQ-02</code></td>
+<td>有 <code>sudo</code> 用 systemd timer（之二第 2 節），看 <code>LH-03</code></td>
 </tr>
 <tr>
 <td>現場腳本放哪</td>

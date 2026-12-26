@@ -12820,10 +12820,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#sv-10-學長那邊" class="md-nav__link">
+  <a href="#sv-10-抓取腳本要用的" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SV-10 學長那邊
+        SV-10 抓取腳本要用的
       
     </span>
   </a>
@@ -15924,10 +15924,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#sv-10-學長那邊" class="md-nav__link">
+  <a href="#sv-10-抓取腳本要用的" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SV-10 學長那邊
+        SV-10 抓取腳本要用的
       
     </span>
   </a>
@@ -16031,9 +16031,9 @@
 <tbody>
 <tr>
 <td>A1 部署帳號、目錄、擁有者</td>
-<td>有沒有 <code>sudo</code>、編號 1000 是誰、<code>/srv</code> 在哪顆磁碟、帳號誰開</td>
-<td><code>LH-02</code>～<code>LH-04</code>、<code>LH-48</code>、<code>LQ-02</code>、<code>LQ-04</code></td>
-<td>當天等人開帳號，第一步就停</td>
+<td>現有帳號有沒有 <code>docker</code> 與 <code>sudo</code>、是不是只有這一個、它的編號是不是 1000、<code>/srv</code> 在哪顆磁碟</td>
+<td><code>LH-02</code>～<code>LH-04</code>、<code>LH-48</code>、<code>LQ-04</code></td>
+<td>當天等人開權限，第一步就停</td>
 </tr>
 <tr>
 <td>A1 部署金鑰與 clone</td>
@@ -16073,8 +16073,8 @@
 </tr>
 <tr>
 <td>A7 抓取腳本</td>
-<td>Python 3.8 以上、systemd、院方 API 連得到、學長同意並存</td>
-<td><code>LH-31</code>、<code>LH-48</code>、<code>LH-40</code>、<code>LQ-03</code></td>
+<td>Python 3.8 以上、systemd、院方 API 連得到</td>
+<td><code>LH-31</code>、<code>LH-48</code>、<code>LH-27</code></td>
 <td>本系統裝好了也沒有資料</td>
 </tr>
 <tr>
@@ -16107,12 +16107,12 @@
 </thead>
 <tbody>
 <tr>
-<td>學長不在、沒人能登入新主機</td>
-<td>先做 SV-13（舊主機）；問他今天幾點會在；都不行就另約，SV-12 改用訊息問</td>
+<td>Docker 用不了（沒裝，或帳號沒有權限而且 <code>sudo</code> 也不行）</td>
+<td>跳過 SV-07；SV-08 改用下面的替代做法</td>
 </tr>
 <tr>
-<td>學長不同意容器實測</td>
-<td>跳過 SV-07；SV-08 改用下面的替代做法，主機管理者也不同意就只記 <code>LH-22</code>、<code>LH-25</code></td>
+<td>學長不同意對院方 API 問一次</td>
+<td>跳過 <code>LH-27</code>，G6 記「沒測」，問學長這台連不連得到院方 API；第七次 A7 第一步再驗</td>
 </tr>
 <tr>
 <td>有人在用新主機做正事</td>
@@ -16159,10 +16159,6 @@
 <td>開頭那一塊沒貼，或換了終端機；重貼 SV-02</td>
 </tr>
 <tr>
-<td><code>桌面=</code> 後面是空的</td>
-<td>登入的不是學長的帳號，或沒有桌面資料夾。打 <code>ls ~</code> 拍照；SV-10 的 <code>LH-37</code>～<code>LH-41</code> 請學長說資料夾在哪，再打 <code>DK=&lt;那個路徑&gt;</code></td>
-</tr>
-<tr>
 <td>某一行出錯、看起來少一個字</td>
 <td>舊版終端機多行貼上會掉字。那一行單獨再貼一次</td>
 </tr>
@@ -16180,7 +16176,6 @@ curl<span class="w"> </span>-sI<span class="w"> </span>https://registry-1.docker
 curl<span class="w"> </span>-sI<span class="w"> </span>https://registry.npmjs.org/<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1
 ssh-keyscan<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>github.com
 python3<span class="w"> </span>--version<span class="p">;</span><span class="w"> </span>crontab<span class="w"> </span>-l
-ls<span class="w"> </span>-l<span class="w"> </span>~/Desktop<span class="w"> </span>~/Desktop/*
 </code></pre></div>
 <h3 id="sv-03-機器與權限">SV-03 機器與權限<a class="headerlink" href="#sv-03-機器與權限" title="Permanent link">&para;</a></h3>
 <table>
@@ -16198,6 +16193,14 @@ ls<span class="w"> </span>-l<span class="w"> </span>~/Desktop<span class="w"> </
 <tr>
 <td><code>id</code> 沒有 <code>docker</code></td>
 <td>這個帳號下不了 <code>docker</code>；SV-04 每一條前面加 <code>sudo</code> 再貼一次，兩次都拍。G2 當場問</td>
+</tr>
+<tr>
+<td><code>LH-04</code> 不只一個人的帳號</td>
+<td>預期只有一個（1227）。問學長各是誰在用、我們用哪一個；編號 1000 是別人的話記下來，備份目錄的上層要鎖住（《<a href="../../requirements/deployment-spec/">部署規範</a>》DEP-37 第 6 項）</td>
+</tr>
+<tr>
+<td><code>LH-04</code> 只有一個、編號是 1000</td>
+<td>最單純：第七次用它部署，<code>HD_HOSPITAL_FILES_GID</code> 留空</td>
 </tr>
 <tr>
 <td>sudo 印「不行」</td>
@@ -16373,7 +16376,7 @@ ls<span class="w"> </span>-l<span class="w"> </span>~/Desktop<span class="w"> </
 </tr>
 </tbody>
 </table>
-<p>學長不同意開容器時的替代做法（同樣要主機管理者同意；兩個埠一次開一個）：</p>
+<p>Docker 用不了時的替代做法（先跟學長說一聲；兩個埠一次開一個）：</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">18080</span><span class="w"> </span>--directory<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
 </code></pre></div>
 <p>看到空的目錄清單就是通，<code>Ctrl+C</code> 關掉。<strong>開不到不一定是 G4 不過</strong>：這種開法會被主機自己的防火牆擋，容器開的埠不會（Docker 自己寫規則），對照 <code>LH-25</code> 再判。</p>
@@ -16400,7 +16403,8 @@ ls<span class="w"> </span>-l<span class="w"> </span>~/Desktop<span class="w"> </
 </tr>
 </tbody>
 </table>
-<h3 id="sv-10-學長那邊">SV-10 學長那邊<a class="headerlink" href="#sv-10-學長那邊" title="Permanent link">&para;</a></h3>
+<h3 id="sv-10-抓取腳本要用的">SV-10 抓取腳本要用的<a class="headerlink" href="#sv-10-抓取腳本要用的" title="Permanent link">&para;</a></h3>
+<p>為什麼直接問院方 API：我們的腳本第七次就是從這台連過去，自己問一次最準。1227 起不再看學長的資料夾來推，那些不歸我們管。</p>
 <table>
 <thead>
 <tr>
@@ -16410,23 +16414,35 @@ ls<span class="w"> </span>-l<span class="w"> </span>~/Desktop<span class="w"> </
 </thead>
 <tbody>
 <tr>
-<td><code>LH-40</code> 沒有當月檔</td>
-<td>先問學長：抓取是不是在這台跑、檔放哪。<code>DK</code> 改成他說的位置再貼一次</td>
+<td>Python 低於 <code>3.8</code>，或沒有</td>
+<td>寫進 SV-12 請學長裝，不自己裝</td>
 </tr>
 <tr>
-<td><code>LH-40</code> 的時間停在幾小時前</td>
-<td>抓取現在沒在跑，G6 還不能算過；學長同意後做下面的 <code>LH-27</code></td>
+<td><code>LH-32</code>、<code>LH-33</code> 有別人的排程</td>
+<td>正常，不動。第七次我們用自己的 systemd timer，不改現有的 <code>crontab</code></td>
+</tr>
+<tr>
+<td><code>LH-36</code> 有掛著的工作</td>
+<td>記下來。重新開機後它不會自己回來，排重新開機測試前要先跟學長講</td>
 </tr>
 <tr>
 <td>有別人的金鑰沒被遮掉</td>
 <td>那張照片刪掉，遮住再拍</td>
 </tr>
+<tr>
+<td><code>LH-27</code> 印 <code>000</code></td>
+<td>連不到或超過 30 秒，G6 不過。先看位址有沒有打錯，再貼一次；還是 <code>000</code> 就問學長這台怎麼連院方</td>
+</tr>
+<tr>
+<td><code>LH-27</code> 印 <code>404</code> 之類</td>
+<td>連得到但路徑不對：位址只輸入到 <code>.php</code>，後面的 <code>?date=</code> 指令會自己加</td>
+</tr>
+<tr>
+<td><code>LH-27</code> 印 <code>200</code> 但數字很小</td>
+<td>今天可能還沒有資料，或院方回了錯誤訊息。記下數字，問學長今天的清單出來了沒</td>
+</tr>
 </tbody>
 </table>
-<p><code>LH-27</code>（<strong>學長同意才做</strong>，對院方 API 問一次；位址看著舊主機抓取腳本的設定檔輸入，到 <code>.php</code> 為止；只印狀態碼與大小）：</p>
-<div class="highlight"><pre><span></span><code><span class="nb">read</span><span class="w"> </span>-rp<span class="w"> </span><span class="s1">'院方位址: '</span><span class="w"> </span>U<span class="p">;</span><span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-m<span class="w"> </span><span class="m">15</span><span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code} %{size_download}\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$U</span><span class="s2">?date=</span><span class="k">$(</span>date<span class="w"> </span>+%F<span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">unset</span><span class="w"> </span>U<span class="p">;</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-rp<span class="w"> </span><span class="s1">'看完按 Enter 清畫面'</span><span class="p">;</span><span class="w"> </span>clear
-</code></pre></div>
-<p><code>200</code> 加一個很大的數字就是通；<code>000</code> 是連不到，G6 不過，拍 <code>000</code> 那一行（位址不要入鏡）問學長這台怎麼連院方。</p>
 <h3 id="sv-11-休眠更新安全">SV-11 休眠、更新、安全<a class="headerlink" href="#sv-11-休眠更新安全" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

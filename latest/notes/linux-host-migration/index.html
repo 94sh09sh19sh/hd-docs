@@ -15870,11 +15870,12 @@
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
 <li>起因（1213 使用者轉達）：醫師說現在這台原本是他個人使用的主機、不夠乾淨，希望本系統改部署到另一台 Linux 主機（使用者確認是現場三台中間那台，學長跑 IDH、Hb、藥品抓取的那台）；學長說本系統移過去，原本由開發端部署的抓取腳本 <code>hd-hospital-fetch</code> 照舊由開發端負責</li>
-<li><strong>第六次進院定在 2026-12-28（一）下午，不部署</strong>：照《<a href="../../deployment/visit-6-survey/">第六次進院（1228）· 確認新主機環境</a>》蒐集新主機的狀態、當場判六個閘門、問學長（之五）、抄舊主機的設定；1226 使用者定多做一次容器實測（學長同意才做，測完刪掉）</li>
+<li><strong>第六次進院定在 2026-12-28（一）下午，不部署</strong>：照《<a href="../../deployment/visit-6-survey/">第六次進院（1228）· 確認新主機環境</a>》蒐集新主機的狀態、當場判六個閘門、問學長（之五）、抄舊主機的設定；另做一次容器實測（1227 確認可以做，測完刪掉）。學長全程陪同</li>
 <li>程式幾乎不必改：執行期本來就在 Linux 容器裡。要動的是設定寫法、主機目錄的擁有者、排程方式，以及整套以 PowerShell 寫的手冊（之一、之二）</li>
 <li>建議一（<strong>1213 已定</strong>）：<strong>不在舊主機換版</strong>。下一個 tag 直接裝在新主機，舊主機停在 <code>v0.5.0</code> 當退路</li>
 <li>建議二（<strong>1213 已定</strong>）：<strong>資料不搬，新主機從零部署</strong>。資料庫、金鑰（院內 CA、APK 簽章金鑰）、<code>.env</code> 都在新主機重新產生；院內還沒有護理師或病人在用，沒有要接續的資料。代價只有平板 <code>TB-00</code> 解除安裝重裝 App、管理者帳號與改過的設定重設；舊主機的資料原封不動留到撤除（之六）</li>
-<li>建議三：抓取腳本在新主機用自己的資料夾，<strong>不取代學長的 IDH 抓取</strong>——學長的 Hb、藥品腳本靠 IDH 的 <code>temp.csv</code> 找新病人，<code>hd-hospital-fetch</code> 不產生這個檔（之二第 3 節）</li>
+<li><strong>帳號（1227 使用者定）</strong>：新主機先當作跟舊主機一樣只有一個共用帳號，第六次進院現場確認；部署照舊主機的做法也用它、不另開專用帳號（開發端照此推的，已寫進給學長的訊息）</li>
+<li>建議三（<strong>1227 已定</strong>）：抓取腳本在新主機用自己的資料夾，<strong>不取代學長的 IDH 抓取</strong>——學長的 Hb、藥品腳本靠 IDH 的 <code>temp.csv</code> 找新病人，<code>hd-hospital-fetch</code> 不產生這個檔（之二第 3 節）。開發端只負責 <code>hd-hospital-fetch</code> 這一支</li>
 <li>建議四（<strong>1213 已定</strong>）：<strong>院內主機現階段不裝 Claude Code</strong>。要讓它能部署就得給 Docker 權限，等於讀得到同機所有病人資料；擋住它的工夫比省下的多。改用「步驟收成腳本＋開發機的 Linux 演練環境」達到同一個目的（之三）</li>
 <li>建議五（<strong>1226 已定</strong>）：交接教學與平板到床，等搬完在新主機做，免得交接紙與平板佈建重做一次</li>
 <li>能不能照這份走，看六個閘門（第 4 節）：架構、權限、對外連線、護理站與平板連不連得到、磁碟、院方 API</li>
@@ -15907,8 +15908,13 @@
 <td><strong>1213 使用者確認</strong>（<code>LQ-01</code> 已答）；學長的路徑說明（私人紀錄）</td>
 </tr>
 <tr>
+<td>新主機誰管、用什麼帳號</td>
+<td>醫師授權學長管，跟舊主機一樣；幾個帳號還沒看過，先當作只有一個共用帳號、學長沒有另外的帳號</td>
+<td>1227 使用者；<code>LH-04</code> 現場確認</td>
+</tr>
+<tr>
 <td>新主機的狀態</td>
-<td>規格、作業系統、Docker、權限、網路、誰在用，<strong>都還不知道</strong></td>
+<td>規格、作業系統、Docker、權限、網路，<strong>都還不知道</strong></td>
 <td>待蒐集（<code>LH-01</code> 起）</td>
 </tr>
 <tr>
@@ -16009,9 +16015,9 @@
 <tbody>
 <tr>
 <td>0 進院前</td>
-<td>先問得到的先問（之五標「進院前」的，剩 <code>LQ-02</code>）；進院日期 1226 定 12/28</td>
+<td>先問得到的先問（<code>LQ-04</code>、<code>LQ-10</code> 用訊息問學長）；進院日期 1226 定 12/28</td>
 <td>院外</td>
-<td>知道用誰的帳號看、誰陪同、要不要排教學</td>
+<td>用哪個帳號、誰陪同、要不要排教學 1227 前都定了</td>
 </tr>
 <tr>
 <td>1 第六次進院（12/28）</td>
@@ -16072,8 +16078,8 @@
 </tr>
 <tr>
 <td>G2</td>
-<td>我們拿得到能下 <code>docker</code> 指令、且至少一次能用 <code>sudo</code> 的身分</td>
-<td><code>LH-02</code>、<code>LH-03</code>、<code>LH-13</code></td>
+<td>那台現有的帳號能下 <code>docker</code> 指令、且至少一次能用 <code>sudo</code></td>
+<td><code>LH-02</code>～<code>LH-04</code>、<code>LH-13</code></td>
 <td>部署不了；主機目錄的擁有者也設不了（之一第 2 節）</td>
 </tr>
 <tr>
@@ -16097,7 +16103,7 @@
 <tr>
 <td>G6</td>
 <td>新主機連得到院方 API</td>
-<td><code>LH-40</code>（學長的腳本在這台有在寫檔就算），否則 <code>LH-27</code></td>
+<td><code>LH-27</code>（從這台對院方 API 問一次，學長同意才做）</td>
 <td>抓取腳本搬不過去，本系統只能留在舊主機或改回人工操作</td>
 </tr>
 </tbody>
@@ -16133,7 +16139,7 @@
 <td>抓取腳本與學長的腳本並存</td>
 <td>之二第 3 節；院方那支 API 被問的總次數與現在相同（現在是兩台各問，之後是同一台兩支各問）</td>
 <td>同一台有兩份透析清單留底</td>
-<td>學長（<code>LQ-03</code>）</td>
+<td><strong>已定 1227</strong>（使用者，<code>LQ-03</code>）：只負責自己這一支</td>
 </tr>
 <tr>
 <td>四</td>
@@ -16167,12 +16173,17 @@
 <td>G1；先在開發機用同架構驗外殼建置</td>
 </tr>
 <tr>
-<td>我們的帳號沒有 Docker 權限，或主機管理者不給</td>
-<td><code>LH-02</code>、<code>LH-13</code></td>
-<td>G2；請主機管理者開專用帳號（<code>LQ-02</code>）</td>
+<td>現有的帳號沒有 Docker 權限或 <code>sudo</code></td>
+<td><code>LH-02</code>、<code>LH-03</code>、<code>LH-13</code></td>
+<td>G2；當場請學長處理，第七次之前弄好</td>
 </tr>
 <tr>
-<td>容器裡的使用者編號 1000，在新主機上剛好是某個人的帳號</td>
+<td>共用帳號：登入的人都讀得到 <code>.env</code>、備份與留底</td>
+<td><code>LH-04</code></td>
+<td>與舊主機相同，照 DEP-38「能登入的人一律可信任」；誰會登入寫進交接文件</td>
+</tr>
+<tr>
+<td>容器裡的使用者編號 1000，在新主機上剛好是別人的帳號（只有一個共用帳號時不會發生）</td>
 <td><code>LH-04</code></td>
 <td>備份目錄放在只有部署帳號進得去的上層目錄底下（之一第 2 節）</td>
 </tr>
@@ -16188,8 +16199,8 @@
 </tr>
 <tr>
 <td>學長的腳本與我們的搶同一個資料夾或同一個檔</td>
-<td><code>LH-37</code>～<code>LH-41</code></td>
-<td>各用各的資料夾，不共寫（之二）</td>
+<td>—</td>
+<td>我們的放 <code>/srv/hd-hospital-fetch</code>，不進學長的資料夾（之二）</td>
 </tr>
 <tr>
 <td>新主機漏設了舊主機改過的營運參數或功能開關</td>
