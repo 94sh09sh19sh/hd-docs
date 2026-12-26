@@ -30,7 +30,7 @@
 | 14:45～14:55 | 判六個閘門                                      | SV-06        |
 | 14:55～15:30 | 容器實測、護理站與 Wi-Fi、護理站電腦            | SV-07～SV-09 |
 | 15:30～15:50 | 抓取腳本要用的（含院方 API 問一次）、休眠與更新 | SV-10、SV-11 |
-| 15:50～16:00 | 訊息裡還沒答的、約下一次                        | SV-12        |
+| 15:50～16:00 | 訊息裡還沒答的                                  | SV-12        |
 | 16:00～16:30 | 舊主機要抄的                                    | SV-13        |
 | 16:30～16:40 | 收尾                                            | SV-14        |
 
@@ -42,7 +42,7 @@
 
 **做什麼**：
 
-1. 訊息先傳給學長：資料夾放哪、位址固不固定、能不能對院方 API 問一次、第七次哪天。回了的 SV-12 就不用再問
+1. 資料夾放哪、位址固不固定兩題 1227 已傳訊息問學長，看他回了沒；回了的 SV-12 就不用再問
 1. 手機開好這一頁與《[之五：要問的事](https://94sh09sh19sh.github.io/hd-docs/latest/notes/linux-host-migration-questions/index.md)》，充飽電、清出照片空間
 1. 帶護理端的管理者帳號密碼（SV-13 要登入舊主機的護理端）
 
@@ -212,7 +212,7 @@ h LH-35; pgrep -af 'python|node|java' | m | cut -c1-140
 h LH-36; tmux ls 2>&1 | head -5; screen -ls 2>&1 | head -5
 ```
 
-再**單獨**貼這一行（🔶 學長同意才做）：從這台對院方 API 問一次，只印狀態碼與大小、不印內容也不存檔。位址看著舊主機 `C:\API_Fetch\hd-hospital-fetch\config.json` 的 `endpoint` 輸入，到 `.php` 為止：
+再**單獨**貼這一行（1227 確認可以做）：從這台對院方 API 問一次，只印狀態碼與大小、不印內容也不存檔。位址看著舊主機 `C:\API_Fetch\hd-hospital-fetch\config.json` 的 `endpoint` 輸入，到 `.php` 為止：
 
 ```
 read -rp '院方位址: ' U; curl -s -o /dev/null -m 30 -w 'LH-27 %{http_code} %{size_download}\n' "$U?date=$(date +%F)"; unset U; read -rp '看完按 Enter 清畫面'; clear
@@ -246,7 +246,7 @@ sudo ufw status | head -20; sudo iptables -S | wc -l
 
 **成功**：時區 `Asia/Taipei`、`synchronized: yes`；`LH-42` 沒有印 `Enforcing`。
 
-### SV-12 訊息裡還沒答的、約下一次
+### SV-12 訊息裡還沒答的
 
 **做什麼**：學長在訊息裡回過的跳過，其餘當場問。題目全文在《[之五：要問的事](https://94sh09sh19sh.github.io/hd-docs/latest/notes/linux-host-migration-questions/index.md)》：
 
@@ -256,11 +256,10 @@ sudo ufw status | head -20; sudo iptables -S | wc -l
 | `LQ-10` | 這台的位址固定嗎？不固定要找誰？                            | 固定           |
 | —       | SV-06 沒過的閘門，誰、什麼時候弄好？                        | 第七次之前     |
 | —       | 自動更新開著的話（`LH-12`），能不能避開透析時段？           | 誰能改、何時改 |
-| —       | 第七次哪一天？要半天以上                                    | 當場約         |
 
-帳號（`LQ-02`）、抓取腳本並存（`LQ-03`）1227 已定，不必問；傳輸線、地端 LLM（`LQ-08`、`LQ-09`）不影響第七次部署，這一趟不問。
+帳號（`LQ-02`）、抓取腳本並存（`LQ-03`）1227 已定，不必問；傳輸線、地端 LLM（`LQ-08`、`LQ-09`）不影響第七次部署，這一趟不問。第七次哪一天之後再約（1227），等閘門判完、新 tag 演練過才約得準。
 
-**成功**：第七次的日期有答案；沒過的閘門都有「誰、何時」。
+**成功**：`LQ-04`、`LQ-10` 有答案；沒過的閘門都有「誰、何時」。
 
 ### SV-13 舊主機要抄的
 
@@ -291,9 +290,8 @@ Get-ChildItem C:\hd, C:\API_Fetch | Select-Object FullName; Get-ChildItem $env:U
 1. 新主機：`docker ps -a` 沒有 `hd-probe`、實測的映像檔已刪；終端機與瀏覽器關掉
 1. 照片從 `LH-01` 翻到最後一條，缺號的補拍
 1. SV-06 的表六列都有結論，沒過的有「誰、何時」
-1. 跟學長再確認一次第七次的日期
 
-**成功**：四項都打勾再走。回來之後照《[詳細版](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/visit-6-survey-detail/index.md)》第 4 節。
+**成功**：三項都打勾再走。回來之後照《[詳細版](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/visit-6-survey-detail/index.md)》第 4 節。
 
 ## 版本歷程
 
