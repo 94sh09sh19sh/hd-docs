@@ -16810,7 +16810,7 @@
 <hr />
 <h2 id="2-正式環境院內主機1213-起改為-linux-主機">2. 正式環境：院內主機（1213 起改為 Linux 主機）<a class="headerlink" href="#2-正式環境院內主機1213-起改為-linux-主機" title="Permanent link">&para;</a></h2>
 <h3 id="21-已確認的事實">2.1 已確認的事實<a class="headerlink" href="#21-已確認的事實" title="Permanent link">&para;</a></h3>
-<p><strong>新主機（Linux，1228 第六次進院看到的）</strong>：現場三台中間那台，學長在上面跑 IDH、Hb、藥品抓取。</p>
+<p><strong>新主機（Linux，1228 第六次進院看到的）</strong>：現場三台中間那台。<strong>透析室目前正式在用的 IDH 系統與其他抓院方 API 的腳本都在這台跑，絕對不可以停掉</strong>（1228 使用者轉達學長，DEP-49）。</p>
 <table>
 <thead>
 <tr>
@@ -16849,7 +16849,7 @@
 </tr>
 <tr>
 <td>共用狀況</td>
-<td>別的專案一個容器與一個手動開的網頁在跑；重新開機後手動開的那個不會自己回來</td>
+<td>別的專案一個容器與一個手動開的網頁在跑；手動開的那個應該就是正式的 IDH 系統，重新開機後不會自己回來（DEP-49）</td>
 </tr>
 <tr>
 <td>開機</td>
@@ -16909,6 +16909,42 @@
 <h3 id="22-共用主機上的隔離">2.2 共用主機上的隔離<a class="headerlink" href="#22-共用主機上的隔離" title="Permanent link">&para;</a></h3>
 <p><strong>DEP-04｜（0926 改寫）本系統對主機的要求只有兩樣：Git 與 Docker（含 Compose）。</strong> 其餘一律在映像檔裡。不得要求院方安裝 Node.js、Python、Android SDK 或任何執行期相依，也不得要求調整全域設定。主機上既有的 Docker 若版本不足要先問（Q-27），不得自行升級——那一套 Docker 也在跑別的專案。0922 現場的版本是 Docker 29.3.1、Compose v5.1.1。</p>
 <p><strong>1213 補（新主機）</strong>：這一條照舊，新主機一樣只要求 Git 與 Docker（含 Compose；外殼建置用到 <code>additional_contexts</code>，要有 buildx），版本不足先問主機管理者，不自行升級（<code>LH-13</code>、<code>LH-20</code>）。同一台另跑抓取腳本 <code>hd-hospital-fetch</code>，它要主機的 Python 3.8 以上、只用標準函式庫；它不屬於本系統，不改變這一條。<strong>院內主機現階段不裝 Claude Code</strong>（1213 使用者定）：要讓它能部署就得給它下 <code>docker</code> 指令的權限，等於讀得到同機所有病人資料（本系統的與學長的）；現場出錯照舊拍照傳回，「部署變容易」改靠現場步驟收成腳本與開發機的 Linux 演練（遷移規劃之三）。</p>
+<p><strong>DEP-49｜（1228 新增）新主機上的 IDH 系統與任何抓院方 API 的腳本，絕對不可以停掉。</strong> 1228 使用者定：IDH 是透析室目前正式在用的系統，除了 <code>hd-hospital-fetch</code>，其他抓取腳本也都在這台。下表是開發端照這個原則列的做法，部署、換版、演練、撤除都適用：</p>
+<table>
+<thead>
+<tr>
+<th>不可以做</th>
+<th>為什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>停止、重新啟動、更新、搬動 IDH 系統與別人的抓取腳本，或改它們的資料夾、Python 環境（miniconda）</td>
+<td>透析室的正式系統會中斷；參考程式的抓取寫在網頁裡，網頁停了抓取也停</td>
+</tr>
+<tr>
+<td>關掉 VS Code 或別人開的終端機視窗、登出桌面</td>
+<td>IDH 的網頁多半是從那裡手動開的，視窗關了就停</td>
+</tr>
+<tr>
+<td>自己重新開機</td>
+<td>手動開的程式不會自己回來。要重開由學長決定時間，並由學長把程式開回來</td>
+</tr>
+<tr>
+<td>重新啟動或升級 Docker、整機更新套件</td>
+<td>同機的容器會一起中斷</td>
+</tr>
+<tr>
+<td>影響整台的清理與停止指令：<code>docker system prune</code>、<code>docker container prune</code>、停掉全部容器、<code>pkill python</code> 之類</td>
+<td>分不出是誰的。只對本系統的 compose 專案下指令，刪映像檔一個一個指名</td>
+</tr>
+<tr>
+<td>整台重灌（例如為了加磁碟加密）</td>
+<td>同上，要醫師與學長同意並另排時間</td>
+</tr>
+</tbody>
+</table>
+<p><strong>動手前與離開前各看一次</strong>：在跑的程式、容器、<code>8000</code> 與 <code>8501</code> 兩個埠，前後要一樣；少了任何一個就停手，當場找學長。建置映像檔很吃處理器，學長在場時才跑，IDH 變慢就中斷建置。</p>
 <p><strong>DEP-37｜（0926 改寫）共用主機上的隔離在容器層級做到。</strong> 五件事一起做（1213 起新主機加第 6 項）：</p>
 <table>
 <thead>
@@ -17083,7 +17119,7 @@
 </tbody>
 </table>
 <p>另外兩件新主機特有、不歸在上表的：Docker 開的埠直接寫進 iptables，<strong>ufw 擋不到</strong>，要限制來源得另外設（<code>LH-25</code>）；Red Hat 系開著 SELinux 時，compose 沒加 SELinux 標記的掛載會被擋（<code>LH-42</code>，Ubuntu、Debian 不受影響）。</p>
-<p><strong>1228 在新主機看到的</strong>：第 1 項沒有防毒；第 2 項 <code>/srv</code> 在本機磁碟；第 3 項不會自動休眠，自動更新開著、等著重新開機，時段待問（<code>LQ-12</code>）；第 4 項 Docker 已開機啟用；第 5 項 Docker 是官方套件、看起來不在自動更新範圍（推論）；ufw 沒有啟用、沒有 SELinux。第 4 項另有前提：主機斷電後要自己會開機（<code>LQ-13</code>）。</p>
+<p><strong>1228 在新主機看到的</strong>：第 1 項沒有防毒；第 2 項 <code>/srv</code> 在本機磁碟；第 3 項不會自動休眠，自動更新開著（每天約 06:00）、等著重新開機，但看起來不會自己重開（11/24 之前連續開機 188 天；設定檔第七次確認），何時重開由學長決定（<code>LQ-12</code>、DEP-49）；第 4 項 Docker 已開機啟用；第 5 項 Docker 是官方套件、看起來不在自動更新範圍（推論）；ufw 沒有啟用、沒有 SELinux。第 4 項另有前提：主機斷電後要自己會開機（<code>LQ-13</code>）。</p>
 <p><strong>主機是共用的，這幾件事更容易被推翻。</strong> 部署紀錄上要寫明是誰設的，改動前要知會誰。</p>
 <hr />
 <h2 id="3-部署形態容器git-clone">3. 部署形態：容器＋git clone<a class="headerlink" href="#3-部署形態容器git-clone" title="Permanent link">&para;</a></h2>
@@ -17999,7 +18035,7 @@
 </tr>
 <tr>
 <td>Q-44</td>
-<td>正式環境改部署到 Linux 主機（1213 新增）。<strong>1213 使用者定的四件已寫進本文件</strong>（0.1.3、DEP-04、DEP-48）；Linux 主機的規則（DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法）已寫，1214 迭代 54A 在開發機的 Linux 環境驗過（院方資料夾以附加群組讀，<code>HD_HOSPITAL_FILES_GID</code>）。<strong>1228 第六次進院看過新主機</strong>（《<a href="../../deployment/record-6-1228/">紀錄</a>》）：六個閘門都過，事實寫進 2.1，部署帳號（<code>LQ-02</code>）、護理站與平板連得到（<code>LQ-10</code>）都確認了；目錄位置 1227 學長答可以（<code>LQ-04</code>）。<strong>還沒定的</strong>：第 11 章對新主機的逐條判定（等開發機演練）、觀察期（<code>LQ-07</code>）、重新開機與斷電後自動開機（<code>LQ-12</code>、<code>LQ-13</code>）、磁碟加密（<code>LQ-14</code>）。舊主機撤除前，Windows 那幾條照舊適用於舊主機。規劃見《<a href="../../notes/linux-host-migration/">改部署到 Linux 主機：遷移規劃</a>》</td>
+<td>正式環境改部署到 Linux 主機（1213 新增）。<strong>1213 使用者定的四件已寫進本文件</strong>（0.1.3、DEP-04、DEP-48）；Linux 主機的規則（DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法）已寫，1214 迭代 54A 在開發機的 Linux 環境驗過（院方資料夾以附加群組讀，<code>HD_HOSPITAL_FILES_GID</code>）。<strong>1228 第六次進院看過新主機</strong>（《<a href="../../deployment/record-6-1228/">紀錄</a>》）：六個閘門都過，事實寫進 2.1，部署帳號（<code>LQ-02</code>）、護理站與平板連得到（<code>LQ-10</code>）都確認了；目錄位置 1227 學長答可以（<code>LQ-04</code>）。<strong>還沒定的</strong>：第 11 章對新主機的逐條判定（等開發機演練）、觀察期（<code>LQ-07</code>）、重新開機與斷電後自動開機（<code>LQ-12</code>、<code>LQ-13</code>）、磁碟加密（<code>LQ-14</code>）、同機的抓取腳本有哪些與怎麼開（<code>LQ-15</code>）。<strong>1228 新增 DEP-49</strong>：同機的 IDH 系統與抓取腳本不可以停。舊主機撤除前，Windows 那幾條照舊適用於舊主機。規劃見《<a href="../../notes/linux-host-migration/">改部署到 Linux 主機：遷移規劃</a>》</td>
 </tr>
 </tbody>
 </table>

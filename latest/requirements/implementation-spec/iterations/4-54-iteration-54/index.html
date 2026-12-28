@@ -16131,6 +16131,7 @@
 <li><strong>B1 沒有要調整的</strong>：x86-64、Compose 與 buildx 都夠、AppArmor 不是 SELinux</li>
 <li><strong>B2 每站試三次</strong>，三次都不通才算不通，並分開印「主機側」與「容器裡」：1228 主機側有 5 組不通、6 分鐘後全通（VR-02）。另加一項：有沒有等著重新開機</li>
 <li><strong>B3</strong> 部署帳號就是 1000，<code>HD_HOSPITAL_FILES_GID</code> 留空；建置中途斷線要能直接重跑</li>
+<li><strong>B2～B5 都要守 DEP-49</strong>（1228 新增）：同機有透析室正式的 IDH 系統與別人的抓取腳本。現場腳本只對本系統的 compose 專案下指令，不重新啟動 Docker、不重新開機、不清理整台、不整機更新套件；B2、B3、B4 開始與結束各記一次在跑的程式、容器、<code>8000</code> 與 <code>8501</code> 兩個埠，少了任何一個就印 ✗ 並停下</li>
 <li><strong>抓取腳本</strong>：<code>install-systemd.sh</code> 沒指定 <code>--python</code> 時可能抓到 miniconda 的那一支（VR-04）。手冊寫明要加 <code>--python /usr/bin/python3</code>；要不要改成預設優先用系統的 Python，做 54B 時一起定</li>
 </ul>
 <table>
@@ -16235,7 +16236,7 @@
 </tr>
 <tr>
 <td>54B</td>
-<td><strong>1228 起不擋</strong>：主機狀態蒐集完、六個閘門都過。打 tag 之後的部署日期另等 <code>LQ-12</code>～<code>LQ-14</code></td>
+<td><strong>1228 起不擋</strong>：主機狀態蒐集完、六個閘門都過。打 tag 之後的部署日期另等 <code>LQ-14</code>、<code>LQ-15</code>（<code>LQ-12</code>、<code>LQ-13</code> 1228 改成不擋部署）</td>
 </tr>
 </tbody>
 </table>
