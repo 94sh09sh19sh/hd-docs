@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | 1 | `COMPOSE_FILE` 的分隔字元 | 分號；範本與兩個附加 compose 檔的註解都寫分號 | 預設是冒號，分號會被當成檔名的一部分 | `.env` 改用冒號；範本註解補一句兩種寫法（第 6 節） |
 | 2 | 主機目錄的擁有者 | Docker Desktop 不管 | 容器裡的使用者編號要對得上主機目錄的擁有者，否則備份寫不進去、設定讀不到 | 第 2 節 |
-| 3 | 本系統放哪裡 | `C:\hd\hd-tablet-care` | 建議 `/srv/hd-tablet-care`（`repo`、`hd-kiosk-shell`、`config`、`backups`、`export` 照舊五個）。**不放家目錄桌面**：資料取出的位置檢查會擋路徑裡含 `tmp`、`public`、`documents`、`desktop`、`downloads` 的目錄 | 看 `LH-07` 哪顆磁碟有空間再定（`LQ-04`） |
+| 3 | 本系統放哪裡 | `C:\hd\hd-tablet-care` | `/srv/hd-tablet-care`（1227 學長答可以，`LQ-04`；`repo`、`hd-kiosk-shell`、`config`、`backups`、`export` 照舊五個）。**不放家目錄桌面**：資料取出的位置檢查會擋路徑裡含 `tmp`、`public`、`documents`、`desktop`、`downloads` 的目錄 | `/srv` 那顆磁碟空間不夠（`LH-48`）才改位置 |
 | 4 | 院方資料夾的掛載 | 資料夾不存在時 Docker Desktop 照樣建一個空的（1111 實測） | 附加 compose 檔寫了不自動建立，在 Linux 會生效：資料夾不存在 `api` 起不來 | 先裝抓取腳本、跑過一輪，再啟用讀檔；順序寫進切換步驟 |
 | 5 | 開機後自己起來 | Docker Desktop 要有人登入 Windows 才啟動（DEP-21 第 4 項） | Docker 是系統服務，設成開機啟用就不必有人登入；`restart: always` 照常生效 | `LH-16` 確認已啟用；重新開機測試改在新主機做（原 ST-09） |
 | 6 | 更新造成中斷 | Docker Desktop 由市集自動更新（DEP-21 第 5 項） | 作業系統的自動更新升級 Docker 套件時會重新啟動 Docker，容器全部中斷幾十秒 | `LH-12` 看有沒有開；請主機管理者把更新排在非透析時段或釘住 Docker 版本 |
