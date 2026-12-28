@@ -16,14 +16,14 @@
 
 ## 護理長
 
-| 事項                                                                                            | 急迫度 | 一句話                                                                                                                                                   |
-| ----------------------------------------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Q-01](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-01/index.md) | **A**  | **這一項要單獨先談，而且要快。** 系統上線前沒測到，就永遠測不到                                                                                          |
-| [Q-15](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-15/index.md) | D      | 現行班表長什麼樣，能不能給一份範例                                                                                                                       |
-| [Q-30](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-30/index.md) | D      | 護理師在班上有沒有可能配發行動裝置                                                                                                                       |
-| [Q-31](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-31/index.md) | D      | 能不能指定一兩位護理師、一位病人先試用新介面                                                                                                             |
-| [Q-34](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-34/index.md) | D      | ~~三個療程時段各從幾點到幾點~~（1111 答）；~~下機是護理師手動還是機器自動~~（1125 答：院方系統決定）；剩 `E` 開頭的床是不是急診（1125 改問學長或護理師） |
-| [Q-37](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-37/index.md) | D      | 護理紀錄現在是什麼形式，系統簽核的記錄要怎麼接上（1007 新增；電子紀錄的部分加問資訊室）                                                                  |
+| 事項                                                                                            | 急迫度 | 一句話                                                                                                                                                                                              |
+| ----------------------------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Q-01](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-01/index.md) | **A**  | **這一項要單獨先談，而且要快。** 系統上線前沒測到，就永遠測不到                                                                                                                                     |
+| [Q-15](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-15/index.md) | D      | 現行班表長什麼樣，能不能給一份範例                                                                                                                                                                  |
+| [Q-30](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-30/index.md) | D      | 護理師在班上有沒有可能配發行動裝置                                                                                                                                                                  |
+| [Q-31](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-31/index.md) | D      | 能不能指定一兩位護理師、一位病人先試用新介面                                                                                                                                                        |
+| [Q-34](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-34/index.md) | D      | ~~三個療程時段各從幾點到幾點~~（1111 答）；~~下機是護理師手動還是機器自動~~（1125 答：院方系統決定）；剩 `E` 開頭的床是不是急診（1125 改問學長或護理師；1228 的床位手繪圖看起來不是，順口確認即可） |
+| [Q-37](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-37/index.md) | D      | 護理紀錄現在是什麼形式，系統簽核的記錄要怎麼接上（1007 新增；電子紀錄的部分加問資訊室）                                                                                                             |
 
 **建議談法**：Q-01 單獨約，因為它要決定人力與時程；Q-15 可以在同一場順帶問完，兩者本來就相關（班表格式會影響工作量統計）。**1007 新增的 Q-37 也放同一場**：它第 1 題要的空白表單，與 Q-01 第 2 題要的紙本記錄單是同一份。**0919 新增的 Q-31 要排在首波試用開始之前**，事後才問等於沒問；Q-30 則可以放在同一場最後五分鐘帶過。
 
