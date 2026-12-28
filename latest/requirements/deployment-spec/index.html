@@ -16870,7 +16870,7 @@
 </tr>
 <tr>
 <td>6</td>
-<td><strong>（1213 新增，新主機適用；1214 開發機驗過）主機目錄的擁有者對得上容器裡的執行身分，又不讓主機上同編號的人讀到。</strong> 容器以編號 1000 寫備份與匯出、讀院方資料夾，AI 與語音閘道以 10001 讀設定。本系統根目錄（建議 <code>/srv/hd-tablet-care</code>，<code>LQ-04</code>）擁有者是部署帳號、權限 750；底下的 <code>backups</code>、<code>export</code> 擁有者設 1000、權限 700。建目錄那一次要 <code>sudo</code> 或由主機管理者代做。<strong>本系統目錄不放家目錄的桌面、文件、下載底下</strong>（資料取出的位置檢查會擋）。<strong>院方資料夾（1214 迭代 54 定）</strong>：抓取腳本以部署帳號寫、權限 640，<code>.env</code> 填 <code>HD_HOSPITAL_FILES_GID</code>（部署帳號的群組編號），<code>api</code> 多一個附加群組唯讀讀它；部署帳號本身是 1000 時留空。不用存取控制清單給 1000</td>
+<td><strong>（1213 新增，新主機適用；1214 開發機驗過）主機目錄的擁有者對得上容器裡的執行身分，又不讓主機上同編號的人讀到。</strong> 容器以編號 1000 寫備份與匯出、讀院方資料夾，AI 與語音閘道以 10001 讀設定。本系統根目錄（<code>/srv/hd-tablet-care</code>，<code>LQ-04</code> 1227 已答可以）擁有者是部署帳號、權限 750；底下的 <code>backups</code>、<code>export</code> 擁有者設 1000、權限 700。建目錄那一次要 <code>sudo</code> 或由主機管理者代做。<strong>本系統目錄不放家目錄的桌面、文件、下載底下</strong>（資料取出的位置檢查會擋）。<strong>院方資料夾（1214 迭代 54 定）</strong>：抓取腳本以部署帳號寫、權限 640，<code>.env</code> 填 <code>HD_HOSPITAL_FILES_GID</code>（部署帳號的群組編號），<code>api</code> 多一個附加群組唯讀讀它；部署帳號本身是 1000 時留空。不用存取控制清單給 1000</td>
 <td>擁有者不對，備份寫不進去、設定讀不到；1000 在多數發行版是第一個建立的一般帳號，照字面把 <code>backups</code> 給 1000 又不鎖上層，那個人就讀得到整個資料庫的備份（<code>LH-04</code>）。1214 在開發機的 Linux 環境實測：照這樣設備份寫得進去、編號 1000 讀不到，上層放寬成 755 就讀得到；部署帳號也讀不到 <code>backups</code>。存取控制清單一樣讓容器讀得到，但上層被放寬時那個人也讀得到，附加群組不會（迭代 54 A9）</td>
 </tr>
 </tbody>
@@ -17922,7 +17922,7 @@
 </tr>
 <tr>
 <td>Q-44</td>
-<td>正式環境改部署到 Linux 主機（1213 新增）。<strong>1213 使用者定的四件已寫進本文件</strong>（0.1.3、DEP-04、DEP-48）；Linux 主機的規則（DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法）已寫，1214 迭代 54A 在開發機的 Linux 環境驗過（院方資料夾以附加群組讀，<code>HD_HOSPITAL_FILES_GID</code>）。<strong>還沒定的</strong>：新主機的事實表（2.1）、第 11 章對新主機的逐條判定、目錄位置（<code>LQ-04</code>）、觀察期（<code>LQ-07</code>）、位址與網路（<code>LQ-10</code>），等第六次進院（2026-12-28，《<a href="../../deployment/visit-6-survey/">進院冊</a>》）蒐集與答覆；部署帳號 1227 定先用現有的共用帳號（<code>LQ-02</code>），現場確認。舊主機撤除前，Windows 那幾條照舊適用於舊主機。規劃見《<a href="../../notes/linux-host-migration/">改部署到 Linux 主機：遷移規劃</a>》</td>
+<td>正式環境改部署到 Linux 主機（1213 新增）。<strong>1213 使用者定的四件已寫進本文件</strong>（0.1.3、DEP-04、DEP-48）；Linux 主機的規則（DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法）已寫，1214 迭代 54A 在開發機的 Linux 環境驗過（院方資料夾以附加群組讀，<code>HD_HOSPITAL_FILES_GID</code>）。<strong>還沒定的</strong>：新主機的事實表（2.1）、第 11 章對新主機的逐條判定、觀察期（<code>LQ-07</code>）、護理站與平板連不連得到（<code>LQ-10</code> 後半），等第六次進院（2026-12-28，《<a href="../../deployment/visit-6-survey/">進院冊</a>》）蒐集與答覆；部署帳號 1227 定先用現有的共用帳號（<code>LQ-02</code>），現場確認；同日學長答目錄位置可以（<code>LQ-04</code>）、位址是固定的（<code>LQ-10</code> 前半）。舊主機撤除前，Windows 那幾條照舊適用於舊主機。規劃見《<a href="../../notes/linux-host-migration/">改部署到 Linux 主機：遷移規劃</a>》</td>
 </tr>
 </tbody>
 </table>

@@ -79,7 +79,7 @@
 | [Q-26](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-26/index.md) 的輸入面     | D      | 透析前後 BUN 存在哪裡（1005 起暫定拿不到，不急）                                                                                                                                                                               |
 | [Q-39](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-39/index.md)              | B      | 研究用資料取出的核准流程、完整級能不能離開主機、匯出檔留多久與誰刪（1026 新增，與法務一起）                                                                                                                                    |
 | [Q-45](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-45/index.md) 的第 2、4 題 | B      | 未收案病人的院方資料能存到哪、院方 API 讀不讀得到收案前 3 年的透析紀錄（1213 新增）                                                                                                                                            |
-| [Q-44](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-44/index.md) 問資訊室的   | **C**  | Linux 新主機的位址固不固定、護理站與平板連不連得到；Q-27 還沒答的（備份去處、磁碟門檻、休眠與更新、連接埠登記）改問新主機（1213 新增）                                                                                         |
+| [Q-44](https://94sh09sh19sh.github.io/hd-docs/latest/requirements/open-questions/q-44/index.md) 問資訊室的   | **C**  | 護理站與平板連不連得到 Linux 新主機（位址 1227 學長答是固定的）；Q-27 還沒答的（備份去處、磁碟門檻、休眠與更新、連接埠登記）改問新主機（1213 新增）                                                                            |
 
 **建議談法（0926 重排優先順序）**：**先談 Q-27 與 Q-32，它們擋的是第二次進院**——Q-29（隨身碟）已作廢。這兩項要一起談，因為它們是同一件事的兩半：程式怎麼進去（對外連線）、進去之後斷電了能不能自己回來（Docker 與開機登入）。0919 版問的服務帳號與目錄權限不必再問，院方已決定能登入者一律可信任。
 
