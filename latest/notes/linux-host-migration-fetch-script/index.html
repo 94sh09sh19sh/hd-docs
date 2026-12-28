@@ -13285,6 +13285,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/record-6-1228/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第六次進院紀錄（1228，新主機環境確認，六個閘門都過）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15917,7 +15945,8 @@
 </table>
 <p>結束碼的意思不變：<code>0</code> 成功、跳過、時段外；<code>1</code> 這一輪失敗；<code>2</code> 設定或參數錯。</p>
 <h2 id="2-新主機上怎麼放怎麼排">2. 新主機上怎麼放、怎麼排<a class="headerlink" href="#2-新主機上怎麼放怎麼排" title="Permanent link">&para;</a></h2>
-<p>以下是建議值，<code>LH-xx</code> 回來後定案；兩個資料夾的位置 1227 學長答可以（<code>LQ-04</code>）。</p>
+<p><strong>1228 看過新主機，照這張表定案</strong>：<code>/srv</code> 存在、剩 671 GB；帳號只有一個、編號 1000；有 <code>sudo</code>，排程用 systemd timer；院方 API 從這台問得到。兩個資料夾的位置 1227 學長答可以（<code>LQ-04</code>）。</p>
+<p><strong>要指定 Python</strong>：那台終端機預設的 <code>python3</code> 是別人裝的 miniconda，<code>install-systemd.sh</code> 沒指定時用當下找到的那一支。安裝時加 <code>--python /usr/bin/python3</code>，miniconda 日後更新或刪掉才不會弄壞排程（《<a href="../../deployment/record-6-1228/">第六次進院紀錄</a>》VR-04）。</p>
 <table>
 <thead>
 <tr>
@@ -15939,7 +15968,7 @@
 </tr>
 <tr>
 <td>跑腳本的帳號</td>
-<td>部署帳號，不用 root；1227 起先當作就是那台現有的共用帳號（<code>LQ-02</code>）</td>
+<td>部署帳號，不用 root；就是那台現有的共用帳號（<code>LQ-02</code>，1228 確認只有這一個）</td>
 <td>腳本只需要連院方 API 與寫自己的資料夾</td>
 </tr>
 <tr>
@@ -15949,7 +15978,7 @@
 </tr>
 </tbody>
 </table>
-<p>本系統的容器要以編號 1000 讀留底資料夾，而檔案是部署帳號寫的。兩個帳號不同時有三種做法：對資料夾設存取控制清單讓 1000 唯讀；或讓部署帳號就是 1000（看 <code>LH-04</code> 那個編號是不是空著）；或在 compose 加一個附加群組（要改程式 repo）。<strong>1214 迭代 54A 在開發機三種都試過、都讀得到，選附加群組</strong>：本系統 <code>.env</code> 填 <code>HD_HOSPITAL_FILES_GID</code>（<code>id -g &lt;部署帳號&gt;</code> 印出的數字），兩個讀檔附加檔把它加給 <code>api</code>；systemd 單元檔設 <code>UMask=0027</code>，留底是 640、資料夾 750。存取控制清單是給編號 1000，上層目錄哪天被放寬，主機上編號 1000 的那個人也讀得到；附加群組不會。部署帳號本身就是 1000 時留空。</p>
+<p>本系統的容器要以編號 1000 讀留底資料夾，而檔案是部署帳號寫的。兩個帳號不同時有三種做法：對資料夾設存取控制清單讓 1000 唯讀；或讓部署帳號就是 1000（看 <code>LH-04</code> 那個編號是不是空著）；或在 compose 加一個附加群組（要改程式 repo）。<strong>1214 迭代 54A 在開發機三種都試過、都讀得到，選附加群組</strong>：本系統 <code>.env</code> 填 <code>HD_HOSPITAL_FILES_GID</code>（<code>id -g &lt;部署帳號&gt;</code> 印出的數字），兩個讀檔附加檔把它加給 <code>api</code>；systemd 單元檔設 <code>UMask=0027</code>，留底是 640、資料夾 750。存取控制清單是給編號 1000，上層目錄哪天被放寬，主機上編號 1000 的那個人也讀得到；附加群組不會。部署帳號本身就是 1000 時留空——<strong>1228 確認新主機就是這種，留空</strong>。</p>
 <p>排程兩種，擇一：</p>
 <table>
 <thead>

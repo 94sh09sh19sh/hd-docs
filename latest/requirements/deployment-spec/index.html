@@ -13675,6 +13675,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/record-6-1228/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第六次進院紀錄（1228，新主機環境確認，六個閘門都過）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -16714,7 +16742,7 @@
 <ul>
 <li>起因：醫師 1213 表示現在這台原是他個人使用的主機、不夠乾淨，希望本系統改部署到另一台 Linux 主機；新主機是現場三台中間那台，學長跑院方資料抓取（IDH、Hb、藥品）的那台（1213 使用者確認）</li>
 <li><strong>1213 使用者定四件</strong>：下一個 tag 直接部署到新主機，現在這台不換版、停在 <code>v0.5.0</code> 當退路；資料不搬，新主機從零部署（DEP-48）；院內主機現階段不裝 Claude Code（DEP-04）；抓取腳本 <code>hd-hospital-fetch</code> 跟著搬到新主機，仍由開發端負責</li>
-<li>新主機的規格、作業系統、Docker 版本、帳號權限與網路都還沒看過，第六次進院只蒐集、不部署；2.1 的新主機事實與第 11 章對新主機的判定，蒐集回來再填</li>
+<li><strong>1228 第六次進院看過新主機</strong>（《<a href="../../deployment/record-6-1228/">紀錄</a>》），六個閘門都過，事實寫進 2.1；第 11 章對新主機的判定等開發機演練過再填</li>
 <li>規則分兩組：Windows 主機特有的（DEP-21 舊表、DEP-23 的理由）<strong>適用到舊主機撤除</strong>；Linux 主機特有的（DEP-21 新表、DEP-37 第 6 項、DEP-38 的暫行做法）從新主機部署起適用。照 Linux 的行為推出來、還沒在開發機實測的標「待驗」，驗過才寫進部署手冊；<strong>1214 迭代 54A 在開發機的 Linux 環境驗過 DEP-37 第 6 項與 DEP-38 的暫行做法，「待驗」拿掉</strong>，部署手冊的 Linux 版另寫</li>
 <li>規劃、六個閘門、切換與退回的順序見《<a href="../../notes/linux-host-migration/">改部署到 Linux 主機：遷移規劃</a>》；本文件只收規則</li>
 </ul>
@@ -16743,7 +16771,7 @@
 <td>作業系統</td>
 <td>Windows</td>
 <td>Linux（容器內）</td>
-<td><strong>Linux ＋ Docker Engine</strong>（發行版與版本待蒐集）。舊主機：Windows ＋ Docker Desktop（WSL2）</td>
+<td><strong>Linux ＋ Docker Engine</strong>（Ubuntu 22.04.4、Docker 26.1.4，1228）。舊主機：Windows ＋ Docker Desktop（WSL2）</td>
 </tr>
 <tr>
 <td>執行形態</td>
@@ -16782,7 +16810,55 @@
 <hr />
 <h2 id="2-正式環境院內主機1213-起改為-linux-主機">2. 正式環境：院內主機（1213 起改為 Linux 主機）<a class="headerlink" href="#2-正式環境院內主機1213-起改為-linux-主機" title="Permanent link">&para;</a></h2>
 <h3 id="21-已確認的事實">2.1 已確認的事實<a class="headerlink" href="#21-已確認的事實" title="Permanent link">&para;</a></h3>
-<p><strong>1213：下表是舊主機（Windows 工作站），適用到撤除。</strong> 新主機已知的只有兩件：它是現場三台中間那台、學長在上面跑 IDH、Hb、藥品抓取；處理器架構、作業系統、Docker 與 Compose 版本、帳號與權限、磁碟、網路都待第六次進院蒐集（遷移規劃之四 <code>LH-01</code>～<code>LH-47</code>），回來後另列一張新主機的表。「院內網路連得出去、連不進來」「不允許外接儲存媒體」是院方政策，預期不變，照樣在新主機上驗（<code>LH-26</code>）。</p>
+<p><strong>新主機（Linux，1228 第六次進院看到的）</strong>：現場三台中間那台，學長在上面跑 IDH、Hb、藥品抓取。</p>
+<table>
+<thead>
+<tr>
+<th>項次</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>處理器／記憶體／儲存</td>
+<td>x86-64、12 核、31 GB、一顆 954 GB SSD（剩 671 GB）；<strong>沒有磁碟加密</strong>（<code>LQ-14</code>）</td>
+</tr>
+<tr>
+<td>作業系統</td>
+<td>Ubuntu 22.04.4 LTS；AppArmor 開著，沒有防毒或端點防護；不會自動休眠；自動更新開著</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>Docker Engine 26.1.4（官方套件）、Compose 2.27.1、buildx 0.14.1；開機啟用；沒有自訂設定</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>沒有，也不需要（DEP-16）</td>
+</tr>
+<tr>
+<td>網路</td>
+<td>固定位址；連得出去，沒有代理、沒有設備拆 HTTPS，但 1228 有幾分鐘連不到部分站台、原因不明，建置前要先測；護理站電腦與平板的 Wi-Fi 都連得到護理端、病人端兩個埠；連得到院方 API</td>
+</tr>
+<tr>
+<td>連接埠</td>
+<td><code>13000</code>、<code>18080</code>、<code>18081</code> 都沒人用，沿用</td>
+</tr>
+<tr>
+<td>帳號</td>
+<td>只有一個共用帳號，編號 1000，在 <code>docker</code> 與 <code>sudo</code> 群組</td>
+</tr>
+<tr>
+<td>共用狀況</td>
+<td>別的專案一個容器與一個手動開的網頁在跑；重新開機後手動開的那個不會自己回來</td>
+</tr>
+<tr>
+<td>開機</td>
+<td>11/29 不正常中斷，約 27 小時後才開回來；斷電後會不會自己開機待確認（<code>LQ-13</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>「外面連不進來」「不允許外接儲存媒體」是院方政策，照舊適用。</p>
+<p><strong>下表是舊主機（Windows 工作站），適用到撤除：</strong></p>
 <table>
 <thead>
 <tr>
@@ -16899,7 +16975,7 @@
 </tbody>
 </table>
 <p><strong>這個前提要寫進交接文件</strong>：日後院方若改變帳號政策（例如開始有外包人員能登入），這張表要重新評估。本系統自己的護理端帳號、權限矩陣與稽核軌跡（SRS 第 4 章）不受這一條影響，照舊。</p>
-<p><strong>1213：新主機要重新評估這一條。</strong> 上表的前提是院方對舊主機的帳號政策；新主機由醫師授權學長管（1227），能登入的有誰、誰在 <code>docker</code> 與 <code>sudo</code> 群組都待蒐集（<code>LH-02</code>、<code>LH-04</code>）。在 Linux 上 <code>docker</code> 群組的成員等於管理員，起一個容器就讀得到任何資料卷。評估完之前，新主機先照下面做（暫行；1214 在開發機的 Linux 環境驗過，迭代 54 A9）：</p>
+<p><strong>1213：新主機要重新評估這一條。</strong> 上表的前提是院方對舊主機的帳號政策；新主機由醫師授權學長管（1227），1228 看到只有一個共用帳號、<code>docker</code> 與 <code>sudo</code> 群組也只有它，與舊主機的情形相同，「能登入的人一律可信任」照舊成立。在 Linux 上 <code>docker</code> 群組的成員等於管理員，起一個容器就讀得到任何資料卷。新主機照下面做，日後多開帳號也擋得住（1214 在開發機的 Linux 環境驗過，迭代 54 A9）：</p>
 <table>
 <thead>
 <tr>
@@ -16910,7 +16986,7 @@
 <tbody>
 <tr>
 <td>部署用的帳號</td>
-<td><strong>1227 定</strong>：先當作新主機跟舊主機一樣只有一個共用帳號，部署就用它（<code>LQ-02</code>），第六次進院現場確認；它要能下 <code>docker</code> 指令、建目錄那天能用一次 <code>sudo</code>。不只一個帳號時回來再定；抓取腳本也以這個帳號跑，不用 root（<code>install-systemd.sh</code> 拒絕 root）</td>
+<td><strong>1227 定、1228 確認</strong>：新主機跟舊主機一樣只有一個共用帳號，部署就用它（<code>LQ-02</code>）；它在 <code>docker</code> 群組、有 <code>sudo</code>、編號就是 1000；抓取腳本也以這個帳號跑，不用 root（<code>install-systemd.sh</code> 拒絕 root）</td>
 </tr>
 <tr>
 <td><code>.env</code></td>
@@ -17007,6 +17083,7 @@
 </tbody>
 </table>
 <p>另外兩件新主機特有、不歸在上表的：Docker 開的埠直接寫進 iptables，<strong>ufw 擋不到</strong>，要限制來源得另外設（<code>LH-25</code>）；Red Hat 系開著 SELinux 時，compose 沒加 SELinux 標記的掛載會被擋（<code>LH-42</code>，Ubuntu、Debian 不受影響）。</p>
+<p><strong>1228 在新主機看到的</strong>：第 1 項沒有防毒；第 2 項 <code>/srv</code> 在本機磁碟；第 3 項不會自動休眠，自動更新開著、等著重新開機，時段待問（<code>LQ-12</code>）；第 4 項 Docker 已開機啟用；第 5 項 Docker 是官方套件、看起來不在自動更新範圍（推論）；ufw 沒有啟用、沒有 SELinux。第 4 項另有前提：主機斷電後要自己會開機（<code>LQ-13</code>）。</p>
 <p><strong>主機是共用的，這幾件事更容易被推翻。</strong> 部署紀錄上要寫明是誰設的，改動前要知會誰。</p>
 <hr />
 <h2 id="3-部署形態容器git-clone">3. 部署形態：容器＋git clone<a class="headerlink" href="#3-部署形態容器git-clone" title="Permanent link">&para;</a></h2>
@@ -17702,7 +17779,7 @@
 <hr />
 <h2 id="11-部署前置檢查清單">11. 部署前置檢查清單<a class="headerlink" href="#11-部署前置檢查清單" title="Permanent link">&para;</a></h2>
 <p>上線前逐條確認，缺一條就不算可以部署。</p>
-<p><strong>1213：1116 那次逐條判的是舊主機；新主機要對 26 條逐條重判</strong>，主機狀態蒐集回來、開發機演練過才判。下面第 4、5、9、10 條已補新主機的寫法；換主機的切換條件另見 DEP-48。</p>
+<p><strong>1213：1116 那次逐條判的是舊主機；新主機要對 26 條逐條重判</strong>，主機狀態 1228 蒐集回來了（2.1），開發機演練過（迭代 54 的 B6）才判。下面第 4、5、9、10 條已補新主機的寫法；換主機的切換條件另見 DEP-48。</p>
 <h3 id="111-主機與資料庫">11.1 主機與資料庫<a class="headerlink" href="#111-主機與資料庫" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -17922,7 +17999,7 @@
 </tr>
 <tr>
 <td>Q-44</td>
-<td>正式環境改部署到 Linux 主機（1213 新增）。<strong>1213 使用者定的四件已寫進本文件</strong>（0.1.3、DEP-04、DEP-48）；Linux 主機的規則（DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法）已寫，1214 迭代 54A 在開發機的 Linux 環境驗過（院方資料夾以附加群組讀，<code>HD_HOSPITAL_FILES_GID</code>）。<strong>還沒定的</strong>：新主機的事實表（2.1）、第 11 章對新主機的逐條判定、觀察期（<code>LQ-07</code>）、護理站與平板連不連得到（<code>LQ-10</code> 後半），等第六次進院（2026-12-28，《<a href="../../deployment/visit-6-survey/">進院冊</a>》）蒐集與答覆；部署帳號 1227 定先用現有的共用帳號（<code>LQ-02</code>），現場確認；同日學長答目錄位置可以（<code>LQ-04</code>）、位址是固定的（<code>LQ-10</code> 前半）。舊主機撤除前，Windows 那幾條照舊適用於舊主機。規劃見《<a href="../../notes/linux-host-migration/">改部署到 Linux 主機：遷移規劃</a>》</td>
+<td>正式環境改部署到 Linux 主機（1213 新增）。<strong>1213 使用者定的四件已寫進本文件</strong>（0.1.3、DEP-04、DEP-48）；Linux 主機的規則（DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法）已寫，1214 迭代 54A 在開發機的 Linux 環境驗過（院方資料夾以附加群組讀，<code>HD_HOSPITAL_FILES_GID</code>）。<strong>1228 第六次進院看過新主機</strong>（《<a href="../../deployment/record-6-1228/">紀錄</a>》）：六個閘門都過，事實寫進 2.1，部署帳號（<code>LQ-02</code>）、護理站與平板連得到（<code>LQ-10</code>）都確認了；目錄位置 1227 學長答可以（<code>LQ-04</code>）。<strong>還沒定的</strong>：第 11 章對新主機的逐條判定（等開發機演練）、觀察期（<code>LQ-07</code>）、重新開機與斷電後自動開機（<code>LQ-12</code>、<code>LQ-13</code>）、磁碟加密（<code>LQ-14</code>）。舊主機撤除前，Windows 那幾條照舊適用於舊主機。規劃見《<a href="../../notes/linux-host-migration/">改部署到 Linux 主機：遷移規劃</a>》</td>
 </tr>
 </tbody>
 </table>

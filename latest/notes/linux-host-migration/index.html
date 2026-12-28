@@ -13296,6 +13296,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/record-6-1228/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第六次進院紀錄（1228，新主機環境確認，六個閘門都過）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15857,7 +15885,7 @@
 
 
 <h1 id="改部署到-linux-主機遷移規劃">改部署到 Linux 主機：遷移規劃<a class="headerlink" href="#改部署到-linux-主機遷移規劃" title="Permanent link">&para;</a></h1>
-<p>狀態：規劃（2026-12-13 開立）。新主機的狀態還沒看過，標「待蒐集」的等第六次進院回來再定案。<strong>不是需求文件</strong>，與需求文件衝突以需求文件為準。1213 已把已定的四件與 Linux 主機的規則寫進《<a href="../../requirements/deployment-spec/">部署規範</a>》（0.1.3、DEP-04、DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法、DEP-48）；新主機的事實表、第 11 章逐條判定與部署手冊等定案後才改。<strong>1213 使用者定四件</strong>：下一個 tag 直接上新主機、院內主機現階段不裝 Claude Code、新主機就是現場三台中間那台、資料不搬（還沒有真實病人在用，新主機從零部署）。</p>
+<p>狀態：規劃（2026-12-13 開立）。<strong>1228 第六次進院看過新主機，六個閘門都過</strong>（《<a href="../../deployment/record-6-1228/">第六次進院紀錄</a>》），下一步是階段 2。<strong>不是需求文件</strong>，與需求文件衝突以需求文件為準。1213 已把已定的四件與 Linux 主機的規則寫進《<a href="../../requirements/deployment-spec/">部署規範</a>》（0.1.3、DEP-04、DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法、DEP-48）；新主機的事實表 1228 補上；第 11 章逐條判定與部署手冊等開發機演練過才改。<strong>1213 使用者定四件</strong>：下一個 tag 直接上新主機、院內主機現階段不裝 Claude Code、新主機就是現場三台中間那台、資料不搬（還沒有真實病人在用，新主機從零部署）。</p>
 <p>子文件：</p>
 <ul>
 <li>《<a href="../linux-host-migration-differences/">之一：本系統從 Windows 換到 Linux 要改什麼</a>》</li>
@@ -15870,17 +15898,17 @@
 <h2 id="摘要">摘要<a class="headerlink" href="#摘要" title="Permanent link">&para;</a></h2>
 <ul>
 <li>起因（1213 使用者轉達）：醫師說現在這台原本是他個人使用的主機、不夠乾淨，希望本系統改部署到另一台 Linux 主機（使用者確認是現場三台中間那台，學長跑 IDH、Hb、藥品抓取的那台）；學長說本系統移過去，原本由開發端部署的抓取腳本 <code>hd-hospital-fetch</code> 照舊由開發端負責</li>
-<li><strong>第六次進院定在 2026-12-28（一）下午，不部署</strong>：照《<a href="../../deployment/visit-6-survey/">第六次進院（1228）· 確認新主機環境</a>》蒐集新主機的狀態、當場判六個閘門、問學長（之五）、抄舊主機的設定；另做一次容器實測（1227 確認可以做，測完刪掉）。學長全程陪同</li>
+<li><strong>第六次進院（1228）做完，沒有部署</strong>：新主機是 Ubuntu 22.04.4、x86-64、Docker 26.1.4、Compose 2.27.1、剩 671 GB，六個閘門都過（第 4 節）。要留意三件：主機側的對外連線時通時不通、11/29 不正常中斷過而且現在等著重新開機、磁碟沒有加密（第 6 節，要問的在之五 <code>LQ-12</code>～<code>LQ-14</code>）</li>
 <li>程式幾乎不必改：執行期本來就在 Linux 容器裡。要動的是設定寫法、主機目錄的擁有者、排程方式，以及整套以 PowerShell 寫的手冊（之一、之二）</li>
 <li>建議一（<strong>1213 已定</strong>）：<strong>不在舊主機換版</strong>。下一個 tag 直接裝在新主機，舊主機停在 <code>v0.5.0</code> 當退路</li>
 <li>建議二（<strong>1213 已定</strong>）：<strong>資料不搬，新主機從零部署</strong>。資料庫、金鑰（院內 CA、APK 簽章金鑰）、<code>.env</code> 都在新主機重新產生；院內還沒有護理師或病人在用，沒有要接續的資料。代價只有平板 <code>TB-00</code> 解除安裝重裝 App、管理者帳號與改過的設定重設；舊主機的資料原封不動留到撤除（之六）</li>
-<li><strong>帳號（1227 使用者定）</strong>：新主機先當作跟舊主機一樣只有一個共用帳號，第六次進院現場確認；部署照舊主機的做法也用它、不另開專用帳號（開發端照此推的，已寫進給學長的訊息）</li>
+<li><strong>帳號（1227 使用者定）</strong>：新主機跟舊主機一樣只有一個共用帳號（1228 確認，編號 1000，有 <code>docker</code> 與 <code>sudo</code>）；部署照舊主機的做法也用它、不另開專用帳號（開發端照此推的，已寫進給學長的訊息）</li>
 <li>建議三（<strong>1227 已定</strong>）：抓取腳本在新主機用自己的資料夾，<strong>不取代學長的 IDH 抓取</strong>——學長的 Hb、藥品腳本靠 IDH 的 <code>temp.csv</code> 找新病人，<code>hd-hospital-fetch</code> 不產生這個檔（之二第 3 節）。開發端只負責 <code>hd-hospital-fetch</code> 這一支</li>
 <li>建議四（<strong>1213 已定</strong>）：<strong>院內主機現階段不裝 Claude Code</strong>。要讓它能部署就得給 Docker 權限，等於讀得到同機所有病人資料；擋住它的工夫比省下的多。改用「步驟收成腳本＋開發機的 Linux 演練環境」達到同一個目的（之三）</li>
 <li>建議五（<strong>1226 已定</strong>）：交接教學與平板到床，等搬完在新主機做，免得交接紙與平板佈建重做一次</li>
-<li>能不能照這份走，看六個閘門（第 4 節）：架構、權限、對外連線、護理站與平板連不連得到、磁碟、院方 API</li>
+<li>六個閘門（第 4 節）1228 都過：架構、權限、對外連線、護理站與平板連不連得到、磁碟、院方 API</li>
 <li>時程：至少再進院兩次（蒐集一次、部署與切換一次），舊主機撤除另計</li>
-<li><strong>1214 迭代 54A 做完</strong>：範本與註解兩種主機都寫、抓取腳本 v0.4.0（systemd timer）、開發機 Linux 演練環境驗過目錄擁有者、<code>COMPOSE_FILE</code>、systemd 三輪與容器怎麼讀留底（選附加群組）；54B 等第六次進院</li>
+<li><strong>1214 迭代 54A 做完</strong>：範本與註解兩種主機都寫、抓取腳本 v0.4.0（systemd timer）、開發機 Linux 演練環境驗過目錄擁有者、<code>COMPOSE_FILE</code>、systemd 三輪與容器怎麼讀留底（選附加群組）；54B 的前提 1228 都有了，等開口就做</li>
 </ul>
 <h2 id="1-已知與未知">1. 已知與未知<a class="headerlink" href="#1-已知與未知" title="Permanent link">&para;</a></h2>
 <table>
@@ -15909,13 +15937,13 @@
 </tr>
 <tr>
 <td>新主機誰管、用什麼帳號</td>
-<td>醫師授權學長管，跟舊主機一樣；幾個帳號還沒看過，先當作只有一個共用帳號、學長沒有另外的帳號</td>
-<td>1227 使用者；<code>LH-04</code> 現場確認</td>
+<td>醫師授權學長管，跟舊主機一樣；只有一個共用帳號，編號 1000，在 <code>docker</code> 與 <code>sudo</code> 群組</td>
+<td>1227 使用者；1228 <code>LH-02</code>～<code>LH-04</code></td>
 </tr>
 <tr>
 <td>新主機的狀態</td>
-<td>規格、作業系統、Docker、權限、網路，<strong>都還不知道</strong></td>
-<td>待蒐集（<code>LH-01</code> 起）</td>
+<td>Ubuntu 22.04.4、x86-64、12 核、31 GB 記憶體、一顆 SSD 剩 671 GB；Docker Engine 26.1.4、Compose 2.27.1、buildx 0.14.1；三個埠都沒人用、位址是手動設定的固定位址；沒有顯示卡、沒有防毒</td>
+<td>1228 《<a href="../../deployment/record-6-1228/">第六次進院紀錄</a>》第 2 節</td>
 </tr>
 <tr>
 <td>舊主機</td>
@@ -16020,7 +16048,7 @@
 <td>用哪個帳號、誰陪同、要不要排教學 1227 前都定了</td>
 </tr>
 <tr>
-<td>1 第六次進院（12/28）</td>
+<td>1 第六次進院（12/28，<strong>做完</strong>）</td>
 <td><strong>只蒐集</strong>：照《<a href="../../deployment/visit-6-survey/">進院冊</a>》，加一次容器實測。不裝、不改、不建帳號、不 clone</td>
 <td>新、舊主機</td>
 <td>照片帶回，六個閘門判得出來</td>
@@ -16059,7 +16087,7 @@
 </table>
 <p>階段 3 時間不夠就停在「新主機裝好、驗證完、還沒切換」，舊主機照常跑，下一次再切。這是乾淨的中斷點。</p>
 <h2 id="4-六個閘門">4. 六個閘門<a class="headerlink" href="#4-六個閘門" title="Permanent link">&para;</a></h2>
-<p>第六次進院回來逐項判定。任何一項不過，階段 2 之前先解決，不帶著問題進院部署。</p>
+<p><strong>1228 判定：六個都過。</strong> G3 有但書：建置前要再測一次。</p>
 <table>
 <thead>
 <tr>
@@ -16067,6 +16095,7 @@
 <th>閘門</th>
 <th>看哪一條</th>
 <th>不過會怎樣</th>
+<th>1228</th>
 </tr>
 </thead>
 <tbody>
@@ -16075,36 +16104,42 @@
 <td>處理器是 x86-64</td>
 <td><code>LH-01</code></td>
 <td>arm64 的話外殼 APK 的建置很可能不能直接用（Android 建置工具），要先在開發機驗證或改在別處建</td>
+<td><strong>過</strong>：x86-64</td>
 </tr>
 <tr>
 <td>G2</td>
 <td>那台現有的帳號能下 <code>docker</code> 指令、且至少一次能用 <code>sudo</code></td>
 <td><code>LH-02</code>～<code>LH-04</code>、<code>LH-13</code></td>
 <td>部署不了；主機目錄的擁有者也設不了（之一第 2 節）</td>
+<td><strong>過</strong></td>
 </tr>
 <tr>
 <td>G3</td>
 <td>連得到 GitHub、Docker Hub、npm、PyPI、Google 與 Gradle 的下載站</td>
 <td><code>LH-26</code>、<code>LH-49</code>～<code>LH-51</code></td>
 <td>就地建置不成立，整條交付路線要重談</td>
+<td><strong>過，建置前再測</strong>：Docker 下載與容器裡全通，但 6 分鐘前主機側有 5 組不通（VR-02）</td>
 </tr>
 <tr>
 <td>G4</td>
 <td>護理站與平板的網路連得到新主機的兩個埠</td>
 <td><code>LH-22</code>、<code>LH-28</code>、<code>LQ-10</code></td>
 <td>重演 1001「開得起來、用不了」</td>
+<td><strong>過</strong>：護理站電腦與平板 Wi-Fi 上的手機都開得到兩個埠</td>
 </tr>
 <tr>
 <td>G5</td>
 <td>Docker 資料所在的磁碟夠大</td>
 <td><code>LH-07</code>、<code>LH-14</code>、<code>LH-19</code>、<code>LH-48</code></td>
 <td>建置或備份寫到一半失敗；開發端建議至少留 50 GB</td>
+<td><strong>過</strong>：同一顆磁碟，剩 671 GB</td>
 </tr>
 <tr>
 <td>G6</td>
 <td>新主機連得到院方 API</td>
 <td><code>LH-27</code>（從這台對院方 API 問一次，1227 確認可以做）</td>
 <td>抓取腳本搬不過去，本系統只能留在舊主機或改回人工操作</td>
+<td><strong>過</strong>：<code>200</code></td>
 </tr>
 </tbody>
 </table>
@@ -16168,14 +16203,19 @@
 </thead>
 <tbody>
 <tr>
-<td>新主機是 arm64</td>
-<td><code>LH-01</code></td>
-<td>G1；先在開發機用同架構驗外殼建置</td>
+<td>主機側的對外連線時通時不通，建置到一半斷掉（1228 看到，VR-02）</td>
+<td>第七次建置前重跑 <code>LH-26</code> 那一塊；前置檢查腳本每站試三次</td>
+<td>全通才開始建；斷了重跑建置，做完的步驟有快取；連續不通就停在 A2 之前，問學長</td>
 </tr>
 <tr>
-<td>現有的帳號沒有 Docker 權限或 <code>sudo</code></td>
-<td><code>LH-02</code>、<code>LH-03</code>、<code>LH-13</code></td>
-<td>G2；當場請學長處理，第七次之前弄好</td>
+<td>新主機自己停掉而沒有開回來（11/29 停了約 27 小時，VR-03）</td>
+<td><code>LQ-13</code></td>
+<td>請學長確認斷電後會不會自己開機；交接紙寫「護理站開不了系統時，先看那台有沒有開著」</td>
+</tr>
+<tr>
+<td>新主機的磁碟沒有加密（VR-05）</td>
+<td><code>LQ-14</code></td>
+<td>醫師決定；要加密多半得整台重灌，最好在部署之前做</td>
 </tr>
 <tr>
 <td>共用帳號：登入的人都讀得到 <code>.env</code>、備份與留底</td>
@@ -16183,14 +16223,9 @@
 <td>與舊主機相同，照 DEP-38「能登入的人一律可信任」；誰會登入寫進交接文件</td>
 </tr>
 <tr>
-<td>容器裡的使用者編號 1000，在新主機上剛好是別人的帳號（只有一個共用帳號時不會發生）</td>
-<td><code>LH-04</code></td>
+<td>容器裡的使用者編號 1000，在新主機上剛好是別人的帳號（1228 確認只有一個共用帳號，現在不會發生）</td>
+<td>之後有人新開帳號</td>
 <td>備份目錄放在只有部署帳號進得去的上層目錄底下（之一第 2 節）</td>
-</tr>
-<tr>
-<td>護理站或平板的網段到不了新主機</td>
-<td><code>LH-28</code></td>
-<td>G4；到不了就不切換</td>
 </tr>
 <tr>
 <td>新主機會自動更新並重新啟動 Docker，透析班中服務中斷</td>
@@ -16258,7 +16293,7 @@
 </tr>
 <tr>
 <td>《部署規範》第 1、2 章與 DEP-21、第 11 章</td>
-<td><strong>1213 已改</strong>：已定的與 Linux 主機的規則寫進去（新增 DEP-48 換主機不搬資料），Windows 那幾條適用到舊主機撤除；2.1 新主機事實表與第 11 章逐條判定等蒐集回來（之一第 4 節）；清冊 Q-44</td>
+<td><strong>1213 已改</strong>：已定的與 Linux 主機的規則寫進去（新增 DEP-48 換主機不搬資料），Windows 那幾條適用到舊主機撤除；2.1 新主機事實表 1228 補上，第 11 章逐條判定等開發機演練過（之一第 4 節）；清冊 Q-44</td>
 </tr>
 </tbody>
 </table>

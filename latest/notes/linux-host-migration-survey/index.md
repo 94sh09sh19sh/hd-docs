@@ -2,7 +2,7 @@
 
 上層文件：《[改部署到 Linux 主機：遷移規劃](https://94sh09sh19sh.github.io/hd-docs/latest/notes/linux-host-migration/index.md)》
 
-狀態：現行。第六次進院（2026-12-28）照《[第六次進院（1228）· 確認新主機環境](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/visit-6-survey/index.md)》做，**指令只寫在那一份**；這一份是每一條看什麼、用在哪的對照表。這一趟**不部署**：不裝東西、不改設定、不建帳號、不 clone。
+狀態：**1228 已照做**，逐條的結果在《[第六次進院紀錄](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/record-6-1228/index.md)》第 2、3 節。指令在《[第六次進院（1228）· 確認新主機環境](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/visit-6-survey/index.md)》；這一份是每一條看什麼、用在哪的對照表。這一趟**不部署**：不裝東西、不改設定、不建帳號、不 clone。
 
 ## 摘要
 
@@ -12,7 +12,8 @@
 - 除了容器實測（`LH-28`、`LH-51`，1227 確認可以做，測完刪掉），全部只看不改；`LH-27` 對院方 API 問一次，1227 也確認可以做
 - **1227 改**：開發端只負責 `hd-hospital-fetch`，學長的資料夾（`LH-37`～`LH-41`）不看；院方 API 連不連得到改由 `LH-27` 直接判
 - 帶回方式：手機拍螢幕（外接儲存媒體不准）；不印病人資料：不開任何留底檔，像金鑰的值先遮掉
-- 回來之後：照片上的值只進私人紀錄，公開文件只寫結論；逐項判主文件第 4 節的六個閘門
+- **1228 結果**：新主機的每一條都有答案，六個閘門都過；舊主機 `WH-08`、`WH-10` 沒做、`WH-02` 與 `WH-09` 缺一半，第七次在舊主機旁邊補（之六 A6、現況 ST-28）
+- 照片上的值只進私人紀錄，公開文件只寫結論
 
 ## 0. 現場規則
 
@@ -136,7 +137,7 @@
 
 ## 11. 回來之後
 
-步驟在進院冊《[詳細版](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/visit-6-survey-detail/index.md)》第 4 節：照片進私人紀錄 → 主文件第 1 節「待蒐集」與第 4 節六個閘門寫結論 → 之一第 1 節第 3、11、12 列與之二第 2 節的建議值定案 → 閘門全過才進階段 2。
+**1228 第 1、2 步做完**，剩下的是階段 2。步驟在進院冊《[詳細版](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/visit-6-survey-detail/index.md)》第 4 節：照片進私人紀錄 → 主文件第 1 節「待蒐集」與第 4 節六個閘門寫結論 → 之一第 1 節第 3、11、12 列與之二第 2 節的建議值定案 → 閘門全過才進階段 2。
 
 ## 版本歷程
 

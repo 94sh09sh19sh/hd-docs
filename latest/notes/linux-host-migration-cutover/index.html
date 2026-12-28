@@ -13302,6 +13302,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/record-6-1228/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第六次進院紀錄（1228，新主機環境確認，六個閘門都過）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15879,7 +15907,7 @@
 <li>兩台之間不傳任何檔：病人資料與私鑰都留在舊主機到撤除（第 3 節）</li>
 <li>退回：舊主機的資料卷與設定都沒動，重新啟動服務與排程就回到原狀（第 4 節）</li>
 <li>舊主機撤除在觀察期之後，刪資料卷與備份當天要醫師確認（第 5 節）</li>
-<li>進院前在開發機驗的假設：1214 迭代 54A 驗了三個加「容器怎麼讀留底」，都成立；不是 x86-64 時的外殼建置等 <code>LH-01</code>（第 6 節）</li>
+<li>進院前在開發機驗的假設：1214 迭代 54A 驗了三個加「容器怎麼讀留底」，都成立；新主機 1228 確認是 x86-64，第 4 個不必驗（第 6 節）</li>
 </ul>
 <h2 id="1-搬什麼不搬什麼">1. 搬什麼、不搬什麼<a class="headerlink" href="#1-搬什麼不搬什麼" title="Permanent link">&para;</a></h2>
 <table>
@@ -15956,7 +15984,8 @@
 </table>
 <p>丟掉的只有舊主機的稽核軌跡與讀檔紀錄，而且不是真的丟：舊主機的資料卷原封不動留到撤除（第 5 節），要查還查得到。</p>
 <h2 id="2-切換順序">2. 切換順序<a class="headerlink" href="#2-切換順序" title="Permanent link">&para;</a></h2>
-<p>前提：六個閘門都過、開發機演練過（第 6 節）、新 tag 已打。</p>
+<p>前提：六個閘門都過（<strong>1228 已過</strong>）、開發機演練過（第 6 節）、新 tag 已打、<code>LQ-12</code>～<code>LQ-14</code> 有答案。</p>
+<p><strong>開始之前先測對外連線</strong>：1228 主機側有幾分鐘連不到 Docker Hub、Gradle、Maven 等五組（《<a href="../../deployment/record-6-1228/">第六次進院紀錄</a>》VR-02），A2、A4 建置前先測到全通再開始。</p>
 <h3 id="a-段新主機裝好舊主機照常跑">A 段：新主機裝好（舊主機照常跑）<a class="headerlink" href="#a-段新主機裝好舊主機照常跑" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -15994,12 +16023,12 @@
 </tr>
 <tr>
 <td>A6</td>
-<td>新主機：看著舊主機護理端的設定畫面，把改過的營運參數與功能開關照抄（第六次進院 <code>WH-10</code> 拍過，先對照片；讀檔先不啟用）</td>
+<td>新主機：看著舊主機護理端的設定畫面，把改過的營運參數與功能開關照抄（讀檔先不啟用）。<strong>第六次進院沒拍到</strong>，當天先做：舊主機的瀏覽器開 <code>http://&lt;舊 IP&gt;:18080</code> → 以管理者登入 →「系統管理」→「功能開關」分頁，由上往下捲、逐屏拍 →「營運參數與選項清單」分頁，「營運參數（暫代值，可設定）」那張表同樣拍完；兩頁都沒有病人資料</td>
 <td>逐項對過</td>
 </tr>
 <tr>
 <td>A7</td>
-<td>新主機：抓取腳本放好、預演、跑一輪、裝排程、看三輪，<strong>看完先把排程停掉</strong>（之二第 5 節第 1～4 步）</td>
+<td>新主機：抓取腳本放好、預演、跑一輪、裝排程（<code>install-systemd.sh</code> 加 <code>--python /usr/bin/python3</code>，VR-04）、看三輪，<strong>看完先把排程停掉</strong>（之二第 5 節第 1～4 步）</td>
 <td>留底資料夾有當月檔與狀態檔，<code>result</code> 是 <code>ok</code></td>
 </tr>
 </tbody>
@@ -16183,7 +16212,7 @@
 <td>4</td>
 <td>新主機若不是 x86-64：外殼建得出來</td>
 <td>看 <code>LH-01</code> 的結果才知道要不要驗</td>
-<td>還沒驗，等 <code>LH-01</code></td>
+<td><strong>不必驗</strong>：1228 確認是 x86-64</td>
 </tr>
 <tr>
 <td>5</td>
@@ -16193,7 +16222,7 @@
 </tr>
 </tbody>
 </table>
-<p>從零部署本身（A1～A5）照主文件階段 2 在開發機的 Linux 環境整套演練一次，不另列假設（迭代 54 的 B6，等新主機的發行版與 Docker 版本）。</p>
+<p>從零部署本身（A1～A5）照主文件階段 2 在開發機的 Linux 環境整套演練一次，不另列假設（迭代 54 的 B6；1228 起版本已知：Ubuntu 22.04、Docker 26.1.4、Compose 2.27.1、buildx 0.14.1）。</p>
 <h2 id="版本歷程">版本歷程<a class="headerlink" href="#版本歷程" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

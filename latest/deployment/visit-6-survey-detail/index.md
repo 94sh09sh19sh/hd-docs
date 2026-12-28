@@ -2,7 +2,7 @@
 
 上層文件：《[第六次進院（1228）· 確認新主機環境](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/visit-6-survey/index.md)》
 
-> - 狀態：**現行**
+> - 狀態：**已照做 1228，凍結**。結果見《[第六次進院紀錄](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/record-6-1228/index.md)》
 > - 編號：沿用上層的 `SV-xx`；`LH-xx` 每一條看什麼、用在哪在《[改部署到 Linux 主機之四](https://94sh09sh19sh.github.io/hd-docs/latest/notes/linux-host-migration-survey/index.md)》
 
 ## 摘要

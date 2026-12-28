@@ -13274,6 +13274,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/record-6-1228/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第六次進院紀錄（1228，新主機環境確認，六個閘門都過）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -15855,7 +15883,7 @@
 <td>本系統放哪裡</td>
 <td><code>C:\hd\hd-tablet-care</code></td>
 <td><code>/srv/hd-tablet-care</code>（1227 學長答可以，<code>LQ-04</code>；<code>repo</code>、<code>hd-kiosk-shell</code>、<code>config</code>、<code>backups</code>、<code>export</code> 照舊五個）。<strong>不放家目錄桌面</strong>：資料取出的位置檢查會擋路徑裡含 <code>tmp</code>、<code>public</code>、<code>documents</code>、<code>desktop</code>、<code>downloads</code> 的目錄</td>
-<td><code>/srv</code> 那顆磁碟空間不夠（<code>LH-48</code>）才改位置</td>
+<td>1228：<code>/srv</code> 存在、剩 671 GB，照這個位置</td>
 </tr>
 <tr>
 <td>4</td>
@@ -15869,28 +15897,28 @@
 <td>開機後自己起來</td>
 <td>Docker Desktop 要有人登入 Windows 才啟動（DEP-21 第 4 項）</td>
 <td>Docker 是系統服務，設成開機啟用就不必有人登入；<code>restart: always</code> 照常生效</td>
-<td><code>LH-16</code> 確認已啟用；重新開機測試改在新主機做（原 ST-09）</td>
+<td>1228 確認已啟用；重新開機測試改在新主機做（原 ST-09）。前提是主機自己會開機：11/29 中斷後約 27 小時才開回來（<code>LQ-13</code>）</td>
 </tr>
 <tr>
 <td>6</td>
 <td>更新造成中斷</td>
 <td>Docker Desktop 由市集自動更新（DEP-21 第 5 項）</td>
 <td>作業系統的自動更新升級 Docker 套件時會重新啟動 Docker，容器全部中斷幾十秒</td>
-<td><code>LH-12</code> 看有沒有開；請主機管理者把更新排在非透析時段或釘住 Docker 版本</td>
+<td>1228：自動更新開著、等著重新開機。Docker 是官方套件、停在 26.1.4，看起來不在自動更新範圍（推論，第七次看 <code>/etc/apt/apt.conf.d/50unattended-upgrades</code> 確認）；重新開機的時段問學長（<code>LQ-12</code>）</td>
 </tr>
 <tr>
 <td>7</td>
 <td>防火牆</td>
 <td>資訊室開輸入規則</td>
 <td>Docker 開的埠直接寫進 iptables，<strong>ufw 擋不到</strong>；後端的埠只綁本機，對外的是護理端、病人端兩個</td>
-<td><code>LH-25</code> 看現況；要限制來源得另外設，不能只靠 ufw</td>
+<td>1228：ufw 沒有啟用；要限制來源得另外設，不能只靠 ufw</td>
 </tr>
 <tr>
 <td>8</td>
 <td><code>.env</code> 與備份誰讀得到</td>
 <td>能登入主機的人一律可信任（DEP-38）</td>
 <td>多人共用：<code>.env</code> 設成只有部署帳號讀得到；<code>docker</code> 群組的成員等於管理員，讀得到資料卷</td>
-<td><code>LH-04</code> 看有幾個帳號、誰在 <code>docker</code> 群組；1227 先當作跟舊主機一樣只有一個共用帳號，那就照舊「能登入的人一律可信任」；DEP-38 看過再定（第 4 節）</td>
+<td>1228 確認只有一個共用帳號，兩個群組也只有它，照舊「能登入的人一律可信任」；<code>.env</code> 的權限照設</td>
 </tr>
 <tr>
 <td>9</td>
@@ -15904,29 +15932,29 @@
 <td>AI、語音閘道連主機上的服務</td>
 <td>範本例子用 <code>host.docker.internal</code></td>
 <td>Linux 預設解析不到這個名稱</td>
-<td>現在 AI 關著，不擋；要開時 <code>config.yaml</code> 填主機的區網位址，或另加一行對應。<code>LH-09</code> 看地端 LLM 是不是就在這台</td>
+<td>現在 AI 關著，不擋；要開時 <code>config.yaml</code> 填主機的區網位址，或另加一行對應。1228：地端 LLM 不在這台（沒有顯示卡），填 LLM 那台的位址</td>
 </tr>
 <tr>
 <td>11</td>
 <td>處理器架構</td>
 <td>x86-64</td>
-<td>待蒐集。arm64 的話：基底映像要有 arm64 版、Android 建置工具官方只出 x86-64 版</td>
-<td>G1；arm64 先在開發機驗外殼建置</td>
+<td>x86-64（1228）</td>
+<td>不必做事</td>
 </tr>
 <tr>
 <td>12</td>
 <td>Docker 與 Compose 的版本</td>
 <td>Docker 29.3.1、Compose v5.1.1</td>
-<td>待蒐集。外殼建置用到 <code>additional_contexts</code>，要有 buildx</td>
-<td><code>LH-13</code>、<code>LH-20</code>；版本不夠先問，不自行升級（DEP-04）</td>
+<td>Docker Engine 26.1.4、Compose 2.27.1、buildx 0.14.1（1228）。外殼建置用到 <code>additional_contexts</code>，要 Compose 2.17 以上與 buildx，都有</td>
+<td>不升級（DEP-04）；比開發機舊，演練環境換成同樣版本從零走一次（迭代 54 的 B6）</td>
 </tr>
 </tbody>
 </table>
 <p>另外三項不必做事、但手冊的說法要跟著改：</p>
 <ul>
 <li>磁碟剩餘空間：舊主機量到的是 WSL2 虛擬磁碟的上限，所以程式取資料庫與備份目錄兩處較小的那個；新主機兩處量到的都是實體磁碟，數字會變準</li>
-<li>防毒：Defender 與排除清單那一段不適用；新主機有沒有防毒或端點防護看 <code>LH-43</code></li>
-<li>SELinux：compose 的掛載沒有加 SELinux 標記。Ubuntu、Debian 不受影響；Red Hat 系開著 SELinux 的話掛載會被擋（<code>LH-42</code>）</li>
+<li>防毒：Defender 與排除清單那一段不適用；新主機 1228 沒看到防毒或端點防護</li>
+<li>SELinux：compose 的掛載沒有加 SELinux 標記。Ubuntu、Debian 不受影響；1228 新主機是 Ubuntu、開的是 AppArmor，不受影響</li>
 </ul>
 <h2 id="2-主機目錄的擁有者">2. 主機目錄的擁有者<a class="headerlink" href="#2-主機目錄的擁有者" title="Permanent link">&para;</a></h2>
 <p>容器裡各服務的執行身分是寫死的，掛進去的主機目錄要讓那個編號讀寫得到。</p>
@@ -15973,7 +16001,7 @@
 <li>把擁有者設成別人的編號要 <code>sudo</code>，所以建目錄那一次要有 <code>sudo</code>，或請主機管理者代做（G2）</li>
 </ul>
 <p>這原本是照 Linux 的權限規則推出來的做法；<strong>1214 迭代 54A 在開發機的 Linux 環境驗過</strong>：備份寫得進去、主機上編號 1000 的人讀不到，上層目錄放寬成 755 就讀得到（上層 750 是關鍵）；部署帳號也讀不到 <code>backups</code>，送往另一台機器要 root 或 <code>sudo</code>。透析清單資料夾由抓取腳本以部署帳號寫，<code>api</code> 以附加群組讀（<code>.env</code> 的 <code>HD_HOSPITAL_FILES_GID</code>，之二第 2 節）。寫進部署手冊的 Linux 版時照這樣寫。</p>
-<p><strong>1227</strong>：新主機先當作只有一個共用帳號，部署帳號就是它（<code>LQ-02</code>）。它的編號多半就是 1000，這時上面防的「另一個編號 1000 的人」不存在，部署帳號自己也讀得到 <code>backups</code>，<code>HD_HOSPITAL_FILES_GID</code> 留空；目錄權限照樣設，日後多開帳號才擋得住。<code>LH-04</code> 看到不只一個帳號，就照本節原本的做法。</p>
+<p><strong>1228 確認</strong>：新主機只有一個共用帳號，部署帳號就是它（<code>LQ-02</code>），編號就是 1000。上面防的「另一個編號 1000 的人」不存在，部署帳號自己也讀得到 <code>backups</code>，<code>HD_HOSPITAL_FILES_GID</code> 留空；目錄權限照樣設，日後多開帳號才擋得住。</p>
 <h2 id="3-不必改照搬的">3. 不必改、照搬的<a class="headerlink" href="#3-不必改照搬的" title="Permanent link">&para;</a></h2>
 <ul>
 <li>容器裡的路徑與服務之間的網址（<code>/data</code>、<code>/backups</code>、<code>/keys</code>、<code>/config</code>，以及用服務名稱的位址）</li>
@@ -15986,7 +16014,7 @@
 </ul>
 <p>建置映像檔時要連的外部站台沒有變：Docker Hub（三個基底映像）、Debian 與 Ubuntu 的套件站、npm、Prisma 引擎發布站、PyPI、Google 的 Android 下載站、Gradle 與它的套件來源，加上 GitHub（22 埠，clone 兩個 repo）。<code>LH-26</code> 逐一測。</p>
 <h2 id="4-部署規範要改寫的條款">4. 《部署規範》要改寫的條款<a class="headerlink" href="#4-部署規範要改寫的條款" title="Permanent link">&para;</a></h2>
-<p><strong>1213 已改進《部署規範》</strong>（使用者要求先更新需求文件）：第 1 章、2.1 的說明、DEP-04、DEP-21 新表、DEP-23、DEP-37 第 6 項、DEP-38 暫行做法、DEP-43、第 11 章第 4、5、9、10 條，另新增 DEP-48 換主機不搬資料；照 Linux 行為推出、還沒實測的標「待驗」。<strong>還沒改的</strong>：2.1 新主機的事實表、第 11 章逐條重判，等 <code>LH-xx</code> 回來。Windows 那幾條照舊適用於舊主機到撤除。</p>
+<p><strong>1213 已改進《部署規範》</strong>（使用者要求先更新需求文件）：第 1 章、2.1 的說明、DEP-04、DEP-21 新表、DEP-23、DEP-37 第 6 項、DEP-38 暫行做法、DEP-43、第 11 章第 4、5、9、10 條，另新增 DEP-48 換主機不搬資料；照 Linux 行為推出、還沒實測的標「待驗」。2.1 新主機的事實表 1228 補上。<strong>還沒改的</strong>：第 11 章逐條重判，等開發機演練過。Windows 那幾條照舊適用於舊主機到撤除。</p>
 <table>
 <thead>
 <tr>
