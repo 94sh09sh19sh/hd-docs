@@ -551,6 +551,7 @@ LlmProviderPort（抽象介面）
 
 | 定版 | 日期 | 異動 |
 |---|---|---|
+| 1230 | 2026-12-30 | 新主機確認是 x86-64，沒有跨架構問題 |
 | [1223](https://94sh09sh19sh.github.io/hd-docs/1223/requirements/fde-assessment/) | 2026-12-23 | 新增 1213 追加第 13 條：應用主機改為院內 Linux 主機，選型不變 |
 | [1007](https://94sh09sh19sh.github.io/hd-docs/1007/requirements/fde-assessment/) | 2026-10-07 | 數值名稱改用院方 API 的稱呼（理想體重、目標脫水量、結束體重），與 1005 使用者對參考調查的決定一致 |
 | [0930](https://94sh09sh19sh.github.io/hd-docs/0930/requirements/fde-assessment/) | 2026-09-30 | 新增「0926 追加」：第一次進院失敗之後的四項修正（容器＋git clone、實驗室使用規範、外殼獨立 repo、介面極簡）；7.3 補實驗室規範對串接方式的影響 |
