@@ -148,7 +148,7 @@ $a = ((Select-String -Path $cfg -Pattern '^LLM_API_KEY=(.*)$').Matches[0].Groups
 | ⑤ 護理站    | 開 `https://<IP>:18080`，網址列有鎖頭、沒有憑證警告；系統管理 →「資料庫與備份」的「伺服器憑證」兩格（病人端、護理端）都是 ✓ 正常、寫著到期日                                                                                                                                                                       |
 | ⑥ 之後      | 總覽螢幕開機自動開的網址、各台電腦的書籤改成 `https://`；平板覆蓋安裝新 APK 前，照 Y-11 以「新增裝置」的核對值核對                                                                                                                                                                                                 |
 
-**護理站電腦匯入院內 CA**（每一台一次；院內 CA 10 年，不會跟著伺服器憑證換）。先在主機上把 CA 憑證取出來（它是公開的憑證，不是私鑰），並印出指紋：
+**護理站電腦匯入院內 CA**（每一台一次；院內 CA 10 年，不會跟著伺服器憑證換）。**2027-01-01 起不必用隨身碟**：App 下載頁有「院內憑證」可以直接下載，新主機照《[第七次進院](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/visit-7-linux/index.md)》LX-08；下面是舊的做法。先在主機上把 CA 憑證取出來（它是公開的憑證，不是私鑰），並印出指紋：
 
 ```
 docker compose --env-file $cfg --profile shell run --rm --entrypoint cat shell-builder /keys/ca/ca.crt | Set-Content -Encoding ascii "$root\hospital-ca.crt"

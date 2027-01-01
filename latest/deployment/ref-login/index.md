@@ -1,6 +1,7 @@
 # 護理站登不進去與主機位址
 
 > - 狀態：**現行**（常備參考）。護理端頁面開得起來、按登入卻失敗時照第 2 節查；院內主機要換位址（名稱與 IP 互換、IP 變了）照子文件《[護理站登不進去與主機位址之一：換主機位址（T-01～T-07、第 1 節）](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-login-switch-ip/index.md)》與《[之二](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-login-switch-ip-2/index.md)》
+> - **Linux 新主機**照《[Linux 新主機的日常維運](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-linux/index.md)》第 3 節；這一份的指令是 PowerShell，給舊主機
 > - 1117 由舊第十五冊之三第 1 節（按下登入時發生什麼、來源為什麼要一字不差、`.env` 改了何時生效），以及舊第十五冊附錄、舊第十八冊附錄三、舊第二十四冊附錄三三處「護理端開得起來卻登不進去」的查法（去重成第 2 節）改寫；舊第十五冊之四（主機位址從名稱改成 IP，全部）在子文件
 > - 編號：`T-xx`（沿用第十五冊之四，在子文件）；第 2 節的查法沒有編號，照第 1～3 步
 

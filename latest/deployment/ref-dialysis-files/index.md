@@ -2,6 +2,8 @@
 
 > 狀態：現行（常備參考）。院內主機 1116 起讀檔是開著的，現況見《[院內主機現況與未完成事項](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-status/index.md)》。
 >
+> **Linux 新主機**照《[Linux 新主機的日常維運](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-linux/index.md)》第 5 節；這一份的指令是 PowerShell，給舊主機。
+>
 > 1117 由舊第二十三冊附錄二（停用讀檔）、第二十四冊附錄二（停用之後已寫進主機的資料）、第二十冊附錄三（停用讀檔）、第二十三、二十四冊 SY-09～SY-11 裡之後還會用到的檢查，與第十五冊 V-30a 的讀檔檢查改寫；以 `apps/api` 的讀檔程式、`docker-compose.dialysis-files.yml`、`deploy/hospital.env.example`（master）核對。
 >
 > 編號 `DF-xx` 是這一份新給的；舊冊的 `SY-09`～`SY-11` 照舊是第五次進院那一趟的步驟，在《[第五次進院（1116）任務二 · 本系統換版上線](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/visit-5-system-2/index.md)》。

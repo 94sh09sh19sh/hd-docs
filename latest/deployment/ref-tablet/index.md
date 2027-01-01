@@ -2,6 +2,8 @@
 
 > **狀態：現行**（常備參考）。
 >
+> **Linux 新主機**照《[Linux 新主機的日常維運](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-linux/index.md)》第 6 節；這一份的指令是 PowerShell，給舊主機。
+>
 > 1117 從三份舊冊改寫：《外殼 App：主機上建 APK、平板從下載頁安裝》全部（`Y-xx`）；《平板與外殼 App》仍有效的部分（平板盤點與採購、到貨後每台要做的、平板還沒到怎麼辦、交給護理師的每日一頁、守不住什麼，`K-xx`）；《本系統換版上線（詳細版）》附錄四（平板要重新佈建時）。舊《平板與外殼 App》已被外殼路線取代的部分（主機位址 K-01、憑證 K-02～K-03、編譯環境 K-04、自編 APK 與 keystore K-05～K-06、模擬器 K-07、交付單 K-09、側載 K-12）在[《安裝包路線（歷史）》](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-installer/index.md)。
 >
 > 編號：`Y-xx`（外殼 App 與平板佈建）、`K-xx`（平板盤點、採購與到貨後），都沿用原編號。

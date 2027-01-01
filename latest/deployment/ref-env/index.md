@@ -2,6 +2,8 @@
 
 > **狀態：現行（常備參考）。** 這一份只做一件事：**院內主機上那一份 `.env`，每一行要填什麼**。從零部署時接在《[從零部署本系統](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-fresh-install-4/index.md)》V-12（＝W-11、Y-03）；院內主機上已經有一份，核對照第 6 節。開發機演練的填法不同，看《[`.env` 怎麼填之一：開發機演練](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-env-simulation/index.md)》。
 >
+> **Linux 新主機**照《[Linux 新主機的日常維運](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-linux/index.md)》第 3 節；這一份的指令是 PowerShell，給舊主機。
+>
 > **從哪幾份舊冊改寫（1117）**：第十五冊之一全部，逐項對到 `v0.5.0` 的 `deploy\hospital.env.example`（讀檔的四行寫進「填好的樣子」、院方 API 的位址改成院內一律留空、範本第 98 行斷掉的註解）。
 >
 > **編號**：沒有步驟編號；節號沿用第十五冊之一（1.1～1.12），舊紀錄寫的「之一 1.12」就是這裡的 1.12。

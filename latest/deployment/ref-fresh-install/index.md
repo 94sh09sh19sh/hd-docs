@@ -2,6 +2,8 @@
 
 > **狀態：現行（常備參考）。** 給「一台什麼都還沒動的主機」從零部署本系統用：走到護理站登得進去、平板釘住、交接完成。**院內主機 1116 起已經在跑 `v0.5.0`**（《[院內主機現況與未完成事項](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-status/index.md)》），在那台上換版照《[本系統換版與退回](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-upgrade/index.md)》，不是照這一份。
 >
+> **Linux 新主機**不照這一份，照《[第七次進院 · 部署到 Linux 新主機](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/visit-7-linux/index.md)》。
+>
 > **從哪幾份舊冊改寫（1117）**：第十五冊全部。附錄「護理端頁面開得起來卻登不進去」移到《[護理站登不進去與主機位址](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-login/index.md)》；外殼與平板的細節在《[平板與外殼 App](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-tablet/index.md)》，AI 閘道的細節在《[AI 閘道](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-ai-gateway/index.md)》，這裡只留部署順序要打的指令。
 >
 > **編號**：`V-xx`（沿用第十五冊）。每一步下面註明對應的 `N-xx`（《[第二次進院（1001）· 從零部署本系統之一：詳細版](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/visit-2-system-detail/index.md)》）與 `W-xx`／`Y-xx`／`Z-xx`。
