@@ -402,7 +402,7 @@
   <span class="md-ellipsis">
     
   
-    0106 — 搬到 Linux 新主機的部署步驟做成腳本，演練過兩次；第七次進院的手冊寫好，還差真的平板驗過才能約日期
+    0106 — 搬到 Linux 新主機的部署步驟做成腳本，演練過兩次；真的平板也驗過；第七次進院的手冊寫好，可以約日期
   
 
     
@@ -16136,7 +16136,7 @@
 
 
 <h1 id="改部署到-linux-主機遷移規劃">改部署到 Linux 主機：遷移規劃<a class="headerlink" href="#改部署到-linux-主機遷移規劃" title="Permanent link">&para;</a></h1>
-<p>狀態：規劃（2026-12-13 開立）。<strong>1228 第六次進院看過新主機，六個閘門都過</strong>（《<a href="../../deployment/record-6-1228/">第六次進院紀錄</a>》），<strong>階段 2 的程式、演練與手冊 2027-01-01 做完</strong>（迭代 54B；手機那幾項還沒驗，正式 tag 還沒打），下一步是階段 3。<strong>不是需求文件</strong>，與需求文件衝突以需求文件為準。1213 已把已定的四件與 Linux 主機的規則寫進《<a href="../../requirements/deployment-spec/">部署規範</a>》（0.1.3、DEP-04、DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法、DEP-48）；新主機的事實表 1228 補上；第 11 章新主機的逐條判定 2027-01-01 寫進去；部署照《<a href="../../deployment/visit-7-linux/">第七次進院</a>》。<strong>1213 使用者定四件</strong>：下一個 tag 直接上新主機、院內主機現階段不裝 Claude Code、新主機就是現場三台中間那台、資料不搬（還沒有真實病人在用，新主機從零部署）。</p>
+<p>狀態：規劃（2026-12-13 開立）。<strong>1228 第六次進院看過新主機，六個閘門都過</strong>（《<a href="../../deployment/record-6-1228/">第六次進院紀錄</a>》），<strong>階段 2 的程式、演練與手冊 2027-01-01 做完</strong>（迭代 54B；實體平板也驗過，正式 tag 還沒打），下一步是階段 3。<strong>不是需求文件</strong>，與需求文件衝突以需求文件為準。1213 已把已定的四件與 Linux 主機的規則寫進《<a href="../../requirements/deployment-spec/">部署規範</a>》（0.1.3、DEP-04、DEP-21 新表、DEP-37 第 6 項、DEP-38 暫行做法、DEP-48）；新主機的事實表 1228 補上；第 11 章新主機的逐條判定 2027-01-01 寫進去；部署照《<a href="../../deployment/visit-7-linux/">第七次進院</a>》。<strong>1213 使用者定四件</strong>：下一個 tag 直接上新主機、院內主機現階段不裝 Claude Code、新主機就是現場三台中間那台、資料不搬（還沒有真實病人在用，新主機從零部署）。</p>
 <p>子文件：</p>
 <ul>
 <li>《<a href="../linux-host-migration-differences/">之一：本系統從 Windows 換到 Linux 要改什麼</a>》</li>
@@ -16153,7 +16153,7 @@
 <li><strong>第六次進院（1228）做完，沒有部署</strong>：新主機是 Ubuntu 22.04.4、x86-64、Docker 26.1.4、Compose 2.27.1、剩 671 GB，六個閘門都過（第 4 節）。要留意三件：主機側的對外連線時通時不通、現在等著重新開機、磁碟沒有加密（第 6 節，要問的在之五 <code>LQ-12</code>～<code>LQ-15</code>）</li>
 <li>程式幾乎不必改：執行期本來就在 Linux 容器裡。要動的是設定寫法、主機目錄的擁有者、排程方式，以及整套以 PowerShell 寫的手冊（之一、之二）</li>
 <li>建議一（<strong>1213 已定</strong>）：<strong>不在舊主機換版</strong>。下一個 tag 直接裝在新主機，舊主機停在 <code>v0.5.0</code> 當退路</li>
-<li>建議二（<strong>1213 已定</strong>）：<strong>資料不搬，新主機從零部署</strong>。資料庫、金鑰（院內 CA、APK 簽章金鑰）、<code>.env</code> 都在新主機重新產生；院內還沒有護理師或病人在用，沒有要接續的資料。代價只有平板 <code>TB-00</code> 解除安裝重裝 App、管理者帳號與改過的設定重設；舊主機的資料原封不動留到撤除（之六）</li>
+<li>建議二（<strong>1213 已定</strong>）：<strong>資料不搬，新主機從零部署</strong>。資料庫、金鑰（院內 CA、APK 簽章金鑰）、<code>.env</code> 都在新主機重新產生；院內還沒有護理師或病人在用，沒有要接續的資料。代價只有平板 <code>TB-00</code> 重裝 App（舊的 2027-01-01 已解除安裝）、管理者帳號與改過的設定重設；舊主機的資料原封不動留到撤除（之六）</li>
 <li><strong>帳號（1227 使用者定）</strong>：新主機跟舊主機一樣只有一個共用帳號（1228 確認，編號 1000，有 <code>docker</code> 與 <code>sudo</code>）；部署照舊主機的做法也用它、不另開專用帳號（開發端照此推的，已寫進給學長的訊息）</li>
 <li>建議三（<strong>1227 已定</strong>）：抓取腳本在新主機用自己的資料夾，<strong>不取代學長的 IDH 抓取</strong>——學長的 Hb、藥品腳本靠 IDH 的 <code>temp.csv</code> 找新病人，<code>hd-hospital-fetch</code> 不產生這個檔（之二第 3 節）。開發端只負責 <code>hd-hospital-fetch</code> 這一支</li>
 <li>建議四（<strong>1213 已定</strong>）：<strong>院內主機現階段不裝 Claude Code</strong>。要讓它能部署就得給 Docker 權限，等於讀得到同機所有病人資料；擋住它的工夫比省下的多。改用「步驟收成腳本＋開發機的 Linux 演練環境」達到同一個目的（之三）</li>
@@ -16310,7 +16310,7 @@
 <td>2 定案與準備</td>
 <td>判閘門；手冊出 Linux 版；程式工作照迭代 54 做（<strong>54A 1214、54B 2027-01-01 做完</strong>）；《部署規範》1213 已先改</td>
 <td>開發機</td>
-<td>演練通過才打 tag；<strong>還差實體手機那幾項</strong>（DEP-22 第 2～5 項）</td>
+<td>演練通過才打 tag；2027-01-01 實體平板那幾項也過了（DEP-22 第 2～5 項），<strong>只剩打 tag</strong></td>
 </tr>
 <tr>
 <td>3 第七次進院</td>

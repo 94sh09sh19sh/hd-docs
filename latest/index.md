@@ -8,11 +8,11 @@ ______________________________________________________________________
 
 ## 最近三週
 
-### [0106 — 搬到 Linux 新主機的部署步驟做成腳本，演練過兩次；第七次進院的手冊寫好，還差真的平板驗過才能約日期](https://94sh09sh19sh.github.io/hd-docs/latest/weekly/2027-01-06/index.md) · 修訂中
+### [0106 — 搬到 Linux 新主機的部署步驟做成腳本，演練過兩次；真的平板也驗過；第七次進院的手冊寫好，可以約日期](https://94sh09sh19sh.github.io/hd-docs/latest/weekly/2027-01-06/index.md) · 修訂中
 
 進度：
 
-- **搬到 Linux 新主機的部署步驟做成腳本，從零演練過兩次**：護理站與平板的主要流程都通；中途斷線可以接著做，換版不順可以退回；還差真的平板驗過才能定版本、約日期
+- **搬到 Linux 新主機的部署步驟做成腳本，從零演練過兩次**：護理站與平板的主要流程都通；中途斷線可以接著做，換版不順可以退回；真的平板也驗過，可以約日期
 - **不停掉正式的 IDH 系統這件事寫進腳本**：動手前後各核對一次同機的程式，少一個就停下來叫人
 
 ### [1230 — 第六次進院：Linux 新主機可以用來部署（這次只看不裝）；透析室正式的 IDH 系統也在這台，部署時不能停掉它；硬碟沒有加密請醫師決定](https://94sh09sh19sh.github.io/hd-docs/latest/weekly/2026-12-30/index.md)
@@ -48,7 +48,7 @@ ______________________________________________________________________
 | 要查資料庫蒐集了哪些資料           | [資料字典](https://94sh09sh19sh.github.io/hd-docs/latest/reference/data-dictionary/index.md) — 117 張表 1279 個欄位逐欄說明                                                                                                                                                                                                                                                                                                 | 1223          |
 | 沒有技術背景，想聽懂會議上那些詞   | [這套系統是用什麼蓋的](https://94sh09sh19sh.github.io/hd-docs/latest/reference/tech-stack-explained/index.md)                                                                                                                                                                                                                                                                                                               | 1223          |
 | 要改外殼 App，或查它與系統怎麼對接 | [病人端外殼 App 契約](https://94sh09sh19sh.github.io/hd-docs/latest/reference/kiosk-shell-contract/index.md) — 外殼在另一個私人 repo，兩邊只靠這一份帶版本號的契約對齊                                                                                                                                                                                                                                                      | 1209          |
-| 要動手驗收                         | [完整手動測試手冊](https://94sh09sh19sh.github.io/hd-docs/latest/testing/manual-test-guide/index.md) — 主手冊加迭代 3～53 六十七本分冊，2007 項逐條驗證                                                                                                                                                                                                                                                                     | 1223          |
+| 要動手驗收                         | [完整手動測試手冊](https://94sh09sh19sh.github.io/hd-docs/latest/testing/manual-test-guide/index.md) — 主手冊加迭代 3～53 六十七本分冊，2007 項逐條驗證                                                                                                                                                                                                                                                                     | 1223 · 修訂中 |
 | 要進醫院部署                       | [部署手冊](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/index.md) — 目錄分三類：**演練並進院**（一次進院一個任務一冊，主文件簡易版只寫做什麼與怎樣算成功、子文件詳細版；開發機演練與院內正式主機的差異逐步標出）、**離院紀錄**（一次進院一冊，0922 失敗到 1228 看過 Linux 新主機六次）、**常備參考**（按未來參考價值排；院內主機現況與未完成事項排第一，安裝包路線排最後）；1117 整套重寫，舊冊號對照在目錄最後 | 1230 · 修訂中 |
 
 ## 需求文件

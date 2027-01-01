@@ -116,17 +116,17 @@ Android 5.0 起內建：設定 → 安全性 → 螢幕固定，開啟並勾選�
 
 ### 4.2 WebView 外殼要做的事
 
-| 要做的             | 怎麼做                                                 |
-| ------------------ | ------------------------------------------------------ |
-| 全螢幕沉浸模式     | `WindowInsetsController` 隱藏狀態列與導覽列            |
-| 螢幕恆亮（FR-N12） | `FLAG_KEEP_SCREEN_ON`，比網頁的 Wake Lock API 可靠     |
-| 開機自動啟動       | 監聽 `BOOT_COMPLETED`，減輕重新開機後的復原工作        |
-| 允許本地儲存       | `setDomStorageEnabled(true)`，IndexedDB 的離線暫存靠它 |
-| 關掉長按選字       | `setOnLongClickListener` 回傳 `true`                   |
-| 關掉縮放           | `setSupportZoom(false)`                                |
-| 擋掉外部連結       | `shouldOverrideUrlLoading` 只放行自家網域              |
-| 信任院內憑證       | `network_security_config.xml` 釘住自簽 CA，見 4.3      |
-| 裝置身分           | 序號與金鑰存在 App 私有儲存，取代現行的一次性佈建網址  |
+| 要做的             | 怎麼做                                                                                                                           |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| 全螢幕沉浸模式     | `WindowInsetsController` 隱藏狀態列與導覽列                                                                                      |
+| 螢幕恆亮（FR-N12） | `FLAG_KEEP_SCREEN_ON`，比網頁的 Wake Lock API 可靠                                                                               |
+| 開機自動啟動       | 監聽 `BOOT_COMPLETED`，減輕重新開機後的復原工作。Android 10 以上還要「顯示於上方」權限才有效，外殼 0.4.1 補上（2027-01-01 實機） |
+| 允許本地儲存       | `setDomStorageEnabled(true)`，IndexedDB 的離線暫存靠它                                                                           |
+| 關掉長按選字       | `setOnLongClickListener` 回傳 `true`                                                                                             |
+| 關掉縮放           | `setSupportZoom(false)`                                                                                                          |
+| 擋掉外部連結       | `shouldOverrideUrlLoading` 只放行自家網域                                                                                        |
+| 信任院內憑證       | `network_security_config.xml` 釘住自簽 CA，見 4.3                                                                                |
+| 裝置身分           | 序號與金鑰存在 App 私有儲存，取代現行的一次性佈建網址                                                                            |
 
 ### 4.3 憑證：自簽 CA 打包進 APK
 

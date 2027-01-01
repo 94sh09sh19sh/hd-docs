@@ -267,9 +267,10 @@ bash deploy/linux/hospital-files.sh on /srv/hd-hospital-fetch/IDH_interface
 **做什麼**：
 
 1. 平板：解除螢幕固定，把舊的「透析照護平板」解除安裝（不要原廠重設）
-1. 照《[平板與外殼 App（第 2 份）](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-tablet-2/index.md)》Y-09～Y-13：註冊、從 `http://<新 IP>:18081/shell/` 下載、核對 SHA-256、安裝、掃 QR code、釘選
+1. 照《[平板與外殼 App（第 2 份）](https://94sh09sh19sh.github.io/hd-docs/latest/deployment/ref-tablet-2/index.md)》Y-09～Y-13：註冊、從 `http://<新 IP>:18081/shell/` 下載、核對 SHA-256、安裝、掃 QR code、開啟「顯示於上方」、釘選
+1. **平板**重新開機一次（不是主機），解鎖後等約一分鐘，App 自己出來，按「確定」釘選
 
-**成功**：護理端「新增裝置」那台是「固定中」、外殼版本 `0.4.0` 正常。
+**成功**：護理端「新增裝置」那台是「固定中」、外殼版本 `0.4.1` 正常。
 
 ## 4. 收尾
 
