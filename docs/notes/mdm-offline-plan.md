@@ -120,7 +120,7 @@ Android 5.0 起內建：設定 → 安全性 → 螢幕固定，開啟並勾選�
 |---|---|
 | 全螢幕沉浸模式 | `WindowInsetsController` 隱藏狀態列與導覽列 |
 | 螢幕恆亮（FR-N12） | `FLAG_KEEP_SCREEN_ON`，比網頁的 Wake Lock API 可靠 |
-| 開機自動啟動 | 監聽 `BOOT_COMPLETED`，減輕重新開機後的復原工作 |
+| 開機自動啟動 | 監聽 `BOOT_COMPLETED`，減輕重新開機後的復原工作。Android 10 以上還要「顯示於上方」權限才有效，外殼 0.4.1 補上（2027-01-01 實機） |
 | 允許本地儲存 | `setDomStorageEnabled(true)`，IndexedDB 的離線暫存靠它 |
 | 關掉長按選字 | `setOnLongClickListener` 回傳 `true` |
 | 關掉縮放 | `setSupportZoom(false)` |

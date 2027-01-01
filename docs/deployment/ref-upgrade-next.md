@@ -143,7 +143,7 @@ $a = ((Select-String -Path $cfg -Pattern '^LLM_API_KEY=(.*)$').Matches[0].Groups
 | ① 之前 | 舊版還在跑時就可以先把院內 CA 匯入護理站電腦（下面第一段），匯入了對舊版沒有影響 |
 | ② | `CORS_ORIGINS=` 等號後面清空，上一行加一行註解記下原本的值（`# 退回 v0.5.0 時換回：CORS_ORIGINS=http://<IP>:18080`）；`HD_PUBLIC_API_URL` 那一行**留著**（新版不讀，退回 `v0.5.0` 時舊的 compose 還要它）；護理站用別的名稱或 IP 連主機時才加 `HD_TLS_EXTRA_NAMES=<名稱>`（逗號分隔） |
 | ③ | 照常 `build`（護理端改成同源建置，之後主機位址換了不必為護理端重建）；另外重建外殼建置：`docker compose --env-file $cfg --profile shell build shell-builder`（`shell.pin` 多了 `SHELL_COMMIT`，tag 被人移動過就停在這裡，**停手**找開發端） |
-| ③ 之後 | 有填 `HD_TLS_EXTRA_NAMES`，或照《[平板與外殼 App](ref-tablet-2.md)》Y-14 要重建 APK 時（`v0.5.0` 釘的是外殼 `v0.3.0`，新 tag 是 `v0.4.0`）：`docker compose --env-file $cfg --profile shell run --rm shell-builder`。院內 CA 不變，平板不必重新佈建 |
+| ③ 之後 | 有填 `HD_TLS_EXTRA_NAMES`，或照《[平板與外殼 App](ref-tablet-2.md)》Y-14 要重建 APK 時（`v0.5.0` 釘的是外殼 `v0.3.0`，新 tag 是 `v0.4.1`）：`docker compose --env-file $cfg --profile shell run --rm shell-builder`。院內 CA 不變，平板不必重新佈建 |
 | ⑤ 確認 | 上層 ⑤ 的第四行（帶 `Origin` 的放行檢查）不打，換成下面第二段的三行（第一行與上層第三行同一件事） |
 | ⑤ 護理站 | 開 `https://<IP>:18080`，網址列有鎖頭、沒有憑證警告；系統管理 →「資料庫與備份」的「伺服器憑證」兩格（病人端、護理端）都是 ✓ 正常、寫著到期日 |
 | ⑥ 之後 | 總覽螢幕開機自動開的網址、各台電腦的書籤改成 `https://`；平板覆蓋安裝新 APK 前，照 Y-11 以「新增裝置」的核對值核對 |
