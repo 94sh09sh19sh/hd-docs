@@ -2,6 +2,8 @@
 
 > **狀態：現行**（常備參考）。
 >
+> **Linux 新主機**照《[Linux 新主機的日常維運](ref-linux.md)》第 6 節；這一份的指令是 PowerShell，給舊主機。
+>
 > 1117 從舊的《取出資料：研究與後續計畫的資料取出》全部改寫，並以 `apps/api/scripts/data-export.mjs` 的 `--help` 與錯誤訊息核對。
 >
 > 編號：`U-xx`，沿用原編號。
